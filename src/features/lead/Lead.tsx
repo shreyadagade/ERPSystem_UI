@@ -355,7 +355,7 @@ export default function Lead() {
       <input aria-label="Search leads" placeholder="Search name, email or mobile" value={search} onChange={(event) => setSearch(event.target.value)} />
       <select aria-label="Filter lead status" value={status} onChange={(event) => setStatus(event.target.value)}><option value="">All Status</option>{STATUS_OPTIONS.map((item) => <option key={item}>{item}</option>)}</select>
       <select aria-label="Filter training type" value={trainingType} onChange={(event) => setTrainingType(event.target.value)}><option value="">All Training Types</option><option>Online</option><option>Offline</option></select>
-      <button className="lead-secondary-btn" type="button" onClick={clearFilters}>Clear filters</button>
+      <button className="lead-secondary-btn lead-clear-filters" type="button" onClick={clearFilters}>Clear filters</button>
     </div>
     <div className="lead-date-filters"><label>From <input type="date" value={dateFrom} onChange={(event) => setDateFrom(event.target.value)} /></label><label>To <input type="date" min={dateFrom || undefined} value={dateTo} onChange={(event) => setDateTo(event.target.value)} /></label><span role="status">Matching leads: <strong>{hasLoaded ? visibleLeads.length : '—'}</strong>{loading ? ' · Updating…' : loadError && hasLoaded ? ' · Last loaded' : ''}</span></div>
     <div className="lead-table-card"><div className="lead-table-scroll"><table className="lead-table">

@@ -1221,7 +1221,7 @@ export default function BatchManagement() {
       <div className="batch-table-heading batch-schedule-heading">
         <div>
           <button className="batch-secondary" type="button" onClick={closeSchedule} disabled={saving}>← Back to Batches</button>
-          <h2>Batch Details — {scheduleBatch.batchName}</h2>
+          {/* <h2>Batch Details — {scheduleBatch.batchName}</h2> */}
         </div>
         <div className="batch-detail-toolbar" role="group" aria-label="Manage selected batch">
           <button className="batch-primary batch-text-action" type="button" disabled={saving || loadingSchedule}
