@@ -204,12 +204,12 @@ function EnquiryFollowupPage({ enquiryId }: { enquiryId: number }) {
     {error && <div className="enquiry-alert" role="alert">{error}</div>}
     <section className="enquiry-followup-section enquiry-details-card">
       <div className="enquiry-followup-section-title">
-        <div><h2>Enquiry Details</h2><p>Candidate enquiry information</p></div>
+        <div><h2>Enquiry Details</h2></div>
         <span className="enquiry-id-pill">Enquiry #{enquiryId}</span>
       </div>
       {detailsLoading ? <p role="status">Loading enquiry details...</p> : enquiry && <div className="enquiry-details-grid">
         {detailRows.map(([label, value]) => <div className="enquiry-detail-item" key={label}>
-          <span>{label}</span><strong>{String(value ?? '').trim() || '-'}</strong>
+          <span>{label}-<strong>{String(value ?? '').trim() || '-'}</strong></span>
         </div>)}
       </div>}
     </section>

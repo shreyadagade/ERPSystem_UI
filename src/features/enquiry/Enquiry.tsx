@@ -157,7 +157,7 @@ export default function Enquiry() {
   }
 
   return <section className="enquiry-page">
-    <header className="enquiry-header"><div><h1>Enquiries</h1><p>Manage candidate enquiries and follow-ups</p></div>
+    <header className="enquiry-header"><div><h1>Enquiries</h1></div>
       <div><button className="enquiry-secondary-btn" type="button" disabled={loading || Boolean(loadError) || exporting} onClick={() => void exportExcel()}>{exporting ? 'Exporting…' : 'Export filtered Excel'}</button>
         <button className="enquiry-primary-btn" type="button" onClick={() => navigate('/main/enquiry/add')}>+ Add Enquiry</button></div>
     </header>
