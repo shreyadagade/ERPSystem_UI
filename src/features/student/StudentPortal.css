@@ -1,0 +1,2010 @@
+.ciit-student-portal{color:var(--ciit-text,#25364d);padding:clamp(16px,2.5vw,32px);max-width:1480px;margin:0 auto}.ciit-student-portal *{box-sizing:border-box}.sp-heading{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:22px}.sp-heading h1{font-size:clamp(26px,3vw,36px);font-weight:750;margin:4px 0}.sp-heading p,.sp-picker p,.sp-hero p,.sp-entry p{color:var(--ciit-muted,#687b94);margin:4px 0;font-size:14px}.sp-eyebrow{color:var(--ciit-primary,#1769d2);font-size:11px;font-weight:800;letter-spacing:.13em}.sp-preview{background:#e8f1ff;color:#1455a2;padding:9px 13px;border-radius:999px;font-size:12px;font-weight:700}.sp-panel{background:var(--ciit-surface,#fff);border:1px solid var(--ciit-border,#dce6f2);border-radius:18px;padding:22px;box-shadow:0 8px 24px rgba(22,58,98,.05);min-width:0}.sp-panel h2{font-size:18px;font-weight:750;margin:0 0 14px}.sp-picker{display:flex;justify-content:space-between;gap:22px;align-items:center;margin-bottom:18px}.sp-controls{display:grid;grid-template-columns:minmax(180px,1fr) minmax(210px,1.3fr);gap:6px 12px;width:min(100%,550px)}.sp-controls label{font-size:12px;font-weight:700}.sp-controls input,.sp-controls select{width:100%;min-width:0;border:1px solid var(--ciit-border,#dce6f2);border-radius:10px;padding:11px 12px;background:var(--ciit-surface,#fff);color:var(--ciit-text,#25364d);grid-row:2}.sp-controls :focus-visible{outline:3px solid #80b7ff;outline-offset:2px}.sp-alert{padding:14px 18px;margin:12px 0;background:#fff2dc;color:#704900;border-radius:12px}.sp-empty{text-align:center;padding:55px 18px;color:var(--ciit-muted,#687b94)}.sp-content{display:grid;gap:18px}.sp-hero{display:flex;align-items:center;gap:18px;background:linear-gradient(110deg,var(--ciit-surface,#fff),var(--ciit-bg,#f3f7fc))}.sp-hero h2{font-size:25px;margin:4px 0}.sp-avatar{width:64px;height:64px;flex:none;display:grid;place-items:center;border-radius:18px;background:#1769d2;color:#fff;font-weight:800;font-size:22px}.sp-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.sp-stats .sp-panel{display:grid;gap:10px}.sp-stats span{color:var(--ciit-muted,#687b94);font-size:13px}.sp-stats strong{font-size:clamp(20px,2vw,27px);overflow-wrap:anywhere}.sp-columns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.sp-details{margin:0}.sp-details>div{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--ciit-border,#dce6f2);padding:12px 0}.sp-details>div:last-child{border:0}.sp-details dt{color:var(--ciit-muted,#687b94)}.sp-details dd{margin:0;text-align:right;overflow-wrap:anywhere;font-weight:650}.sp-stack{display:grid;gap:10px}.sp-entry{padding:14px;border:1px solid var(--ciit-border,#dce6f2);border-radius:12px}.sp-entry h3{font-size:15px;margin:0 0 5px;font-weight:700}.sp-payment{display:flex;align-items:center;justify-content:space-between;gap:12px}.sp-payment strong{white-space:nowrap}.sp-muted,.sp-footnote{color:var(--ciit-muted,#687b94);font-size:13px}.sp-footnote{margin:0 0 12px}@media(max-width:900px){.sp-picker{align-items:stretch;flex-direction:column}.sp-controls{width:100%}.sp-stats{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:600px){.sp-columns,.sp-stats{grid-template-columns:1fr}.sp-controls{grid-template-columns:1fr}.sp-controls input,.sp-controls select{grid-row:auto}.sp-panel{padding:17px}.sp-hero{align-items:flex-start}.sp-details>div{display:block}.sp-details dd{text-align:left;margin-top:4px}}
+.sp-public-preview{min-height:100vh;background:var(--ciit-bg,#f3f7fc);display:grid;align-content:start;gap:18px}.sp-public-preview .sp-heading{margin-bottom:0}.sp-public-preview .sp-hero{margin-top:0}.sp-preview-link{display:inline-flex;align-items:center;justify-content:center;padding:10px 16px;border:1px solid var(--ciit-border,#dce6f2);border-radius:10px;background:var(--ciit-surface,#fff);color:var(--ciit-primary,#1769d2);font-weight:700;text-decoration:none}.sp-preview-link:hover{text-decoration:underline}.sp-preview-link:focus-visible{outline:3px solid #80b7ff;outline-offset:2px}
+
+/* Student preview shell: scoped glass styling, never changes protected ERP pages. */
+.sp-demo-shell{--sp-ink:#223751;--sp-blue:#175ba9;--sp-border:rgba(255,255,255,.68);min-height:100vh;color:var(--sp-ink);background:radial-gradient(ellipse at 87% 12%,rgba(107,180,245,.35),transparent 48%),radial-gradient(ellipse at 18% 90%,rgba(135,192,255,.22),transparent 45%),linear-gradient(145deg,#dce9f8,#f2f7ff 60%,#e6f1ff)}
+.sp-demo-topbar{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:24px;min-height:78px;padding:12px clamp(18px,3vw,44px);color:#fff;background:linear-gradient(105deg,#173b69,#205e9e 60%,#3678bb);box-shadow:0 12px 35px rgba(12,51,100,.18)}
+.sp-demo-brand{display:flex;align-items:center;gap:12px;min-width:145px}.sp-demo-brand strong{display:block;font-size:19px;letter-spacing:.04em}.sp-demo-brand small{display:block;font-size:9px;letter-spacing:.12em;font-weight:700}.sp-demo-logo{display:grid;place-items:center;width:42px;height:42px;border:1px solid rgba(255,255,255,.4);border-radius:13px;background:rgba(255,255,255,.16);font-size:23px;font-weight:800}
+.sp-demo-workspace{display:grid;gap:4px;padding-left:22px;border-left:1px solid rgba(255,255,255,.24);font-size:10px;letter-spacing:.12em;color:#d2e5ff}.sp-demo-workspace strong{font-size:15px;letter-spacing:normal;color:white}.sp-demo-user{display:flex;align-items:center;gap:10px;margin-left:auto;padding:7px 12px;border:1px solid rgba(255,255,255,.26);border-radius:14px;background:rgba(255,255,255,.12);backdrop-filter:blur(12px)}.sp-demo-user strong,.sp-demo-side-profile strong{display:block;font-size:12px}.sp-demo-user small,.sp-demo-side-profile small{display:block;font-size:11px;opacity:.8}.sp-demo-user-avatar{display:grid;place-items:center;width:37px;height:37px;flex:none;border-radius:50%;background:#e8f2ff;color:#1455a0;font-weight:800}
+.sp-demo-layout{display:grid;grid-template-columns:260px minmax(0,1fr);gap:22px;max-width:1680px;margin:0 auto;padding:24px clamp(14px,2.5vw,38px);align-items:start}
+.sp-demo-sidebar{position:sticky;top:102px;display:flex;flex-direction:column;gap:14px;padding:19px 14px;min-height:490px;border:1px solid var(--sp-border);border-radius:23px;background:rgba(255,255,255,.56);box-shadow:0 18px 45px rgba(30,76,125,.1),inset 0 1px rgba(255,255,255,.85);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px)}
+.sp-demo-side-profile{display:flex;align-items:center;gap:11px;padding:13px 9px 18px;border-bottom:1px solid rgba(125,159,196,.24)}.sp-demo-side-profile .sp-demo-user-avatar{background:#1769d2;color:white}.sp-demo-side-label{padding:10px 10px 0;font-size:10px;font-weight:800;letter-spacing:.17em;color:#718ba9}.sp-demo-sidebar nav{display:grid;gap:6px}.sp-demo-sidebar nav a{display:flex;gap:13px;align-items:center;padding:13px 12px;border:1px solid transparent;border-radius:12px;color:#415b7b;font-size:13px;font-weight:700;text-decoration:none}.sp-demo-sidebar nav a:hover,.sp-demo-sidebar nav a:focus-visible{background:rgba(213,232,255,.85);color:#0759c7}.sp-demo-sidebar nav a.sp-demo-active{color:#0759c7;background:rgba(210,230,255,.9);border-color:rgba(108,160,231,.22)}.sp-demo-sidebar-footer{margin-top:auto;padding:15px 10px 3px;border-top:1px solid rgba(125,159,196,.24);font-size:11px;color:#718ba9}
+.sp-demo-shell .sp-public-preview{width:100%;max-width:none;min-height:0;padding:0;background:none;display:grid;gap:17px;align-content:start}.sp-demo-shell .sp-public-preview .sp-heading{padding:5px 2px 0}.sp-demo-shell .sp-public-preview .sp-heading h1{font-size:clamp(28px,3vw,38px);color:#203752}.sp-demo-shell .sp-public-preview .sp-panel{background:rgba(255,255,255,.57);border:1px solid var(--sp-border);border-radius:20px;box-shadow:0 15px 35px rgba(32,78,128,.085),inset 0 1px 0 rgba(255,255,255,.9);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)}.sp-demo-shell .sp-public-preview .sp-hero{background:linear-gradient(110deg,rgba(255,255,255,.7),rgba(218,237,255,.42))}.sp-demo-shell .sp-public-preview .sp-entry{background:rgba(255,255,255,.4);border-color:rgba(171,199,230,.48)}.sp-demo-shell .sp-public-preview .sp-stats{gap:13px}.sp-demo-shell .sp-public-preview .sp-stats .sp-panel{min-height:116px}.sp-demo-shell .sp-public-preview .sp-alert{margin:0;border:1px solid rgba(238,197,111,.38);background:rgba(255,241,207,.65);backdrop-filter:blur(10px);font-size:13px}.sp-demo-shell .sp-public-preview .sp-preview-link{background:rgba(255,255,255,.6);border-color:rgba(160,191,225,.45);backdrop-filter:blur(12px)}.sp-demo-shell .sp-public-preview section[id]{scroll-margin-top:105px}
+@media(max-width:1050px){.sp-demo-layout{grid-template-columns:210px minmax(0,1fr);gap:14px}.sp-demo-sidebar{padding:15px 9px}.sp-demo-shell .sp-public-preview .sp-columns{grid-template-columns:1fr}}
+@media(max-width:740px){.sp-demo-topbar{min-height:65px;padding:10px 15px;gap:12px}.sp-demo-workspace{display:none}.sp-demo-layout{display:block;padding:14px}.sp-demo-sidebar{position:static;min-height:0;margin-bottom:15px;padding:10px;border-radius:16px}.sp-demo-side-profile,.sp-demo-side-label,.sp-demo-sidebar-footer{display:none}.sp-demo-sidebar nav{display:flex;gap:6px;overflow-x:auto}.sp-demo-sidebar nav a{white-space:nowrap;padding:10px;font-size:12px}.sp-demo-shell .sp-public-preview .sp-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.sp-demo-shell .sp-public-preview .sp-columns{grid-template-columns:1fr}}
+@media(max-width:420px){.sp-demo-user>span:last-child{display:none}.sp-demo-brand small{font-size:8px}.sp-demo-shell .sp-public-preview .sp-stats{grid-template-columns:1fr}}
+@media(prefers-reduced-transparency:reduce){.sp-demo-shell .sp-public-preview .sp-panel,.sp-demo-sidebar{background:#f8fbff;backdrop-filter:none;-webkit-backdrop-filter:none}}
+
+/* Sidebar-free student preview with accessible glass student switcher. */
+.sp-demo-layout.sp-demo-no-sidebar{display:block;max-width:1480px;margin:0 auto;padding:clamp(16px,2.5vw,34px)}
+.sp-demo-no-sidebar .sp-public-preview{max-width:none;width:100%}
+.sp-demo-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.sp-demo-actions label{font-size:12px;font-weight:750;color:#365c86}
+.sp-demo-actions select{min-width:230px;max-width:100%;padding:12px 35px 12px 14px;border:1px solid rgba(147,184,225,.55);border-radius:12px;background:rgba(255,255,255,.65);color:#193d67;box-shadow:0 8px 22px rgba(32,78,128,.08);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);font:inherit;font-size:13px;font-weight:650}
+.sp-demo-actions select:focus-visible{outline:3px solid #80b7ff;outline-offset:2px}
+@media(max-width:650px){.sp-demo-actions{width:100%}.sp-demo-actions select{flex:1;min-width:160px}.sp-demo-no-sidebar .sp-heading{align-items:flex-start}}
+
+/* Authenticated student portal: reuse the ERP shell and glass panel language. */
+.ciit-student-portal .sp-panel{background:rgba(255,255,255,.63);border:1px solid rgba(255,255,255,.72);border-radius:20px;box-shadow:0 14px 35px rgba(26,73,127,.09),inset 0 1px 0 rgba(255,255,255,.85);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+.ciit-student-portal .sp-hero{background:linear-gradient(110deg,rgba(255,255,255,.78),rgba(208,231,255,.48))}
+.ciit-student-portal .sp-entry{background:rgba(255,255,255,.4);border-color:rgba(142,180,222,.34)}
+html[data-theme="dark"] .ciit-student-portal .sp-panel{background:rgba(30,49,77,.7);border-color:rgba(141,176,217,.2);box-shadow:0 15px 35px rgba(0,0,0,.16)}
+html[data-theme="dark"] .ciit-student-portal .sp-entry{background:rgba(30,49,77,.45);border-color:rgba(141,176,217,.2)}
+@media(prefers-reduced-transparency:reduce){.ciit-student-portal .sp-panel{background:var(--ciit-surface,#fff);backdrop-filter:none;-webkit-backdrop-filter:none}}
+
+/* Public student view shares the ERP shell and global design tokens. */
+.ciit-student-public-shell .ciit-student-public-content{display:grid;gap:18px;max-width:none;padding:0}
+.ciit-student-public-shell .ciit-student-public-content .sp-heading{margin:0}
+.ciit-student-public-shell .ciit-student-public-content .sp-alert{margin:0}
+.ciit-student-public-shell .ciit-student-public-content section[id]{scroll-margin-top:95px}
+.ciit-student-public-shell .ciit-public-login-link{display:inline-flex;align-items:center;padding:9px 14px;border:1px solid rgba(255,255,255,.3);border-radius:10px;color:#fff;text-decoration:none;font-size:12px;font-weight:700}
+.ciit-student-public-shell .ciit-public-login-link:hover{background:rgba(255,255,255,.15);color:#fff}
+.ciit-student-public-shell .ciit-public-login-link:focus-visible{outline:3px solid #bfdbfe;outline-offset:2px}
+@media(max-width:700px){.ciit-student-public-shell .ciit-topbar{flex-wrap:wrap}.ciit-student-public-shell .ciit-portal-topbar-picker select{max-width:150px}.ciit-student-public-shell .ciit-student-public-content{gap:14px}}
+
+
+/* Signed-in student identity and logout control. */
+.ciit-student-public-shell .ciit-student-identity {
+  display: grid;
+  gap: 3px;
+  min-width: 0;
+  max-width: 225px;
+  color: #fff;
+}
+
+.ciit-student-public-shell .ciit-student-identity span {
+  font-size: 10px;
+  font-weight: 700;
+  opacity: .78;
+}
+
+.ciit-student-public-shell .ciit-student-identity strong {
+  font-size: 12px;
+  font-weight: 750;
+  overflow-wrap: anywhere;
+}
+
+.ciit-student-public-shell button.ciit-public-login-link {
+  background: transparent;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+@media (max-width: 600px) {
+  .ciit-student-public-shell .ciit-student-identity {
+    max-width: 110px;
+  }
+}
+
+/* Student My Profile: extend existing ERP panel and typography styles. */
+.sp-my-profile{display:grid;gap:18px}
+.sp-my-profile-photo{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+.sp-my-profile-avatar{width:104px;height:104px;flex:none;border-radius:22px;display:grid;place-items:center;overflow:hidden;background:var(--primary-subtle, #dbeafe);color:var(--primary, #1d4ed8);font-size:40px;font-weight:750}
+.sp-my-profile-avatar img,.sp-profile-avatar-image{display:block;width:100%;height:100%;object-fit:cover}
+.sp-profile-file-input{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}
+.sp-profile-upload-button{display:inline-flex;align-items:center;justify-content:center;margin-top:12px;padding:9px 14px;border-radius:9px;background:var(--primary, #2563eb);color:#fff;cursor:pointer;font-weight:650;font-size:13px}
+.sp-profile-file-input:focus-visible + .sp-profile-upload-button{outline:3px solid var(--primary, #2563eb);outline-offset:3px}
+.sp-my-profile-photo h2{margin:0 0 4px}
+.sp-my-profile-photo p{margin:5px 0}
+@media(max-width:600px){.sp-my-profile-photo{align-items:flex-start;gap:14px}.sp-my-profile-avatar{width:80px;height:80px;font-size:30px}}
+
+
+/* Signed-in student: compact glass profile and sidebar photo. */
+.ciit-student-public-shell .ciit-sidebar-avatar {
+  overflow: hidden;
+}
+
+.ciit-student-public-shell .ciit-sidebar-avatar .sp-profile-avatar-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.ciit-student-portal .sp-panel.sp-profile-glass {
+  padding: clamp(18px, 2.2vw, 28px);
+  background: linear-gradient(135deg, rgba(255, 255, 255, .8), rgba(233, 244, 255, .5));
+  border: 1px solid rgba(255, 255, 255, .82);
+  box-shadow: 0 16px 40px rgba(29, 75, 129, .09), inset 0 1px rgba(255, 255, 255, .85);
+  backdrop-filter: blur(22px) saturate(150%);
+  -webkit-backdrop-filter: blur(22px) saturate(150%);
+}
+
+.sp-profile-glass .sp-my-profile-photo {
+  align-items: center;
+  gap: 18px;
+}
+
+.sp-profile-glass .sp-my-profile-avatar {
+  width: 88px;
+  height: 88px;
+  border-radius: 20px;
+  font-size: 32px;
+}
+
+.sp-profile-glass .sp-my-profile-identity {
+  min-width: 0;
+  flex: 1;
+}
+
+.sp-profile-glass .sp-my-profile-identity h2 {
+  margin: 0 0 2px;
+  font-size: 20px;
+}
+
+.sp-profile-glass .sp-my-profile-identity p {
+  margin: 4px 0;
+}
+
+.sp-profile-glass .sp-profile-upload-button {
+  margin-top: 8px;
+}
+
+.sp-profile-glass .sp-profile-divider {
+  height: 1px;
+  margin: 20px 0 18px;
+  background: var(--ciit-border, #dce6f2);
+}
+
+.sp-profile-glass .sp-profile-details-title {
+  margin: 0 0 14px;
+  font-size: 17px;
+}
+
+.ciit-student-portal .sp-profile-details {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.ciit-student-portal .sp-profile-details > div {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: 5px;
+  padding: 12px 14px;
+  min-width: 0;
+  border: 1px solid rgba(143, 176, 213, .25);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, .38);
+}
+
+.ciit-student-portal .sp-profile-details dt {
+  font-size: 12px;
+  font-weight: 650;
+}
+
+.ciit-student-portal .sp-profile-details dd {
+  margin: 0;
+  text-align: left;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+html[data-theme="dark"] .ciit-student-portal .sp-panel.sp-profile-glass {
+  background: linear-gradient(135deg, rgba(31, 51, 78, .83), rgba(20, 36, 59, .73));
+  border-color: rgba(145, 177, 216, .23);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, .2);
+}
+
+html[data-theme="dark"] .ciit-student-portal .sp-profile-details > div {
+  background: rgba(13, 28, 47, .35);
+  border-color: rgba(145, 177, 216, .2);
+}
+
+@media (max-width: 1050px) {
+  .ciit-student-portal .sp-profile-details {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 650px) {
+  .ciit-student-portal .sp-profile-details {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 9px;
+  }
+
+  .ciit-student-portal .sp-profile-details > div {
+    padding: 10px 12px;
+  }
+
+  .sp-profile-glass .sp-my-profile-avatar {
+    width: 74px;
+    height: 74px;
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .ciit-student-portal .sp-panel.sp-profile-glass {
+    background: var(--ciit-surface, #fff);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+
+  .ciit-student-portal .sp-profile-details > div {
+    background: transparent;
+  }
+}
+
+
+/* Dedicated Student Portal pages share the existing responsive glass cards. */
+.ciit-student-public-shell .ciit-student-public-content .sp-section-page {
+  display: grid;
+  gap: 18px;
+  min-width: 0;
+}
+
+.ciit-student-public-shell .sp-section-page .sp-heading {
+  margin-bottom: 0;
+}
+
+.ciit-student-public-shell .sp-section-page > .sp-panel {
+  min-width: 0;
+}
+
+
+/* Student workspace dashboard: source-backed summaries, no simulated records. */
+.ciit-student-public-shell .sp-dashboard {
+  gap: 20px;
+}
+
+.ciit-student-public-shell .sp-dashboard-intro h1 {
+  font-size: clamp(26px, 2.5vw, 34px);
+  line-height: 1.2;
+}
+
+.ciit-student-public-shell .sp-dashboard-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(280px, 1fr);
+  align-items: stretch;
+  gap: 18px;
+  min-width: 0;
+}
+
+.ciit-student-public-shell .sp-dashboard-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  min-width: 0;
+  padding: clamp(18px, 2vw, 24px);
+}
+
+.ciit-student-public-shell .sp-dashboard-panel-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.ciit-student-public-shell .sp-dashboard-panel-heading h2 {
+  margin: 0;
+  font-size: 18px;
+  line-height: 1.35;
+}
+
+.ciit-student-public-shell .sp-dashboard-panel-heading p {
+  margin: 4px 0 0;
+  color: var(--ciit-muted, #687b94);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.ciit-student-public-shell .sp-dashboard-view-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  flex: none;
+  color: var(--ciit-primary, #1769d2);
+  font-size: 12px;
+  font-weight: 750;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.ciit-student-public-shell .sp-dashboard-view-link:hover {
+  text-decoration: underline;
+}
+
+.ciit-student-public-shell .sp-dashboard-view-link:focus-visible,
+.ciit-student-public-shell .sp-dashboard-shortcut:focus-visible {
+  outline: 3px solid #80b7ff;
+  outline-offset: 3px;
+}
+
+.ciit-student-public-shell .sp-dashboard-record-list {
+  display: grid;
+  gap: 9px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ciit-student-public-shell .sp-dashboard-record-list li {
+  display: flex;
+  gap: 11px;
+  align-items: center;
+  min-width: 0;
+  padding: 12px 13px;
+  border: 1px solid rgba(145, 176, 213, .29);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, .34);
+}
+
+.ciit-student-public-shell .sp-dashboard-item-icon {
+  display: grid;
+  place-items: center;
+  flex: 0 0 38px;
+  width: 38px;
+  height: 38px;
+  border-radius: 11px;
+  color: var(--ciit-primary, #1769d2);
+  background: rgba(37, 99, 235, .10);
+  font-size: 17px;
+}
+
+.ciit-student-public-shell .sp-dashboard-item-copy {
+  display: grid;
+  gap: 4px;
+  flex: 1;
+  min-width: 0;
+}
+
+.ciit-student-public-shell .sp-dashboard-item-copy strong,
+.ciit-student-public-shell .sp-dashboard-shortcut strong {
+  color: var(--ciit-text, #25364d);
+  font-size: 13px;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.ciit-student-public-shell .sp-dashboard-item-copy small,
+.ciit-student-public-shell .sp-dashboard-shortcut small {
+  color: var(--ciit-muted, #687b94);
+  font-size: 11px;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.ciit-student-public-shell .sp-dashboard-payment-amount {
+  margin-left: auto;
+  color: var(--ciit-text, #25364d);
+  font-size: 14px;
+  font-weight: 800;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.ciit-student-public-shell .sp-dashboard-empty {
+  margin: 0;
+  padding: 19px 13px;
+  border: 1px dashed rgba(145, 176, 213, .45);
+  border-radius: 13px;
+  color: var(--ciit-muted, #687b94);
+  background: rgba(255, 255, 255, .17);
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+.ciit-student-public-shell .sp-dashboard-empty-illustrated {
+  display: grid;
+  gap: 9px;
+  justify-items: center;
+  align-content: center;
+  flex: 1;
+  min-height: 155px;
+  text-align: center;
+}
+
+.ciit-student-public-shell .sp-dashboard-empty-illustrated > i {
+  color: var(--ciit-primary, #1769d2);
+  font-size: 24px;
+  opacity: .75;
+}
+
+.ciit-student-public-shell .sp-dashboard-empty-illustrated p,
+.ciit-student-public-shell .sp-dashboard-extra {
+  margin: 0;
+}
+
+.ciit-student-public-shell .sp-dashboard-extra {
+  color: var(--ciit-muted, #687b94);
+  font-size: 12px;
+}
+
+.ciit-student-public-shell .sp-dashboard-shortcuts {
+  display: grid;
+  gap: 9px;
+}
+
+.ciit-student-public-shell .sp-dashboard-shortcut {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  padding: 11px;
+  border: 1px solid rgba(145, 176, 213, .29);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, .34);
+  color: var(--ciit-text, #25364d);
+  text-decoration: none;
+  transition: background-color .15s ease, border-color .15s ease;
+}
+
+.ciit-student-public-shell .sp-dashboard-shortcut:hover {
+  background: rgba(214, 232, 255, .47);
+  border-color: rgba(83, 141, 209, .45);
+}
+
+.ciit-student-public-shell .sp-dashboard-shortcut > span:nth-child(2) {
+  display: grid;
+  flex: 1;
+  gap: 3px;
+  min-width: 0;
+}
+
+.ciit-student-public-shell .sp-dashboard-shortcut > .bi {
+  color: var(--ciit-muted, #687b94);
+  font-size: 12px;
+}
+
+.ciit-student-public-shell .sp-dashboard-learning-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.ciit-student-public-shell .sp-dashboard-learning-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  min-width: 0;
+  padding: 14px;
+  border: 1px solid rgba(145, 176, 213, .29);
+  border-radius: 13px;
+  background: rgba(255, 255, 255, .30);
+}
+
+.ciit-student-public-shell .sp-dashboard-learning-item > i {
+  color: var(--ciit-primary, #1769d2);
+  font-size: 19px;
+}
+
+.ciit-student-public-shell .sp-dashboard-learning-item strong {
+  display: block;
+  color: var(--ciit-text, #25364d);
+  font-size: 13px;
+  margin-bottom: 5px;
+}
+
+.ciit-student-public-shell .sp-dashboard-learning-item p {
+  margin: 0;
+  color: var(--ciit-muted, #687b94);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+html[data-theme="dark"] .ciit-student-public-shell .sp-dashboard-record-list li,
+html[data-theme="dark"] .ciit-student-public-shell .sp-dashboard-shortcut,
+html[data-theme="dark"] .ciit-student-public-shell .sp-dashboard-learning-item {
+  background: rgba(15, 31, 51, .35);
+  border-color: rgba(141, 176, 217, .20);
+}
+
+html[data-theme="dark"] .ciit-student-public-shell .sp-dashboard-empty {
+  background: rgba(15, 31, 51, .25);
+  border-color: rgba(141, 176, 217, .25);
+}
+
+html[data-theme="dark"] .ciit-student-public-shell .sp-dashboard-shortcut:hover {
+  background: rgba(58, 95, 145, .28);
+}
+
+@media (max-width: 1100px) {
+  .ciit-student-public-shell .sp-dashboard-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .ciit-student-public-shell .sp-dashboard-learning-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 650px) {
+  .ciit-student-public-shell .sp-dashboard {
+    gap: 14px;
+  }
+
+  .ciit-student-public-shell .sp-dashboard-grid {
+    gap: 14px;
+  }
+
+  .ciit-student-public-shell .sp-dashboard-panel {
+    padding: 16px;
+  }
+
+  .ciit-student-public-shell .sp-dashboard-payment-amount {
+    font-size: 12px;
+  }
+
+  .ciit-student-public-shell .sp-dashboard-record-list li {
+    padding: 10px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ciit-student-public-shell .sp-dashboard-shortcut {
+    transition: none;
+  }
+}
+
+
+/* Premium glass treatment, scoped to authenticated student pages only. */
+.ciit-student-public-shell .ciit-student-public-content {
+  position: relative;
+  isolation: isolate;
+  padding: clamp(16px, 2.2vw, 30px);
+  border: 1px solid rgba(255, 255, 255, .72);
+  border-radius: 26px;
+  background:
+    radial-gradient(ellipse at 95% 0%, rgba(136, 204, 255, .28), transparent 48%),
+    radial-gradient(ellipse at 4% 100%, rgba(166, 180, 255, .18), transparent 52%),
+    linear-gradient(135deg, rgba(255, 255, 255, .52), rgba(237, 246, 255, .35));
+  box-shadow: 0 24px 65px rgba(26, 68, 119, .10), inset 0 1px rgba(255, 255, 255, .8);
+}
+
+.ciit-student-public-shell .ciit-student-portal {
+  width: 100%;
+  max-width: none;
+  padding: 0;
+}
+
+.ciit-student-public-shell .ciit-student-portal .sp-panel {
+  border: 1px solid rgba(255, 255, 255, .82);
+  border-radius: 22px;
+  background: linear-gradient(145deg, rgba(255, 255, 255, .76), rgba(242, 249, 255, .46));
+  box-shadow: 0 15px 42px rgba(30, 74, 130, .085), inset 0 1px rgba(255, 255, 255, .88);
+  backdrop-filter: blur(22px) saturate(145%);
+  -webkit-backdrop-filter: blur(22px) saturate(145%);
+}
+
+.ciit-student-public-shell .ciit-student-portal .sp-heading {
+  padding: 5px 2px 7px;
+}
+
+.ciit-student-public-shell .ciit-student-portal .sp-heading h1 {
+  font-size: clamp(28px, 3vw, 40px);
+  letter-spacing: -.035em;
+  line-height: 1.15;
+}
+
+.ciit-student-public-shell .ciit-student-portal .sp-eyebrow {
+  letter-spacing: .17em;
+}
+
+.ciit-student-public-shell .ciit-student-portal .sp-preview {
+  border: 1px solid rgba(113, 170, 238, .22);
+  background: rgba(210, 230, 255, .5);
+}
+
+.ciit-student-public-shell .ciit-student-portal .sp-stats .sp-panel {
+  position: relative;
+  min-height: 122px;
+  padding: 20px;
+  overflow: hidden;
+}
+
+.ciit-student-public-shell .ciit-student-portal .sp-stats .sp-panel::before {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 3px;
+  background: linear-gradient(#5ab9ff, #536be9);
+  opacity: .75;
+}
+
+.ciit-student-public-shell .ciit-student-portal .sp-stats strong {
+  font-size: clamp(24px, 2.4vw, 34px);
+  letter-spacing: -.04em;
+}
+
+.ciit-student-public-shell .ciit-student-portal .sp-entry,
+.ciit-student-public-shell .ciit-student-portal .sp-dashboard-record-list li,
+.ciit-student-public-shell .ciit-student-portal .sp-dashboard-shortcut,
+.ciit-student-public-shell .ciit-student-portal .sp-dashboard-learning-item,
+.ciit-student-public-shell .ciit-student-portal .sp-profile-details > div {
+  border: 1px solid rgba(148, 187, 231, .35);
+  border-radius: 15px;
+  background: rgba(255, 255, 255, .45);
+  box-shadow: inset 0 1px rgba(255, 255, 255, .55);
+}
+
+.ciit-student-public-shell .ciit-student-portal .sp-entry {
+  padding: 18px;
+}
+
+.ciit-student-public-shell .ciit-student-portal .sp-dashboard-item-icon {
+  border-radius: 13px;
+  background: linear-gradient(140deg, rgba(93, 161, 246, .19), rgba(133, 155, 255, .11));
+}
+
+.ciit-student-public-shell .ciit-student-portal .sp-profile-upload-button {
+  border-radius: 11px;
+  box-shadow: 0 7px 18px rgba(37, 99, 235, .19);
+}
+
+.ciit-student-public-shell .ciit-student-portal .sp-dashboard-view-link,
+.ciit-student-public-shell .ciit-student-portal .sp-preview-link {
+  font-weight: 750;
+}
+
+html[data-theme="dark"] .ciit-student-public-shell .ciit-student-public-content {
+  border-color: rgba(146, 181, 227, .2);
+  background:
+    radial-gradient(ellipse at 95% 0%, rgba(44, 103, 164, .22), transparent 48%),
+    linear-gradient(135deg, rgba(19, 36, 59, .74), rgba(17, 30, 49, .62));
+  box-shadow: 0 22px 60px rgba(0, 0, 0, .2);
+}
+
+html[data-theme="dark"] .ciit-student-public-shell .ciit-student-portal .sp-panel {
+  background: linear-gradient(145deg, rgba(35, 56, 85, .78), rgba(20, 37, 60, .67));
+  border-color: rgba(146, 181, 227, .23);
+  box-shadow: 0 15px 38px rgba(0, 0, 0, .18);
+}
+
+html[data-theme="dark"] .ciit-student-public-shell .ciit-student-portal .sp-entry,
+html[data-theme="dark"] .ciit-student-public-shell .ciit-student-portal .sp-dashboard-record-list li,
+html[data-theme="dark"] .ciit-student-public-shell .ciit-student-portal .sp-dashboard-shortcut,
+html[data-theme="dark"] .ciit-student-public-shell .ciit-student-portal .sp-dashboard-learning-item,
+html[data-theme="dark"] .ciit-student-public-shell .ciit-student-portal .sp-profile-details > div {
+  background: rgba(17, 33, 55, .5);
+  border-color: rgba(146, 181, 227, .22);
+  box-shadow: inset 0 1px rgba(255, 255, 255, .035);
+}
+
+@media (max-width: 650px) {
+  .ciit-student-public-shell .ciit-student-public-content {
+    padding: 14px;
+    border-radius: 18px;
+  }
+
+  .ciit-student-public-shell .ciit-student-portal .sp-panel {
+    border-radius: 17px;
+  }
+
+  .ciit-student-public-shell .ciit-student-portal .sp-stats .sp-panel {
+    min-height: 100px;
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .ciit-student-public-shell .ciit-student-public-content,
+  .ciit-student-public-shell .ciit-student-portal .sp-panel {
+    background: var(--ciit-surface, #fff);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+}
+
+
+/* Student-only glass refinement: richer depth, precise interaction states. */
+.ciit-student-public-shell .ciit-student-portal .sp-panel {
+  background:
+    linear-gradient(125deg, rgba(255, 255, 255, .88), rgba(255, 255, 255, .42) 58%, rgba(218, 237, 255, .52));
+  box-shadow:
+    0 22px 55px rgba(26, 68, 119, .10),
+    0 3px 10px rgba(26, 68, 119, .045),
+    inset 0 1px 0 rgba(255, 255, 255, .96);
+}
+
+.ciit-student-public-shell .ciit-student-portal .sp-hero,
+.ciit-student-public-shell .ciit-student-portal .sp-profile-glass {
+  background:
+    radial-gradient(ellipse at 100% 0%, rgba(124, 192, 255, .26), transparent 60%),
+    linear-gradient(120deg, rgba(255, 255, 255, .86), rgba(224, 241, 255, .48));
+}
+
+.ciit-student-public-shell .ciit-student-portal .sp-heading h1 {
+  font-weight: 800;
+  letter-spacing: -.045em;
+}
+
+.ciit-student-public-shell .ciit-student-portal .sp-stats .sp-panel {
+  background:
+    radial-gradient(circle at 100% 0%, rgba(103, 176, 250, .14), transparent 65%),
+    linear-gradient(135deg, rgba(255, 255, 255, .88), rgba(241, 248, 255, .52));
+}
+
+.ciit-student-public-shell .ciit-student-portal .sp-stats .sp-panel::before {
+  width: 4px;
+  border-radius: 4px;
+  background: linear-gradient(180deg, #3a9ff4, #6568e9);
+}
+
+.ciit-student-public-shell .ciit-student-portal .sp-dashboard-panel-heading {
+  padding-bottom: 4px;
+}
+
+.ciit-student-public-shell .ciit-student-portal .sp-dashboard-panel-heading h2,
+.ciit-student-public-shell .ciit-student-portal .sp-panel > h2 {
+  letter-spacing: -.025em;
+}
+
+.ciit-student-public-shell .ciit-student-portal .sp-entry,
+.ciit-student-public-shell .ciit-student-portal .sp-dashboard-record-list li,
+.ciit-student-public-shell .ciit-student-portal .sp-dashboard-shortcut,
+.ciit-student-public-shell .ciit-student-portal .sp-dashboard-learning-item,
+.ciit-student-public-shell .ciit-student-portal .sp-profile-details > div {
+  background: linear-gradient(135deg, rgba(255, 255, 255, .69), rgba(240, 248, 255, .37));
+  box-shadow: 0 5px 18px rgba(28, 76, 131, .035), inset 0 1px rgba(255, 255, 255, .7);
+}
+
+.ciit-student-public-shell .ciit-student-portal .sp-dashboard-shortcut,
+.ciit-student-public-shell .ciit-student-portal .sp-profile-upload-button {
+  transition: background-color .18s ease, border-color .18s ease, box-shadow .18s ease, transform .18s ease;
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .ciit-student-public-shell .ciit-student-portal .sp-dashboard-shortcut:hover,
+  .ciit-student-public-shell .ciit-student-portal .sp-profile-upload-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 25px rgba(29, 83, 154, .12);
+  }
+}
+
+.ciit-student-public-shell .ciit-student-portal :is(a, button, input, select, label[for]):focus-visible {
+  outline: 3px solid #3d8de5;
+  outline-offset: 3px;
+}
+
+html[data-theme="dark"] .ciit-student-public-shell .ciit-student-portal .sp-panel,
+html[data-theme="dark"] .ciit-student-public-shell .ciit-student-portal .sp-hero,
+html[data-theme="dark"] .ciit-student-public-shell .ciit-student-portal .sp-profile-glass {
+  background:
+    radial-gradient(ellipse at 100% 0%, rgba(60, 119, 188, .19), transparent 60%),
+    linear-gradient(135deg, rgba(38, 60, 91, .86), rgba(20, 37, 60, .73));
+}
+
+html[data-theme="dark"] .ciit-student-public-shell .ciit-student-portal .sp-stats .sp-panel {
+  background:
+    radial-gradient(circle at 100% 0%, rgba(63, 127, 198, .18), transparent 65%),
+    linear-gradient(135deg, rgba(38, 60, 91, .86), rgba(20, 37, 60, .73));
+}
+
+html[data-theme="dark"] .ciit-student-public-shell .ciit-student-portal .sp-entry,
+html[data-theme="dark"] .ciit-student-public-shell .ciit-student-portal .sp-dashboard-record-list li,
+html[data-theme="dark"] .ciit-student-public-shell .ciit-student-portal .sp-dashboard-shortcut,
+html[data-theme="dark"] .ciit-student-public-shell .ciit-student-portal .sp-dashboard-learning-item,
+html[data-theme="dark"] .ciit-student-public-shell .ciit-student-portal .sp-profile-details > div {
+  background: linear-gradient(135deg, rgba(35, 57, 85, .62), rgba(17, 33, 55, .48));
+  box-shadow: inset 0 1px rgba(255, 255, 255, .045);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ciit-student-public-shell .ciit-student-portal .sp-dashboard-shortcut,
+  .ciit-student-public-shell .ciit-student-portal .sp-profile-upload-button {
+    transition: none;
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .ciit-student-public-shell .ciit-student-portal .sp-panel,
+  .ciit-student-public-shell .ciit-student-portal .sp-hero,
+  .ciit-student-public-shell .ciit-student-portal .sp-profile-glass,
+  .ciit-student-public-shell .ciit-student-portal .sp-stats .sp-panel {
+    background: var(--ciit-surface, #fff);
+  }
+}
+
+
+/* Keep page titles comfortably inset from the glass workspace edges. */
+.ciit-student-public-shell .ciit-student-public-content > .sp-heading,
+.ciit-student-public-shell .ciit-student-public-content .sp-section-page > .sp-heading {
+  width: 100%;
+  padding: 18px 20px 8px;
+  margin: 0;
+}
+
+.ciit-student-public-shell .ciit-student-public-content .sp-section-page {
+  gap: 22px;
+}
+
+@media (max-width: 650px) {
+  .ciit-student-public-shell .ciit-student-public-content > .sp-heading,
+  .ciit-student-public-shell .ciit-student-public-content .sp-section-page > .sp-heading {
+    padding: 10px 8px 4px;
+  }
+}
+
+
+/* Light-mode student backdrop: cool tint makes existing translucent glass visible.
+   Kept separate from dark mode and from staff/ERP shared layout styles. */
+html:not([data-theme="dark"]) .ciit-student-public-shell .ciit-content {
+  background:
+    radial-gradient(ellipse at 88% 8%, rgba(123, 173, 234, .25), transparent 45%),
+    linear-gradient(135deg, #e2edf9 0%, #cbdff3 54%, #e0e4f6 100%);
+}
+
+html:not([data-theme="dark"]) .ciit-student-public-shell .ciit-student-public-content {
+  background:
+    radial-gradient(ellipse at 95% 4%, rgba(74, 157, 232, .24), transparent 45%),
+    radial-gradient(ellipse at 4% 95%, rgba(118, 122, 216, .16), transparent 50%),
+    linear-gradient(125deg, rgba(214, 232, 250, .68), rgba(197, 220, 245, .57));
+  border-color: rgba(255, 255, 255, .68);
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  html:not([data-theme="dark"]) .ciit-student-public-shell .ciit-content {
+    background: #e2edf9;
+  }
+
+  html:not([data-theme="dark"]) .ciit-student-public-shell .ciit-student-public-content {
+    background: #d7e6f7;
+  }
+}
+
+
+/* Student course and payment detail cards. */
+.ciit-student-public-shell .sp-student-detail-card { padding: 20px; }
+.ciit-student-public-shell .sp-student-detail-header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 16px; }
+.ciit-student-public-shell .sp-student-detail-header h3 { margin: 0; }
+.ciit-student-public-shell .sp-student-status { border-radius: 999px; padding: 6px 12px; background: rgba(43, 117, 214, .12); color: var(--ciit-primary, #1769d2); font-size: 12px; font-weight: 750; }
+.ciit-student-public-shell .sp-student-detail-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin: 0; }
+.ciit-student-public-shell .sp-student-detail-grid > div { min-width: 0; }
+.ciit-student-public-shell .sp-student-detail-grid dt { font-size: 12px; color: var(--ciit-muted, #687b94); margin-bottom: 5px; }
+.ciit-student-public-shell .sp-student-detail-grid dd { margin: 0; font-weight: 650; overflow-wrap: anywhere; }
+.ciit-student-public-shell .sp-student-detail-wide { grid-column: 1 / -1; }
+.ciit-student-public-shell .sp-student-payment-summary { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-bottom: 18px; }
+.ciit-student-public-shell .sp-student-payment-summary > div { padding: 18px; border-radius: 16px; border: 1px solid var(--ciit-border, #dce6f2); background: rgba(255, 255, 255, .32); display: grid; gap: 8px; }
+.ciit-student-public-shell .sp-student-payment-summary span { font-size: 13px; color: var(--ciit-muted, #687b94); }
+.ciit-student-public-shell .sp-student-payment-summary strong { font-size: 24px; }
+@media (max-width: 700px) { .ciit-student-public-shell .sp-student-detail-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 420px) { .ciit-student-public-shell .sp-student-detail-grid, .ciit-student-public-shell .sp-student-payment-summary { grid-template-columns: 1fr; } }
+
+
+/* Align Profile and Courses titles with the same inset as other student pages. */
+.ciit-student-public-shell .ciit-student-public-content .sp-my-profile > .sp-heading,
+.ciit-student-public-shell .ciit-student-public-content .sp-section-page > .sp-heading {
+  box-sizing: border-box;
+  padding: 18px 20px 8px;
+  margin: 0;
+}
+
+@media (max-width: 650px) {
+  .ciit-student-public-shell .ciit-student-public-content .sp-my-profile > .sp-heading,
+  .ciit-student-public-shell .ciit-student-public-content .sp-section-page > .sp-heading {
+    padding: 10px 8px 4px;
+  }
+}
+
+
+/* Compact, accessible single-expand student detail cards. */
+.ciit-student-public-shell .sp-student-detail-card {
+  padding: 0;
+  overflow: hidden;
+}
+.ciit-student-public-shell .sp-student-detail-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  width: 100%;
+  padding: 17px 20px;
+  border: 0;
+  border-radius: inherit;
+  background: transparent;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.ciit-student-public-shell .sp-student-detail-toggle:focus-visible {
+  outline: 3px solid #2779d9;
+  outline-offset: -3px;
+}
+.ciit-student-public-shell .sp-student-detail-main {
+  display: grid;
+  gap: 5px;
+  min-width: 0;
+}
+.ciit-student-public-shell .sp-student-detail-main small {
+  color: var(--ciit-muted, #687b94);
+  font-size: 12px;
+}
+.ciit-student-public-shell .sp-student-detail-actions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-shrink: 0;
+}
+.ciit-student-public-shell .sp-student-detail-card > .sp-student-detail-grid {
+  padding: 18px 20px 20px;
+  border-top: 1px solid rgba(116, 152, 196, .2);
+}
+
+.ciit-student-public-shell .sp-student-invoice-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  padding: 0 20px 20px;
+}
+
+.ciit-student-public-shell .sp-student-invoice-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--ciit-primary, #1769d2);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.ciit-student-public-shell .sp-student-invoice-button:disabled {
+  opacity: .6;
+  cursor: wait;
+}
+
+.ciit-student-public-shell .sp-student-invoice-button:focus-visible {
+  outline: 3px solid #80b7ff;
+  outline-offset: 2px;
+}
+
+.ciit-student-public-shell .sp-student-invoice-error {
+  margin: 0;
+  color: #b42318;
+}
+
+
+/* Staff Student Portal: compact identity and scrollable payment history. */
+main.ciit-student-portal {
+  padding-top: 8px;
+}
+
+main.ciit-student-portal .sp-hero {
+  padding: 14px 18px;
+  gap: 14px;
+}
+
+main.ciit-student-portal .sp-hero .sp-avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 13px;
+  font-size: 18px;
+}
+
+main.ciit-student-portal .sp-hero h2 {
+  margin: 2px 0;
+  font-size: 21px;
+}
+
+main.ciit-student-portal .sp-hero p {
+  margin: 2px 0;
+  font-size: 12px;
+}
+
+main.ciit-student-portal .sp-staff-payment-list {
+  max-height: 260px;
+  min-height: 0;
+  grid-auto-rows: max-content;
+  align-content: start;
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior-y: contain;
+  scrollbar-gutter: stable;
+  padding-right: 5px;
+}
+
+main.ciit-student-portal .sp-staff-payment-list:focus-visible {
+  outline: 3px solid var(--ciit-primary, #1769d2);
+  outline-offset: 3px;
+  border-radius: 8px;
+}
+
+@media (max-width: 600px) {
+  main.ciit-student-portal .sp-staff-payment-list {
+    max-height: 230px;
+  }
+
+  main.ciit-student-portal .sp-hero {
+    padding: 12px 14px;
+  }
+}
+
+
+/* Staff Student Portal: show two batches or three payments before scrolling.
+   Both cards have independent, matching heights regardless of record count. */
+main.ciit-student-portal .sp-columns > .sp-staff-record-panel {
+  display: flex;
+  flex-direction: column;
+  align-self: start;
+  height: 370px;
+  min-height: 0;
+}
+
+main.ciit-student-portal .sp-staff-record-panel > .sp-stack {
+  flex: 1 1 auto;
+  min-height: 0;
+  grid-auto-rows: max-content;
+  align-content: start;
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior-y: contain;
+  scrollbar-gutter: stable;
+  padding-right: 5px;
+}
+
+main.ciit-student-portal .sp-staff-record-panel > .sp-staff-batch-list {
+  max-height: none;
+}
+
+main.ciit-student-portal .sp-staff-record-panel > .sp-staff-payment-list {
+  max-height: none;
+}
+
+main.ciit-student-portal .sp-staff-record-panel > .sp-stack:focus-visible {
+  outline: 3px solid var(--ciit-primary, #1769d2);
+  outline-offset: -3px;
+  border-radius: 8px;
+}
+
+@media (max-width: 600px) {
+  main.ciit-student-portal .sp-columns > .sp-staff-record-panel {
+    height: 350px;
+  }
+}
+
+
+/* Student self-service profile editor; existing ERP glass tokens and panels retained. */
+.ciit-student-public-shell .sp-profile-editor {
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px solid var(--ciit-border, rgba(143, 176, 213, .4));
+}
+
+.ciit-student-public-shell .sp-profile-edit-form {
+  display: grid;
+  gap: 15px;
+}
+
+.ciit-student-public-shell .sp-profile-edit-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.ciit-student-public-shell .sp-profile-edit-field {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+  color: var(--ciit-text, #25364d);
+  font-size: 13px;
+  font-weight: 650;
+}
+
+.ciit-student-public-shell .sp-profile-edit-field input,
+.ciit-student-public-shell .sp-profile-edit-field textarea {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  padding: 10px 12px;
+  border: 1px solid var(--ciit-border, #c4d4e7);
+  border-radius: 10px;
+  background: var(--ciit-surface, #fff);
+  color: var(--ciit-text, #25364d);
+  font: inherit;
+  font-weight: 500;
+}
+
+.ciit-student-public-shell .sp-profile-edit-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.ciit-student-public-shell .sp-profile-edit-button,
+.ciit-student-public-shell .sp-profile-cancel-button {
+  border-radius: 10px;
+  padding: 10px 16px;
+  border: 1px solid var(--ciit-border, #c4d4e7);
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.ciit-student-public-shell .sp-profile-edit-button {
+  border-color: transparent;
+  background: var(--ciit-primary, #1769d2);
+  color: #fff;
+}
+
+.ciit-student-public-shell .sp-profile-cancel-button {
+  background: var(--ciit-surface, #fff);
+  color: var(--ciit-text, #25364d);
+}
+
+.ciit-student-public-shell .sp-profile-edit-actions button:disabled {
+  opacity: .55;
+  cursor: not-allowed;
+}
+
+.ciit-student-public-shell .sp-profile-edit-actions button:focus-visible,
+.ciit-student-public-shell .sp-profile-edit-field :focus-visible {
+  outline: 3px solid #80b7ff;
+  outline-offset: 2px;
+}
+
+@media (max-width: 650px) {
+  .ciit-student-public-shell .sp-profile-edit-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+
+/* Student-only attendance, inside assigned batch cards. */
+.ciit-student-public-shell .sp-batch-attendance {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--ciit-border, #dce6f2);
+}
+.ciit-student-public-shell .sp-batch-attendance-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  padding: 9px 12px;
+  border: 1px solid var(--ciit-border, #dce6f2);
+  border-radius: 9px;
+  background: var(--ciit-surface, #fff);
+  color: var(--ciit-text, #25364d);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+.ciit-student-public-shell .sp-batch-attendance-toggle span {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.ciit-student-public-shell .sp-batch-attendance-toggle:focus-visible,
+.ciit-student-public-shell .sp-batch-attendance-retry:focus-visible {
+  outline: 2px solid #2563eb;
+  outline-offset: 2px;
+}
+.ciit-student-public-shell .sp-batch-attendance-content { margin-top: 12px; }
+.ciit-student-public-shell .sp-batch-attendance-summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.ciit-student-public-shell .sp-batch-attendance-summary span {
+  padding: 6px 10px;
+  border: 1px solid var(--ciit-border, #dce6f2);
+  border-radius: 8px;
+  font-size: 12px;
+}
+.ciit-student-public-shell .sp-batch-attendance-scroll {
+  overflow: auto;
+  border: 1px solid var(--ciit-border, #dce6f2);
+  border-radius: 9px;
+}
+.ciit-student-public-shell .sp-batch-attendance-table {
+  width: 100%;
+  min-width: 380px;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+.ciit-student-public-shell .sp-batch-attendance-table th,
+.ciit-student-public-shell .sp-batch-attendance-table td {
+  text-align: left;
+  padding: 9px 12px;
+  border-bottom: 1px solid var(--ciit-border, #dce6f2);
+}
+.ciit-student-public-shell .sp-batch-attendance-table th {
+  color: var(--ciit-muted, #687b94);
+  background: var(--ciit-surface, #f3f7fc);
+  font-size: 11px;
+}
+.ciit-student-public-shell .sp-batch-attendance-table tr:last-child td { border-bottom: 0; }
+.ciit-student-public-shell .sp-batch-attendance-badge {
+  display: inline-block;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.ciit-student-public-shell .sp-batch-attendance-badge.is-present { background: #dcfce7; color: #166534; }
+.ciit-student-public-shell .sp-batch-attendance-badge.is-absent { background: #fee2e2; color: #991b1b; }
+.ciit-student-public-shell .sp-batch-attendance-badge.is-unmarked { background: #e2e8f0; color: #475569; }
+html[data-theme="dark"] .ciit-student-public-shell .sp-batch-attendance-badge.is-present { background: #14532d; color: #bbf7d0; }
+html[data-theme="dark"] .ciit-student-public-shell .sp-batch-attendance-badge.is-absent { background: #7f1d1d; color: #fecaca; }
+html[data-theme="dark"] .ciit-student-public-shell .sp-batch-attendance-badge.is-unmarked { background: #334155; color: #e2e8f0; }
+.ciit-student-public-shell .sp-batch-attendance-retry {
+  margin-left: 10px;
+  border: 1px solid var(--ciit-border, #dce6f2);
+  border-radius: 7px;
+  padding: 5px 10px;
+  color: var(--ciit-text, #25364d);
+  background: var(--ciit-surface, #fff);
+  cursor: pointer;
+}
+
+/* Independent password visibility controls in the student profile. */
+.ciit-student-public-shell .sp-password-input {
+  position: relative;
+  min-width: 0;
+}
+.ciit-student-public-shell .sp-profile-edit-field .sp-password-input input {
+  padding-inline-end: 46px;
+}
+.ciit-student-public-shell .sp-password-toggle {
+  position: absolute;
+  inset-inline-end: 5px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--ciit-text, #25364d);
+  font-size: 17px;
+  cursor: pointer;
+}
+.ciit-student-public-shell .sp-password-toggle:hover:not(:disabled) {
+  background: rgba(127, 157, 193, .15);
+}
+.ciit-student-public-shell .sp-password-toggle:disabled {
+  opacity: .55;
+  cursor: not-allowed;
+}
+
+/* Recorded lectures are scoped to the assigned batch card in the student portal. */
+.ciit-student-public-shell .sp-batch-playlist {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 14px;
+  padding: 12px;
+  border: 1px solid var(--ciit-border, #dce6f2);
+  border-radius: 10px;
+  background: var(--ciit-surface, #fff);
+}
+.ciit-student-public-shell .sp-batch-playlist-info {
+  flex: 1 1 180px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.ciit-student-public-shell .sp-batch-playlist-info h4 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 5px;
+  font-size: 14px;
+  font-weight: 700;
+}
+.ciit-student-public-shell .sp-batch-playlist-info h4 i {
+  color: #dc2626;
+  font-size: 17px;
+}
+.ciit-student-public-shell .sp-batch-playlist-info .sp-batch-playlist-title {
+  color: var(--ciit-text, #25364d);
+  font-weight: 650;
+}
+.ciit-student-public-shell .sp-batch-playlist-info .sp-batch-playlist-key {
+  font-size: 12px;
+}
+.ciit-student-public-shell .sp-batch-playlist-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  max-width: 100%;
+  padding: 9px 13px;
+  border-radius: 9px;
+  color: #fff;
+  background: #c81e1e;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 700;
+}
+.ciit-student-public-shell .sp-batch-playlist-link:hover {
+  color: #fff;
+  background: #a91515;
+  text-decoration: none;
+}
+.ciit-student-public-shell .sp-batch-playlist-link:focus-visible {
+  outline: 2px solid #2563eb;
+  outline-offset: 2px;
+}
+@media (max-width: 600px) {
+  .ciit-student-public-shell .sp-batch-playlist-link {
+    width: 100%;
+  }
+}
+
+/* Student-login Dashboard only: compact glass mosaic, without repeated navigation. */
+.ciit-student-public-shell .ciit-student-portal .sp-dashboard-mosaic {
+  container-name: student-mosaic;
+  container-type: inline-size;
+  gap: 12px;
+  min-width: 0;
+}
+.sp-dashboard-mosaic .sp-mosaic-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  align-items: start;
+  gap: 12px;
+  min-width: 0;
+}
+.sp-dashboard-mosaic .sp-mosaic-side {
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+}
+.ciit-student-public-shell .sp-dashboard-mosaic .sp-dashboard-panel {
+  padding: 16px;
+  gap: 10px;
+}
+.ciit-student-public-shell .sp-dashboard-mosaic .sp-dashboard-panel-heading {
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-bottom: 0;
+}
+.sp-dashboard-mosaic .sp-mosaic-summary {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+.sp-dashboard-mosaic .sp-mosaic-summary > div {
+  flex: 1;
+  min-width: 0;
+}
+.sp-dashboard-mosaic .sp-mosaic-summary h2 {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.4;
+}
+.sp-dashboard-mosaic .sp-mosaic-value {
+  display: block;
+  margin: 1px 0 3px;
+  color: var(--ciit-text, #25364d);
+  font-size: clamp(22px, 2vw, 30px);
+  font-weight: 800;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+.ciit-student-public-shell .ciit-student-portal .sp-dashboard-mosaic .sp-mosaic-courses {
+  background: linear-gradient(140deg, rgba(213,232,255,.82), rgba(255,255,255,.76));
+}
+.ciit-student-public-shell .ciit-student-portal .sp-dashboard-mosaic .sp-mosaic-finance {
+  background: linear-gradient(140deg, rgba(210,246,239,.83), rgba(255,255,255,.78));
+}
+.ciit-student-public-shell .ciit-student-portal .sp-dashboard-mosaic .sp-mosaic-batches {
+  background: linear-gradient(140deg, rgba(231,225,255,.83), rgba(255,255,255,.78));
+}
+html[data-theme="dark"] .ciit-student-public-shell .ciit-student-portal .sp-dashboard-mosaic .sp-mosaic-courses {
+  background: linear-gradient(140deg, #203c5b, #182b42);
+}
+html[data-theme="dark"] .ciit-student-public-shell .ciit-student-portal .sp-dashboard-mosaic .sp-mosaic-finance {
+  background: linear-gradient(140deg, #193e45, #182d3b);
+}
+html[data-theme="dark"] .ciit-student-public-shell .ciit-student-portal .sp-dashboard-mosaic .sp-mosaic-batches {
+  background: linear-gradient(140deg, #30364f, #1e2c43);
+}
+.ciit-student-public-shell .ciit-student-portal .sp-dashboard-mosaic .sp-mosaic-finance .sp-dashboard-item-icon {
+  color: #08776d;
+  background: rgba(18,148,132,.12);
+}
+.ciit-student-public-shell .ciit-student-portal .sp-dashboard-mosaic .sp-mosaic-batches .sp-dashboard-item-icon {
+  color: #6650b3;
+  background: rgba(112,90,190,.13);
+}
+html[data-theme="dark"] .ciit-student-public-shell .ciit-student-portal .sp-dashboard-mosaic .sp-mosaic-finance .sp-dashboard-item-icon,
+html[data-theme="dark"] .sp-dashboard-mosaic .sp-mosaic-payments .sp-dashboard-payment-amount {
+  color: #8de0d5;
+}
+html[data-theme="dark"] .ciit-student-public-shell .ciit-student-portal .sp-dashboard-mosaic .sp-mosaic-batches .sp-dashboard-item-icon {
+  color: #c2b4ff;
+}
+html[data-theme="dark"] .ciit-student-public-shell .sp-dashboard-mosaic .sp-dashboard-view-link,
+html[data-theme="dark"] .ciit-student-public-shell .ciit-student-portal .sp-dashboard-mosaic .sp-mosaic-courses .sp-dashboard-item-icon {
+  color: #a8cbff;
+}
+.ciit-student-public-shell .sp-dashboard-mosaic .sp-dashboard-record-list {
+  gap: 7px;
+}
+.ciit-student-public-shell .ciit-student-portal .sp-dashboard-mosaic .sp-dashboard-record-list li {
+  padding: 8px 10px;
+  border-radius: 10px;
+  gap: 9px;
+}
+.ciit-student-public-shell .sp-dashboard-mosaic .sp-dashboard-record-list .sp-dashboard-item-icon {
+  flex: 0 0 30px;
+  width: 30px;
+  height: 30px;
+  font-size: 15px;
+}
+.ciit-student-public-shell .sp-dashboard-mosaic .sp-dashboard-item-copy { gap: 2px; }
+.ciit-student-public-shell .sp-dashboard-mosaic .sp-dashboard-empty {
+  padding: 9px 11px;
+  overflow-wrap: anywhere;
+}
+.ciit-student-public-shell .sp-dashboard-mosaic .sp-mosaic-payments .sp-dashboard-record-list {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.ciit-student-public-shell .sp-dashboard-mosaic .sp-mosaic-payments .sp-dashboard-record-list li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: 5px;
+}
+.sp-dashboard-mosaic .sp-mosaic-payments .sp-dashboard-item-icon { display: none; }
+.ciit-student-public-shell .sp-dashboard-mosaic .sp-mosaic-payments .sp-dashboard-payment-amount {
+  margin: 2px 0 0;
+  color: #08776d;
+  text-align: left;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  font-size: 18px;
+}
+html[data-theme="dark"] .ciit-student-public-shell .sp-dashboard-mosaic .sp-mosaic-payments .sp-dashboard-payment-amount {
+  color: #8de0d5;
+}
+.ciit-student-public-shell .ciit-student-portal .sp-dashboard-mosaic .sp-mosaic-learning {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px 14px;
+}
+.sp-dashboard-mosaic .sp-mosaic-learning > i { color: var(--ciit-primary, #1769d2); }
+.sp-dashboard-mosaic .sp-mosaic-learning > div { min-width: 0; }
+.sp-dashboard-mosaic .sp-mosaic-learning h2 { margin: 0 0 3px; font-size: 13px; }
+.sp-dashboard-mosaic .sp-mosaic-learning p {
+  margin: 0;
+  color: var(--ciit-muted, #687b94);
+  font-size: 12px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+@container student-mosaic (width < 680px) {
+  .sp-dashboard-mosaic .sp-mosaic-grid { grid-template-columns: minmax(0, 1fr); }
+  .sp-dashboard-mosaic .sp-mosaic-side { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
+}
+@container student-mosaic (width < 420px) {
+  .sp-dashboard-mosaic .sp-mosaic-side,
+  .ciit-student-public-shell .sp-dashboard-mosaic .sp-mosaic-payments .sp-dashboard-record-list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Glass Dock: reuse the compact student record styles, without a second layout shell. */
+.ciit-student-public-shell .ciit-student-portal .sp-dashboard-dock .sp-dock-summary {
+  padding: 12px 16px;
+  background: linear-gradient(135deg, rgba(225,238,255,.88), rgba(255,255,255,.72));
+}
+html[data-theme="dark"] .ciit-student-public-shell .ciit-student-portal .sp-dashboard-dock .sp-dock-summary {
+  background: linear-gradient(135deg, #20364e, #192c42);
+}
+.sp-dashboard-dock .sp-dock-metrics {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin: 0;
+}
+.sp-dashboard-dock .sp-dock-metric {
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  grid-template-rows: auto auto;
+  gap: 5px;
+  padding: 6px 8px;
+  text-align: center;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.sp-dashboard-dock .sp-dock-metric + .sp-dock-metric {
+  border-inline-start: 1px solid var(--ciit-border, #dce6f2);
+}
+.sp-dashboard-dock .sp-dock-metric dt {
+  grid-row: 2;
+  color: var(--ciit-muted, #687b94);
+  font-size: 12px;
+  font-weight: 600;
+}
+.sp-dashboard-dock .sp-dock-metric dd {
+  grid-row: 1;
+  display: grid;
+  justify-items: center;
+  gap: 5px;
+  min-width: 0;
+  margin: 0;
+  color: var(--ciit-text, #25364d);
+  font-size: clamp(18px, 1.9vw, 25px);
+  font-weight: 800;
+  line-height: 1.25;
+  font-variant-numeric: tabular-nums;
+  max-width: 100%;
+}
+.ciit-student-public-shell .ciit-student-portal .sp-dashboard-dock .sp-dock-metric .sp-dashboard-item-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 11px;
+}
+.ciit-student-public-shell .ciit-student-portal .sp-dashboard-dock .sp-dock-violet .sp-dashboard-item-icon { color: #6650b3; background: rgba(112,90,190,.13); }
+.ciit-student-public-shell .ciit-student-portal .sp-dashboard-dock .sp-dock-amber .sp-dashboard-item-icon { color: #925610; background: rgba(197,132,39,.13); }
+.ciit-student-public-shell .ciit-student-portal .sp-dashboard-dock .sp-dock-teal .sp-dashboard-item-icon { color: #08776d; background: rgba(18,148,132,.12); }
+html[data-theme="dark"] .ciit-student-public-shell .ciit-student-portal .sp-dashboard-dock .sp-dock-blue .sp-dashboard-item-icon { color: #a8cbff; }
+html[data-theme="dark"] .ciit-student-public-shell .ciit-student-portal .sp-dashboard-dock .sp-dock-violet .sp-dashboard-item-icon { color: #c2b4ff; }
+html[data-theme="dark"] .ciit-student-public-shell .ciit-student-portal .sp-dashboard-dock .sp-dock-amber .sp-dashboard-item-icon { color: #e6bd7c; }
+html[data-theme="dark"] .ciit-student-public-shell .ciit-student-portal .sp-dashboard-dock .sp-dock-teal .sp-dashboard-item-icon { color: #8de0d5; }
+.sp-dashboard-dock .sp-dock-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 5px;
+  padding: 4px;
+  border: 1px solid var(--ciit-border, #dce6f2);
+  border-radius: 12px;
+  background: rgba(127,157,193,.10);
+}
+.sp-dashboard-dock .sp-dock-tabs button {
+  min-width: 0;
+  min-height: 42px;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  background: transparent;
+  padding: 7px 8px;
+  color: var(--ciit-text, #25364d);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 650;
+  overflow-wrap: anywhere;
+}
+.sp-dashboard-dock .sp-dock-tabs button[aria-selected="true"] {
+  background: var(--ciit-surface, #fff);
+  border-color: rgba(90,146,215,.45);
+  color: var(--ciit-primary, #1769d2);
+  box-shadow: 0 2px 6px rgba(18,45,76,.10);
+}
+html[data-theme="dark"] .sp-dashboard-dock .sp-dock-tabs button[aria-selected="true"] {
+  background: #294765;
+  color: #d8eaff;
+  border-color: #517ba7;
+}
+.sp-dashboard-dock .sp-dock-tabs button:focus-visible,
+.sp-dashboard-dock .sp-dock-tab-panel:focus-visible {
+  outline: 2px solid #5793ee;
+  outline-offset: 2px;
+}
+.sp-dashboard-dock .sp-dock-tab-panel {
+  display: grid;
+  gap: 10px;
+  min-width: 0;
+}
+.sp-dashboard-dock .sp-dock-tab-panel[hidden] { display: none; }
+.ciit-student-public-shell .sp-dashboard-dock .sp-dashboard-panel-heading h2 {
+  font-size: 16px;
+  line-height: 1.5;
+}
+.ciit-student-public-shell .sp-dashboard-dock .sp-dashboard-view-link {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  max-width: 100%;
+}
+.ciit-student-public-shell .sp-dashboard-dock .sp-dashboard-payment-amount {
+  max-width: 45%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  font-variant-numeric: tabular-nums;
+}
+html[data-theme="dark"] .ciit-student-public-shell .sp-dashboard-dock .sp-dashboard-payment-amount { color: #8de0d5; }
+@container student-mosaic (width < 460px) {
+  .sp-dashboard-dock .sp-dock-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .sp-dashboard-dock .sp-dock-metric:nth-child(3) { border-inline-start: 0; }
+}
+@container student-mosaic (width < 260px) {
+  .sp-dashboard-dock .sp-dock-metrics { grid-template-columns: minmax(0, 1fr); }
+  .sp-dashboard-dock .sp-dock-metric + .sp-dock-metric { border-inline-start: 0; }
+}
+
+/* Keep document width stable when student pages switch between short and tall records.
+   Scope to the student login shell; staff and login screens keep their existing layout. */
+html:has(.ciit-student-public-shell) {
+  scrollbar-gutter: stable;
+}
+@supports not (scrollbar-gutter: stable) {
+  html:has(.ciit-student-public-shell) { overflow-y: scroll; }
+}
+
+/* Glass Dock: all previews share one natural-height grid track.
+   Invisible panels contribute their real content height but cannot receive focus. */
+.ciit-student-public-shell .ciit-student-public-content .sp-section-page.sp-dashboard-dock {
+  gap: 12px;
+}
+.sp-dashboard-dock .sp-dock-panels {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  min-width: 0;
+}
+.sp-dashboard-dock .sp-dock-panels > .sp-dock-tab-panel {
+  grid-area: 1 / 1;
+  align-content: start;
+  align-self: start;
+  min-width: 0;
+}
+.sp-dashboard-dock .sp-dock-tab-panel[aria-hidden="true"] {
+  visibility: hidden;
+  pointer-events: none;
+}
+.sp-dashboard-dock .sp-dock-tabs button {
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: background-color .15s ease, border-color .15s ease, color .15s ease;
+}
+.ciit-student-public-shell .ciit-student-portal .sp-dashboard-dock .sp-dock-content {
+  padding: 14px;
+  gap: 10px;
+}
+.ciit-student-public-shell .ciit-student-portal .sp-dashboard-dock .sp-dock-summary {
+  padding: 10px 14px;
+}
+.sp-dashboard-dock .sp-dock-metric { padding-block: 4px; }
+.ciit-student-public-shell .ciit-student-portal .sp-dashboard-dock .sp-dashboard-record-list li {
+  min-height: 44px;
+  padding-block: 7px;
+}
+.sp-dashboard-dock .sp-dock-tab-panel .sp-dashboard-panel-heading > h2 {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.ciit-student-public-shell .sp-dashboard-dock .sp-dashboard-view-link {
+  min-height: 32px;
+  flex-shrink: 1;
+}
+.sp-dashboard-dock .sp-dock-metric dd > span:last-child { min-width: 0; max-width: 100%; overflow-wrap: anywhere; }
+html[data-theme="dark"] .ciit-student-public-shell .sp-dashboard-dock .sp-mosaic-learning > i { color: #a8cbff; }
+@media (prefers-reduced-motion: reduce) {
+  .sp-dashboard-dock .sp-dock-tabs button { transition: none; }
+}
+
+/* Student profile and password tables, scoped to the signed-in portal. */
+.ciit-student-public-shell .sp-account-table {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  font-size: 11px;
+  color: var(--ciit-text);
+}
+.ciit-student-public-shell .sp-account-table th,
+.ciit-student-public-shell .sp-account-table td {
+  padding: 8px 12px;
+  border: 1px solid var(--ciit-border);
+  text-align: left;
+  vertical-align: middle;
+  overflow-wrap: anywhere;
+}
+.ciit-student-public-shell .sp-account-table th {
+  width: 28%;
+  background: var(--ciit-surface);
+  font-weight: 650;
+}
+.ciit-student-public-shell .sp-account-table td > div + div {
+  margin-top: 4px;
+}
+.ciit-student-public-shell .sp-account-table td.sp-profile-edit-field {
+  display: table-cell;
+}
+@media (max-width: 600px) {
+  .ciit-student-public-shell .sp-account-table th { width: 36%; }
+  .ciit-student-public-shell .sp-account-table th,
+  .ciit-student-public-shell .sp-account-table td { padding: 7px; }
+}
+
+/* Keep profile identity, personal details and password in independent panels. */
+.ciit-student-public-shell .sp-my-profile {
+  gap: 14px;
+}
+.ciit-student-public-shell .sp-personal-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.ciit-student-public-shell .sp-personal-heading h2 {
+  margin: 0;
+  font-size: 12px;
+}
+.ciit-student-public-shell .sp-my-profile .sp-account-table {
+  border: 1px solid var(--ciit-border, #cbd5e1);
+  background: var(--ciit-surface, #fff);
+}
+.ciit-student-public-shell .sp-my-profile .sp-account-table th,
+.ciit-student-public-shell .sp-my-profile .sp-account-table td {
+  border: 1px solid var(--ciit-border, #cbd5e1);
+  padding: 7px 12px;
+  font-size: 11px;
+}
+.ciit-student-public-shell .sp-my-profile .sp-account-table th {
+  width: 24%;
+  background: #eef3f9;
+  color: #334155;
+}
+html[data-theme="dark"] .ciit-student-public-shell .sp-my-profile .sp-account-table th {
+  background: #20334b;
+  color: #e2e8f0;
+}
+html[data-theme="dark"] .ciit-student-public-shell .sp-my-profile .sp-account-table td {
+  background: #152438;
+  border-color: #34465c;
+}
+html[data-theme="dark"] .ciit-student-public-shell .sp-my-profile .sp-account-table th {
+  border-color: #34465c;
+}
+.ciit-student-public-shell .sp-personal-table td.sp-profile-edit-field {
+  font-weight: 500;
+}
+.ciit-student-public-shell .sp-personal-value {
+  display: grid;
+  grid-template-columns: 80px minmax(0, 1fr);
+  align-items: center;
+  gap: 8px;
+}
+.ciit-student-public-shell .sp-personal-value > span {
+  color: var(--ciit-muted);
+}
+.ciit-student-public-shell .sp-name-inputs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+.ciit-student-public-shell .sp-my-profile .sp-profile-edit-field input,
+.ciit-student-public-shell .sp-my-profile .sp-profile-edit-field textarea {
+  padding: 6px 9px;
+  border-radius: 5px;
+  font-size: 11px;
+}
+@media (max-width: 600px) {
+  .ciit-student-public-shell .sp-my-profile .sp-account-table th { width: 34%; }
+  .ciit-student-public-shell .sp-personal-value,
+  .ciit-student-public-shell .sp-name-inputs { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* Personal details: compact record table, without nested label columns. */
+.ciit-student-public-shell .ciit-student-portal .sp-my-profile .sp-personal-panel {
+  padding: 12px;
+  border-radius: 8px;
+  background: var(--ciit-surface, #fff);
+  box-shadow: none;
+}
+.ciit-student-public-shell .sp-personal-heading {
+  margin-bottom: 10px;
+}
+.ciit-student-public-shell .sp-my-profile .sp-personal-table th {
+  width: 22%;
+  font-weight: 600;
+}
+.ciit-student-public-shell .sp-my-profile .sp-personal-table td {
+  font-weight: 400;
+}
+.ciit-student-public-shell .sp-my-profile .sp-personal-table th,
+.ciit-student-public-shell .sp-my-profile .sp-personal-table td {
+  padding: 8px 12px;
+  line-height: 1.5;
+}
+html[data-theme="dark"] .ciit-student-public-shell .ciit-student-portal .sp-my-profile .sp-personal-panel {
+  background: #112033;
+}
+html[data-theme="dark"] .ciit-student-public-shell .sp-my-profile .sp-personal-table th {
+  background: #192b40;
+}
+html[data-theme="dark"] .ciit-student-public-shell .sp-my-profile .sp-personal-table td {
+  background: #112033;
+}
+@media (max-width: 600px) {
+  .ciit-student-public-shell .sp-my-profile .sp-personal-table th { width: 34%; }
+}
+
+/* Signed-in student course and payment records. */
+.ciit-student-public-shell .ciit-student-portal .sp-record-panel {
+  padding: 12px;
+  border-radius: 8px;
+  background: var(--ciit-surface);
+  box-shadow: none;
+}
+.ciit-student-public-shell .sp-course-record-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: 14px;
+  align-items: start;
+}
+.ciit-student-public-shell .sp-record-pane { min-width: 0; }
+.ciit-student-public-shell .sp-record-panel h2 { font-size: 12px; margin: 0 0 10px; }
+.ciit-student-public-shell .sp-record-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 11px;
+  color: var(--ciit-text);
+}
+.ciit-student-public-shell .sp-record-table th,
+.ciit-student-public-shell .sp-record-table td {
+  border: 1px solid var(--ciit-border);
+  padding: 8px;
+  text-align: left;
+  vertical-align: middle;
+  overflow-wrap: anywhere;
+}
+.ciit-student-public-shell .sp-record-table th { background: #eef3f9; color: #334155; font-weight: 650; }
+html[data-theme="dark"] .ciit-student-public-shell .sp-record-panel { background: #112033; }
+html[data-theme="dark"] .ciit-student-public-shell .sp-record-table th { background: #20334b; color: #e2e8f0; }
+.ciit-student-public-shell .sp-record-actions { display: flex; flex-wrap: wrap; gap: 5px; }
+.ciit-student-public-shell .sp-record-actions button {
+  border: 1px solid var(--ciit-border);
+  border-radius: 5px;
+  padding: 5px 8px;
+  background: var(--ciit-surface);
+  color: var(--ciit-text);
+  font-size: 11px;
+  white-space: nowrap;
+}
+.ciit-student-public-shell .sp-record-actions button:not(:disabled):hover { background: #2459a4; color: white; }
+.ciit-student-public-shell .sp-record-actions button:disabled { opacity: .55; }
+.ciit-student-public-shell .sp-record-panel .sp-student-payment-summary { margin-bottom: 14px; }
+html[data-theme="dark"] .ciit-student-public-shell .sp-record-panel .sp-student-payment-summary > div { background: #192b40; }
+@media (max-width: 1100px) {
+  .ciit-student-public-shell .sp-course-record-layout { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* Course records: solid surfaces and visible cell boundaries in both themes. */
+.ciit-student-public-shell :is(#student-course, #student-payments).sp-record-panel {
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  padding: 14px;
+}
+.ciit-student-public-shell :is(#student-course, #student-payments) .sp-course-record-layout {
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+}
+.ciit-student-public-shell :is(#student-course, #student-payments) .sp-course-table-wrap {
+  overflow-x: auto;
+}
+.ciit-student-public-shell :is(#student-course, #student-payments) .sp-record-table {
+  background: #ffffff;
+  color: #24364b;
+  border: 1px solid #b8c5d4;
+  table-layout: auto;
+}
+.ciit-student-public-shell :is(#student-course, #student-payments) .sp-record-table th,
+.ciit-student-public-shell :is(#student-course, #student-payments) .sp-record-table td {
+  border: 1px solid #b8c5d4;
+  padding: 8px 12px;
+  line-height: 1.5;
+  overflow-wrap: normal;
+}
+.ciit-student-public-shell :is(#student-course, #student-payments) .sp-record-table th {
+  background: #e4edf7;
+  color: #233b55;
+}
+.ciit-student-public-shell :is(#student-course, #student-payments) .sp-course-list tbody tr:nth-child(even) td {
+  background: #f3f6fa;
+}
+.ciit-student-public-shell :is(#student-course, #student-payments) .sp-course-list th:not(:first-child),
+.ciit-student-public-shell :is(#student-course, #student-payments) .sp-course-list td:not(:first-child) {
+  width: 1%;
+  white-space: nowrap;
+}
+.ciit-student-public-shell :is(#student-course, #student-payments) .sp-course-list td:nth-child(2) {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.ciit-student-public-shell :is(#student-course, #student-payments) .sp-course-view {
+  border: 1px solid #4679b9;
+  border-radius: 4px;
+  background: transparent;
+  color: #2459a4;
+  padding: 5px 9px;
+  font-size: 11px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.ciit-student-public-shell :is(#student-course, #student-payments) .sp-course-view:hover,
+.ciit-student-public-shell :is(#student-course, #student-payments) .sp-course-view[aria-expanded="true"] {
+  background: #2459a4;
+  color: #fff;
+}
+.ciit-student-public-shell :is(#student-course, #student-payments) .sp-course-detail {
+  margin-top: 0;
+  max-width: none;
+}
+.ciit-student-public-shell :is(#student-course, #student-payments) .sp-course-detail-table th {
+  width: 38%;
+}
+html[data-theme="dark"] .ciit-student-public-shell :is(#student-course, #student-payments).sp-record-panel {
+  background: #112033;
+  border-color: #40546c;
+}
+html[data-theme="dark"] .ciit-student-public-shell :is(#student-course, #student-payments) .sp-record-table {
+  color: #e2e8f0;
+  background: #132235;
+  border-color: #40546c;
+}
+html[data-theme="dark"] .ciit-student-public-shell :is(#student-course, #student-payments) .sp-record-table th,
+html[data-theme="dark"] .ciit-student-public-shell :is(#student-course, #student-payments) .sp-record-table td {
+  border-color: #40546c;
+}
+html[data-theme="dark"] .ciit-student-public-shell :is(#student-course, #student-payments) .sp-record-table th {
+  background: #243950;
+  color: #f1f5f9;
+}
+html[data-theme="dark"] .ciit-student-public-shell :is(#student-course, #student-payments) .sp-course-list tbody tr:nth-child(even) td {
+  background: #192a3e;
+}
+html[data-theme="dark"] .ciit-student-public-shell :is(#student-course, #student-payments) .sp-course-view {
+  color: #a8ceff;
+}
+html[data-theme="dark"] .ciit-student-public-shell :is(#student-course, #student-payments) .sp-course-view[aria-expanded="true"],
+html[data-theme="dark"] .ciit-student-public-shell :is(#student-course, #student-payments) .sp-course-view:hover {
+  color: #fff;
+}
+
+/* Independent master and detail tables; stack only on narrow content areas. */
+.ciit-student-public-shell #student-payments .sp-payment-record-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr);
+  gap: 14px;
+  align-items: start;
+}
+.ciit-student-public-shell :is(#student-course, #student-payments) {
+  container-type: inline-size;
+}
+.ciit-student-public-shell :is(#student-course, #student-payments) .sp-detail-pane {
+  min-width: 0;
+}
+.ciit-student-public-shell #student-payments .sp-payment-list th,
+.ciit-student-public-shell #student-payments .sp-payment-list td {
+  padding: 6px 7px;
+}
+.ciit-student-public-shell #student-payments .sp-payment-list td:not(:nth-child(2)),
+.ciit-student-public-shell #student-payments .sp-payment-list th:not(:nth-child(2)) {
+  white-space: nowrap;
+  width: 1%;
+}
+.ciit-student-public-shell #student-payments .sp-payment-list td:nth-child(2) {
+  overflow-wrap: anywhere;
+}
+.ciit-student-public-shell #student-payments .sp-payment-list .sp-record-actions {
+  flex-direction: column;
+  align-items: stretch;
+}
+.ciit-student-public-shell #student-payments .sp-payment-detail-table th {
+  width: 38%;
+}
+.ciit-student-public-shell :is(#student-course, #student-payments) .sp-record-table tr.is-selected td {
+  background: #dceaff;
+}
+html[data-theme="dark"] .ciit-student-public-shell :is(#student-course, #student-payments) .sp-record-table tr.is-selected td {
+  background: #244264;
+}
+@container (max-width: 760px) {
+  .ciit-student-public-shell #student-course .sp-course-record-layout,
+  .ciit-student-public-shell #student-payments .sp-payment-record-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

@@ -1,0 +1,2185 @@
+/* Global styles (ported from Angular src/styles.css) */
+
+/* Wrapper that replaces the Angular host element (<app-xyz>): it must not create a layout box. */
+.ciit-host { display: contents; }
+
+/* ================================
+   CIIT GLOBAL THEME VARIABLES
+   ================================ */
+
+:root {
+    --ciit-bg: #f3f7fc;
+    --ciit-surface: #ffffff;
+    --ciit-border: #dce6f2;
+
+    --ciit-text: #25364d;
+    --ciit-muted: #687b94;
+    --ciit-light-text: #91a0b4;
+
+    --ciit-primary: #1769d2;
+    --ciit-primary-hover: #e8f1ff;
+
+    --ciit-navbar: #104b91;
+    --ciit-navbar-text: #ffffff;
+
+    --ciit-logout: #174f91;
+    --ciit-logout-hover: #0d3b73;
+}
+
+
+/* ================================
+   GLOBAL
+   ================================ */
+
+* {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    margin: 0;
+    padding: 0;
+    min-height: 100%;
+}
+
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+
+/* ================================
+   LINKS
+   ================================ */
+
+a {
+    text-decoration: none;
+}
+
+
+/* ================================
+   NAVBAR
+   ================================ */
+
+.ciit-navbar {
+    height: 72px;
+
+    background: var(--ciit-navbar);
+
+    padding: 0 28px;
+
+    box-shadow:
+        0 3px 18px rgba(0, 0, 0, 0.14);
+
+    position: sticky;
+    top: 0;
+
+    z-index: 1000;
+}
+
+
+/* ================================
+   BRAND
+   ================================ */
+
+.ciit-brand {
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+
+    padding: 0;
+    margin: 0;
+
+    cursor: pointer;
+}
+
+.ciit-brand-name {
+    display: flex;
+
+    flex-direction: column;
+
+    justify-content: center;
+
+    line-height: 1.1;
+}
+
+.ciit-title {
+    color: var(--ciit-navbar-text);
+
+    font-size: 19px;
+
+    font-weight: 700;
+
+    letter-spacing: .02em;
+}
+
+.ciit-logo-sub {
+    color: #dceaff;
+
+    font-size: 10px;
+
+    font-weight: 500;
+
+    letter-spacing: .08em;
+
+    text-transform: uppercase;
+
+    margin-top: 4px;
+}
+
+
+/* ================================
+   NAVBAR RIGHT
+   ================================ */
+
+.ciit-nav-right {
+    display: flex;
+
+    align-items: center;
+
+    gap: 8px;
+}
+
+
+/* ================================
+   EMPLOYEE NAME
+   ================================ */
+
+.ciit-user-name {
+    color: var(--ciit-navbar-text);
+
+    font-size: 14px;
+
+    font-weight: 600;
+
+    padding: 8px 12px;
+}
+
+
+/* ================================
+   CHANGE PASSWORD
+   ================================ */
+
+.change-password-link {
+    color: #d6e8df !important;
+
+    border: 1px solid rgba(255, 255, 255, .10);
+
+    padding: 8px 13px !important;
+
+    border-radius: 6px;
+
+    font-size: 13px;
+
+    cursor: pointer;
+
+    transition:
+        background .2s ease,
+        color .2s ease;
+}
+
+.change-password-link:hover {
+    background: rgba(255, 255, 255, .10);
+
+    color: #ffffff !important;
+}
+
+
+/* ================================
+   LOGOUT
+   ================================ */
+
+.ciit-logout {
+    background: var(--ciit-logout);
+
+    color: #ffffff !important;
+
+    border: 1px solid #991b1b;
+
+    padding: 8px 15px !important;
+
+    border-radius: 6px;
+
+    font-size: 13px;
+
+    cursor: pointer;
+
+    transition:
+        background .2s ease,
+        color .2s ease;
+}
+
+.ciit-logout:hover {
+    background: var(--ciit-logout-hover) !important;
+
+    color: #ffffff !important;
+}
+
+
+/* ================================
+   MAIN PAGE
+   ================================ */
+
+.ciit-page {
+    min-height: calc(100vh - 72px);
+
+    padding: 24px;
+
+    background: var(--ciit-bg);
+}
+
+
+/* ================================
+   SIDEBAR
+   ================================ */
+
+.ciit-sidebar {
+    background: var(--ciit-surface);
+
+    border: 1px solid var(--ciit-border);
+
+    border-radius: 12px;
+
+    padding: 16px 12px;
+
+    box-shadow:
+        0 5px 22px rgba(15, 46, 34, .06);
+
+    position: sticky;
+
+    top: 96px;
+}
+
+
+/* ================================
+   SIDEBAR HEADER
+   ================================ */
+
+.ciit-sidebar-header {
+    padding: 4px 10px 14px;
+
+    border-bottom: 1px solid #edf1ef;
+
+    margin-bottom: 10px;
+}
+
+.ciit-sidebar-title {
+    color: var(--ciit-muted);
+
+    font-size: 10px;
+
+    font-weight: 700;
+
+    text-transform: uppercase;
+
+    letter-spacing: .10em;
+}
+
+.ciit-sidebar-subtitle {
+    color: var(--ciit-light-text);
+
+    font-size: 10px;
+
+    margin-top: 3px;
+}
+
+
+/* ================================
+   SIDEBAR LIST
+   ================================ */
+
+.ciit-sidebar-list {
+    border: none;
+
+    padding: 0;
+
+    margin: 0;
+}
+
+.ciit-sidebar-list .list-group-item {
+    border: none;
+
+    background: transparent;
+
+    padding: 0;
+
+    margin-bottom: 4px;
+}
+
+
+/* ================================
+   SIDEBAR MENU LINK
+   ================================ */
+
+.ciit-sidebar-list a {
+    display: flex;
+
+    align-items: center;
+
+    gap: 10px;
+
+    width: 100%;
+
+    color: var(--ciit-text);
+
+    font-size: 13px;
+
+    font-weight: 500;
+
+    padding: 10px 11px;
+
+    border-radius: 7px;
+
+    transition:
+        background .18s ease,
+        color .18s ease,
+        transform .18s ease;
+}
+
+.ciit-sidebar-list a:hover {
+    background: var(--ciit-primary-hover);
+
+    color: var(--ciit-primary);
+
+    transform: translateX(2px);
+}
+
+
+/* ================================
+   ACTIVE MENU
+   ================================ */
+
+.ciit-sidebar-list a.active-link {
+    background: var(--ciit-primary);
+
+    color: #ffffff;
+
+    font-weight: 600;
+
+    box-shadow:
+        0 4px 10px rgba(23, 105, 210, .20);
+}
+
+
+/* ================================
+   SIDEBAR ICON
+   ================================ */
+
+.ciit-sidebar-icon {
+    width: 20px;
+
+    height: 20px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    font-size: 13px;
+
+    flex-shrink: 0;
+}
+
+
+/* ================================
+   CONTENT
+   ================================ */
+
+.ciit-content {
+    min-height: calc(100vh - 120px);
+
+    background: var(--ciit-surface);
+
+    border: 1px solid var(--ciit-border);
+
+    border-radius: 12px;
+
+    padding: 24px;
+
+    box-shadow:
+        0 5px 25px rgba(15, 46, 34, .05);
+
+    overflow: hidden;
+}
+
+
+/* ================================
+   DARK THEME - READY FOR SETTINGS
+   ================================ */
+
+html[data-theme="dark"], [data-theme="dark"] {
+    color-scheme: dark;
+    --ciit-bg: #0b1220;
+    --ciit-surface: #111d2e;
+    --ciit-border: #273950;
+    --ciit-text: #e6eefb;
+    --ciit-muted: #a3b4cc;
+    --ciit-light-text: #8295b0;
+    --ciit-primary: #1677f9;
+    --ciit-primary-hover: #1b3453;
+    --ciit-navbar: #071b35;
+    --ciit-navbar-text: #ffffff;
+    --bg-main: #0b1220;
+    --bg-card: #111d2e;
+    --bg-sidebar: #101b2b;
+    --bg-input: #0e1929;
+    --bg-hover: #1a2c45;
+    --text-main: #e6eefb;
+    --text-secondary: #a3b4cc;
+    --text-muted: #8295b0;
+    --border: #273950;
+    --border-light: #22344b;
+    --primary: #1677f9;
+    --primary-dark: #0c62d6;
+    --navbar: #071b35;
+    --shadow: rgba(0,0,0,.32);
+}
+
+html[data-theme="light"] {
+    color-scheme: light;
+}
+
+/* ================================
+   DARK THEME SIDEBAR
+   ================================ */
+
+[data-theme="dark"] .ciit-sidebar-list a:hover {
+    color: #6ee7b7;
+}
+
+[data-theme="dark"] .ciit-sidebar-header {
+    border-bottom-color: var(--ciit-border);
+}
+
+
+/* ================================
+   RESPONSIVE
+   ================================ */
+
+@media (max-width: 991px) {
+
+    .ciit-navbar {
+        padding: 0 18px;
+    }
+
+    .ciit-page {
+        padding: 18px;
+    }
+
+    .ciit-sidebar {
+        position: static;
+
+        margin-bottom: 15px;
+    }
+
+    .ciit-content {
+        min-height: 70vh;
+    }
+}
+
+
+/* ================================
+   MOBILE
+   ================================ */
+
+@media (max-width: 576px) {
+
+    .ciit-navbar {
+        height: auto;
+
+        min-height: 68px;
+
+        padding: 10px 14px;
+    }
+
+    .ciit-nav-right {
+        flex-direction: column;
+
+        align-items: stretch;
+
+        gap: 4px;
+
+        padding: 12px 0;
+    }
+
+    .ciit-user-name {
+        text-align: center;
+    }
+
+    .change-password-link,
+    .ciit-logout {
+        text-align: center;
+    }
+
+    .ciit-page {
+        padding: 12px;
+    }
+
+    .ciit-content {
+        padding: 16px;
+    }
+}
+
+
+
+:root {
+    --bg-main: #f5f8f6;
+    --bg-card: #ffffff;
+    --bg-sidebar: #ffffff;
+    --bg-input: #ffffff;
+    --bg-hover: #eaf5f0;
+    --text-main: #202a26;
+    --text-secondary: #718078;
+    --text-muted: #89928f;
+    --border: #e2e9e5;
+    --border-light: #e9edeb;
+    --primary: #1769d2;
+    --primary-dark: #1054ae;
+    --navbar: #104b91;
+    --shadow: rgba(15,46,34,.08);
+}
+
+html[data-theme="dark"] {
+    --bg-main: #111817;
+    --bg-card: #18211f;
+    --bg-sidebar: #151e1c;
+    --bg-input: #1c2724;
+    --bg-hover: #20332e;
+    --text-main: #f1f5f3;
+    --text-secondary: #a9b7b1;
+    --text-muted: #82918b;
+    --border: #293936;
+    --border-light: #263532;
+    --primary: #1769d2;
+    --primary-dark: #1769d2;
+    --navbar: #09251c;
+    --shadow: rgba(0,0,0,.35);
+}
+
+html,
+body {
+    background: var(--bg-main);
+    color: var(--text-main);
+}
+
+html[data-theme="dark"],
+html[data-theme="dark"] body {
+    background: var(--bg-main) !important;
+    color: var(--text-main) !important;
+}
+
+/* ================================
+   CIIT BLUE / LIGHT + DARK THEMES
+   ================================ */
+html, body { background: var(--bg-main, var(--ciit-bg)); color: var(--text-main, var(--ciit-text)); transition: background-color .18s ease, color .18s ease; }
+html[data-theme="dark"] body { background: #0b1220 !important; color: #e6eefb !important; }
+html[data-theme="dark"] .ciit-page, html[data-theme="dark"] .ciit-content,
+html[data-theme="dark"] .ciit-sidebar, html[data-theme="dark"] .card,
+html[data-theme="dark"] .modal-content, html[data-theme="dark"] .dropdown-menu,
+html[data-theme="dark"] .list-group-item, html[data-theme="dark"] .table,
+html[data-theme="dark"] .table-light, html[data-theme="dark"] .bg-light {
+    background-color: var(--bg-card, #111d2e) !important; color: var(--text-main, #e6eefb) !important;
+    border-color: var(--border, #273950) !important;
+}
+html[data-theme="dark"] .card-header, html[data-theme="dark"] .modal-header,
+html[data-theme="dark"] .modal-footer { background-color: #16263b !important; color: #e6eefb !important; border-color: #273950 !important; }
+html[data-theme="dark"] .form-control, html[data-theme="dark"] .form-select,
+html[data-theme="dark"] textarea, html[data-theme="dark"] select, html[data-theme="dark"] input {
+    background-color: var(--bg-input, #0e1929); color: var(--text-main, #e6eefb); border-color: var(--border, #273950);
+}
+html[data-theme="dark"] .form-control::placeholder, html[data-theme="dark"] input::placeholder,
+html[data-theme="dark"] textarea::placeholder { color: #8295b0; }
+html[data-theme="dark"] .table { --bs-table-bg: #111d2e; --bs-table-color: #e6eefb; --bs-table-border-color: #273950; --bs-table-striped-bg: #142239; --bs-table-striped-color: #e6eefb; --bs-table-hover-bg: #1a2c45; --bs-table-hover-color: #fff; }
+html[data-theme="dark"] .text-dark, html[data-theme="dark"] .text-body { color: #e6eefb !important; }
+html[data-theme="dark"] .text-muted { color: #a3b4cc !important; }
+html[data-theme="dark"] .btn-close { filter: invert(1) grayscale(1); }
+html[data-theme="dark"] .alert-success { background: #102d45; color: #b9dcff; border-color: #24527c; }
+html[data-theme="dark"] .alert-danger { background: #3a1c2a; color: #ffd4df; border-color: #713149; }
+
+/* Replace the legacy green Bootstrap success palette with CIIT blue. */
+.btn-success, .bg-success { background-color: #1769d2 !important; border-color: #1769d2 !important; color: #fff !important; }
+.btn-success:hover { background-color: #1054ae !important; border-color: #1054ae !important; }
+.btn-outline-success { color: #1769d2 !important; border-color: #1769d2 !important; }
+.btn-outline-success:hover { background-color: #1769d2 !important; color: #fff !important; }
+.text-success { color: #1769d2 !important; }
+html[data-theme="dark"] .btn-success, html[data-theme="dark"] .bg-success { background-color: #1677f9 !important; border-color: #1677f9 !important; color: #fff !important; }
+html[data-theme="dark"] .btn-outline-primary { color: #7eb6ff !important; border-color: #438de7 !important; }
+html[data-theme="dark"] .btn-outline-primary:hover { background: #1677f9 !important; color: #fff !important; }
+html[data-theme="dark"] .bg-white { background-color: #111d2e !important; }
+html[data-theme="dark"] .border, html[data-theme="dark"] hr { border-color: #273950 !important; }
+
+
+
+/* Enquiry form - fix headings in the actual CIIT dark theme */
+html[data-theme="dark"] .enquiry-form-page .form-card {
+    background: var(--bg-card);
+    color: var(--text-main);
+    border-color: var(--border);
+}
+
+html[data-theme="dark"] .enquiry-form-page .form-title,
+html[data-theme="dark"] .enquiry-form-page .check-title {
+    background: #1a2c45 !important;
+    color: #e6eefb !important;
+    border-color: #273950 !important;
+}
+
+html[data-theme="dark"] .enquiry-form-page .form-title h1,
+html[data-theme="dark"] .enquiry-form-page .check-title,
+html[data-theme="dark"] .enquiry-form-page .check-title * {
+    color: #e6eefb !important;
+}
+
+html[data-theme="dark"] .enquiry-form-page .form-group label,
+html[data-theme="dark"] .enquiry-form-page .check-grid label {
+    color: #e6eefb;
+}
+
+html[data-theme="dark"] .enquiry-form-page .form-group input,
+html[data-theme="dark"] .enquiry-form-page .form-group select {
+    background: #0e1929;
+    color: #e6eefb;
+    border-color: #273950;
+}
+
+html[data-theme="dark"] .enquiry-form-page .back-link {
+    color: #8ec0ff;
+}
+
+
+/* =========================================
+   ENQUIRY FORM - CONSISTENT DARK MODE FIELDS
+   ========================================= */
+
+html[data-theme="dark"] .enquiry-form-page {
+    color: #e6eefb;
+}
+
+/* All form fields */
+html[data-theme="dark"] .enquiry-form-page input:not([type="checkbox"]):not([type="radio"]),
+html[data-theme="dark"] .enquiry-form-page select,
+html[data-theme="dark"] .enquiry-form-page textarea {
+    background-color: #0e1929 !important;
+    color: #e6eefb !important;
+    border: 1px solid #475569 !important;
+    border-radius: 5px;
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: 15px;
+    line-height: 1.5;
+    color-scheme: dark;
+}
+
+/* Date and number fields */
+html[data-theme="dark"] .enquiry-form-page input[type="date"],
+html[data-theme="dark"] .enquiry-form-page input[type="number"],
+html[data-theme="dark"] .enquiry-form-page input[type="tel"] {
+    background-color: #0e1929 !important;
+    color: #e6eefb !important;
+    color-scheme: dark;
+}
+
+/* Placeholder */
+html[data-theme="dark"] .enquiry-form-page input::placeholder,
+html[data-theme="dark"] .enquiry-form-page textarea::placeholder {
+    color: #a3b4cc !important;
+    opacity: 1;
+}
+
+/* Dropdown options */
+html[data-theme="dark"] .enquiry-form-page select option {
+    background-color: #111d2e;
+    color: #e6eefb;
+}
+
+/* Focus */
+html[data-theme="dark"] .enquiry-form-page input:focus,
+html[data-theme="dark"] .enquiry-form-page select:focus,
+html[data-theme="dark"] .enquiry-form-page textarea:focus {
+    border-color: #1677f9 !important;
+    outline: 2px solid rgba(22, 119, 249, .2);
+    outline-offset: 1px;
+}
+
+/* Keep checkbox and radio controls consistent */
+html[data-theme="dark"] .enquiry-form-page input[type="checkbox"],
+html[data-theme="dark"] .enquiry-form-page input[type="radio"] {
+    accent-color: #1677f9;
+}
+
+/* Consistent labels */
+html[data-theme="dark"] .enquiry-form-page .form-group label,
+html[data-theme="dark"] .enquiry-form-page .check-grid label {
+    color: #e6eefb !important;
+}
+
+
+/* ==========================================================
+   SHARED CIIT THEME LAYER
+   Applied consistently to Account, User Management,
+   Group Leader, Trainer and other feature sections.
+   This layer styles presentation only; it does not alter
+   component behavior, routing, forms or API workflows.
+   ========================================================== */
+
+:root {
+  --ciit-control-bg: #ffffff;
+  --ciit-control-text: #25364d;
+  --ciit-control-border: #d5e0ed;
+  --ciit-table-head: #edf3fa;
+  --ciit-hover: #e8f1ff;
+}
+
+html[data-theme="dark"] {
+  --ciit-control-bg: #0e1929;
+  --ciit-control-text: #e6eefb;
+  --ciit-control-border: #273950;
+  --ciit-table-head: #16263b;
+  --ciit-hover: #1b3453;
+}
+
+/* Consistent surfaces across feature modules */
+.ciit-content .card,
+.ciit-content .modal-content,
+.ciit-content .dropdown-menu,
+.ciit-content .list-group-item,
+.ciit-content .accordion-item,
+.ciit-content .nav-tabs,
+.ciit-content .tab-content,
+.ciit-content .table-responsive {
+  border-color: var(--ciit-border);
+}
+
+.ciit-content .card,
+.ciit-content .modal-content,
+.ciit-content .accordion-item {
+  background-color: var(--ciit-surface);
+  color: var(--ciit-text);
+}
+
+/* Consistent form controls */
+.ciit-content input:not([type="checkbox"]):not([type="radio"]),
+.ciit-content select,
+.ciit-content textarea,
+.ciit-content .form-control,
+.ciit-content .form-select {
+  color: var(--ciit-control-text);
+  background-color: var(--ciit-control-bg);
+  border-color: var(--ciit-control-border);
+}
+
+.ciit-content input:focus,
+.ciit-content select:focus,
+.ciit-content textarea:focus,
+.ciit-content .form-control:focus,
+.ciit-content .form-select:focus {
+  border-color: var(--ciit-primary);
+  box-shadow: 0 0 0 .2rem color-mix(in srgb, var(--ciit-primary) 18%, transparent);
+}
+
+/* Consistent table appearance */
+.ciit-content table thead th,
+.ciit-content .table thead th {
+  background-color: var(--ciit-table-head);
+  color: var(--ciit-text);
+  border-color: var(--ciit-border);
+}
+
+.ciit-content table tbody td,
+.ciit-content .table tbody td {
+  color: var(--ciit-text);
+  border-color: var(--ciit-border);
+}
+
+/* Consistent tabs and navigation */
+.ciit-content .nav-tabs .nav-link {
+  color: var(--ciit-muted);
+}
+.ciit-content .nav-tabs .nav-link.active {
+  color: var(--ciit-primary);
+  background-color: var(--ciit-surface);
+  border-color: var(--ciit-border) var(--ciit-border) var(--ciit-surface);
+}
+
+/* Sidebar menu: same active and hover treatment for every role */
+.ciit-sidebar-list a {
+  color: var(--ciit-text);
+}
+.ciit-sidebar-list a:hover {
+  background-color: var(--ciit-primary-hover);
+  color: var(--ciit-primary);
+}
+.ciit-sidebar-list a.active-link {
+  background-color: var(--ciit-primary);
+  color: #ffffff;
+}
+
+/* Dark theme text utilities used by legacy feature templates */
+html[data-theme="dark"] .ciit-content .text-dark,
+html[data-theme="dark"] .ciit-content label,
+html[data-theme="dark"] .ciit-content .form-label,
+html[data-theme="dark"] .ciit-content .card-title {
+  color: var(--ciit-text) !important;
+}
+html[data-theme="dark"] .ciit-content .bg-white,
+html[data-theme="dark"] .ciit-content .bg-light {
+  background-color: var(--ciit-surface) !important;
+  color: var(--ciit-text) !important;
+}
+html[data-theme="dark"] .ciit-content .border,
+html[data-theme="dark"] .ciit-content .border-bottom,
+html[data-theme="dark"] .ciit-content .border-top {
+  border-color: var(--ciit-border) !important;
+}
+
+
+/* ----------------------------------------------------------
+   Shared feature tables: use the available viewport height,
+   keep headers sticky, and contain overflow within each table.
+   ---------------------------------------------------------- */
+.ciit-content :is(
+  .table-responsive,
+  .table-wrap,
+  .report-table,
+  .batch-table-scroll,
+  .employee-table-scroll,
+  .course-table-scroll,
+  .enquiry-table-scroll,
+  .lead-table-scroll,
+  .fm-table-scroll
+) {
+  position: relative;
+  max-width: 100%;
+  max-height: min(62dvh, 620px);
+  overflow: auto !important;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(103, 132, 169, .38) transparent;
+}
+.ciit-content :is(
+  .table-responsive,
+  .table-wrap,
+  .report-table,
+  .batch-table-scroll,
+  .employee-table-scroll,
+  .course-table-scroll,
+  .enquiry-table-scroll,
+  .lead-table-scroll,
+  .fm-table-scroll
+) table { margin-bottom: 0; }
+.ciit-content :is(
+  .table-responsive,
+  .table-wrap,
+  .report-table,
+  .batch-table-scroll,
+  .employee-table-scroll,
+  .course-table-scroll,
+  .enquiry-table-scroll,
+  .lead-table-scroll,
+  .fm-table-scroll
+) thead th {
+  position: sticky !important;
+  top: 0;
+  z-index: 5;
+  background: var(--ciit-table-head, #edf3fa) !important;
+  box-shadow: 0 1px 0 var(--ciit-border, #dce6f2);
+}
+.ciit-content :is(
+  .table-responsive,
+  .table-wrap,
+  .report-table,
+  .batch-table-scroll,
+  .employee-table-scroll,
+  .course-table-scroll,
+  .enquiry-table-scroll,
+  .lead-table-scroll,
+  .fm-table-scroll
+) tbody tr:last-child td { border-bottom-width: 0; }
+.ciit-content :is(
+  .table-responsive,
+  .table-wrap,
+  .report-table,
+  .batch-table-scroll,
+  .employee-table-scroll,
+  .course-table-scroll,
+  .enquiry-table-scroll,
+  .lead-table-scroll,
+  .fm-table-scroll
+):focus-visible { outline: 2px solid var(--ciit-primary, #1769d2); outline-offset: 2px; }
+html[data-theme="dark"] .ciit-content :is(
+  .table-responsive,
+  .table-wrap,
+  .report-table,
+  .batch-table-scroll,
+  .employee-table-scroll,
+  .course-table-scroll,
+  .enquiry-table-scroll,
+  .lead-table-scroll,
+  .fm-table-scroll
+) thead th {
+  background: var(--ciit-table-head, #16263b) !important;
+}
+@media (max-width: 640px) {
+  .ciit-content :is(
+    .table-responsive,
+    .table-wrap,
+    .report-table,
+    .batch-table-scroll,
+    .employee-table-scroll,
+    .course-table-scroll,
+    .enquiry-table-scroll,
+    .lead-table-scroll,
+    .fm-table-scroll
+  ) { max-height: min(54dvh, 480px); }
+}
+
+/* Consistent, accessible controls across feature modules.
+   Variant colors remain semantic: primary, secondary, danger. */
+.ciit-content .btn {
+  min-height: 36px;
+  border-radius: 10px;
+  font-weight: 700;
+  letter-spacing: .005em;
+  transition: transform .16s ease, box-shadow .16s ease, background-color .16s ease, border-color .16s ease, color .16s ease;
+}
+.ciit-content .btn:not(:disabled):hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 15px rgba(28, 61, 101, .09);
+}
+.ciit-content .btn:active:not(:disabled) { transform: translateY(0); box-shadow: none; }
+.ciit-content button:not(.btn-close):not(.btn-link) {
+  transition: transform .16s ease, box-shadow .16s ease, background-color .16s ease, border-color .16s ease, color .16s ease;
+}
+.ciit-content button:focus-visible,
+.ciit-content a:focus-visible,
+.ciit-content input:focus-visible,
+.ciit-content select:focus-visible,
+.ciit-content textarea:focus-visible {
+  outline: 2px solid rgba(37,99,235,.55);
+  outline-offset: 2px;
+}
+.ciit-content :is(
+  .batch-primary, .course-primary-btn, .enquiry-primary-btn, .lead-primary-btn,
+  .employee-primary-btn, .fm-primary, .dashboard-refresh, .refresh-btn, .export-btn
+) {
+  min-height: 38px;
+  border-radius: 10px;
+  font-weight: 750;
+  letter-spacing: .005em;
+}
+.ciit-content :is(
+  .batch-secondary, .course-secondary-btn, .enquiry-secondary-btn, .lead-secondary-btn,
+  .employee-secondary-btn, .employee-clear-btn, .clear-btn
+) {
+  min-height: 36px;
+  border-radius: 9px;
+  font-weight: 700;
+}
+.ciit-content :is(
+  .batch-primary, .batch-secondary, .course-primary-btn, .course-secondary-btn,
+  .enquiry-primary-btn, .enquiry-secondary-btn, .lead-primary-btn, .lead-secondary-btn,
+  .employee-primary-btn, .employee-secondary-btn, .employee-clear-btn, .fm-primary
+):not(:disabled):hover {
+  transform: translateY(-1px);
+  box-shadow: 0 7px 17px rgba(35, 65, 105, .12);
+}
+.ciit-content :is(.batch-actions button, .course-actions button, .enquiry-actions button, .employee-actions button, .lead-followup-btn, .employee-pagination button) {
+  min-height: 30px;
+  padding: 6px 9px;
+  border-radius: 8px;
+  font-size: 10px;
+  font-weight: 750;
+}
+.ciit-content button:disabled { cursor: not-allowed; }
+@media (prefers-reduced-motion: reduce) {
+  .ciit-content *, .ciit-content *::before, .ciit-content *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
+
+
+/* Portal-backed feature dialogs stay tied to the viewport, not to a
+   transformed or blurred card inside the page. */
+.batch-modal-backdrop, .lead-modal-backdrop, .course-modal-backdrop,
+.employee-modal-backdrop, .fm-modal-backdrop {
+  position: fixed; inset: 0; z-index: 1400; display: flex;
+  align-items: center; justify-content: center; width: 100%; height: 100%;
+  min-height: 100dvh; max-width: none; padding: clamp(10px,2.2vw,24px);
+  overflow-y: auto; overscroll-behavior: contain; box-sizing: border-box;
+}
+.batch-modal, .lead-modal, .course-modal, .employee-modal, .fm-modal {
+  box-sizing: border-box; max-height: calc(100dvh - 32px);
+  margin: auto; overflow-y: auto; overscroll-behavior: contain;
+}
+@media (max-width: 640px) {
+  .batch-modal-backdrop, .lead-modal-backdrop, .course-modal-backdrop,
+  .employee-modal-backdrop, .fm-modal-backdrop { align-items: flex-start; padding: 10px; }
+  .batch-modal, .lead-modal, .course-modal, .employee-modal, .fm-modal {
+    width: 100%; max-height: calc(100dvh - 20px); margin: auto 0;
+  }
+}
+
+
+/* Dark theme styling for custom dialogs rendered directly under document.body. */
+html[data-theme="dark"] .lead-modal,
+html[data-theme="dark"] .course-modal,
+html[data-theme="dark"] .employee-modal,
+html[data-theme="dark"] .fm-modal {
+  border: 1px solid rgba(148,176,210,.2);
+  color: #e6eefb;
+  background: rgba(17,31,48,.98);
+}
+html[data-theme="dark"] .lead-modal > header,
+html[data-theme="dark"] .course-modal > header,
+html[data-theme="dark"] .employee-modal > header,
+html[data-theme="dark"] .fm-modal > header,
+html[data-theme="dark"] .lead-modal footer,
+html[data-theme="dark"] .course-modal footer,
+html[data-theme="dark"] .employee-modal footer {
+  border-color: rgba(148,176,210,.18);
+  background: rgba(25,45,68,.96);
+}
+html[data-theme="dark"] .lead-modal input,
+html[data-theme="dark"] .lead-modal select,
+html[data-theme="dark"] .lead-modal textarea,
+html[data-theme="dark"] .course-modal input,
+html[data-theme="dark"] .course-modal select,
+html[data-theme="dark"] .employee-modal input,
+html[data-theme="dark"] .employee-modal select,
+html[data-theme="dark"] .fm-modal input,
+html[data-theme="dark"] .fm-modal textarea {
+  border-color: #344b67;
+  color: #e6eefb;
+  background: #0c1a2b;
+}
+html[data-theme="dark"] .lead-modal label,
+html[data-theme="dark"] .course-modal label,
+html[data-theme="dark"] .employee-modal label,
+html[data-theme="dark"] .fm-modal label,
+html[data-theme="dark"] .fm-modal h2 {
+  color: #dce9f8;
+}
+html[data-theme="dark"] .lead-modal .lead-secondary-btn,
+html[data-theme="dark"] .course-modal .course-secondary-btn,
+html[data-theme="dark"] .employee-modal .employee-secondary-btn,
+html[data-theme="dark"] .fm-modal footer > button:first-child {
+  border-color: rgba(148,176,210,.2);
+  color: #dce9f8;
+  background: rgba(25,45,68,.9);
+}
+
+
+html[data-theme="dark"] .lead-modal header p,
+html[data-theme="dark"] .course-modal header p,
+html[data-theme="dark"] .employee-modal header p {
+  color: #9db1cb;
+}
+
+
+/* Shared row action menu: rendered in document.body to avoid table overflow clipping. */
+.ciit-row-actions-trigger {
+  display: inline-grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: 1px solid rgba(117,145,180,.28);
+  border-radius: 10px;
+  color: var(--ciit-text, #263b56);
+  background: rgba(255,255,255,.62);
+  box-shadow: 0 3px 10px rgba(31,58,91,.07), inset 0 1px 0 rgba(255,255,255,.8);
+  font-size: 13px;
+  font-weight: 900;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: background .16s ease, border-color .16s ease, box-shadow .16s ease, transform .16s ease;
+}
+.ciit-row-actions-trigger:hover:not(:disabled),
+.ciit-row-actions-trigger[aria-expanded="true"] {
+  border-color: rgba(37,99,235,.42);
+  color: #145fc5;
+  background: rgba(226,239,255,.9);
+  box-shadow: 0 5px 14px rgba(37,99,235,.13);
+}
+.ciit-row-actions-trigger:focus-visible {
+  outline: 2px solid rgba(37,99,235,.55);
+  outline-offset: 2px;
+}
+.ciit-row-actions-trigger:disabled { opacity: .5; cursor: not-allowed; }
+.ciit-row-actions-menu {
+  position: fixed;
+  z-index: 3200;
+  width: 196px;
+  max-height: min(240px, calc(100dvh - 16px));
+  overflow-y: auto;
+  padding: 5px;
+  border: 1px solid rgba(172,193,219,.56);
+  border-radius: 13px;
+  background: rgba(250,253,255,.94);
+  -webkit-backdrop-filter: blur(12px) saturate(135%);
+  backdrop-filter: blur(12px) saturate(135%);
+  box-shadow: 0 16px 42px rgba(18,38,67,.22), inset 0 1px 0 rgba(255,255,255,.9);
+  animation: ciit-row-menu-in .12s ease-out both;
+}
+@keyframes ciit-row-menu-in {
+  from { opacity: 0; transform: translateY(-3px) scale(.985); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+.ciit-row-actions-menu button {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: 36px;
+  padding: 8px 10px;
+  border: 0;
+  border-radius: 8px;
+  color: #2a405d;
+  background: transparent;
+  text-align: left;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 650;
+  cursor: pointer;
+}
+.ciit-row-actions-menu button:hover:not(:disabled),
+.ciit-row-actions-menu button:focus-visible {
+  outline: none;
+  color: #155fc5;
+  background: rgba(222,237,255,.82);
+}
+.ciit-row-actions-menu button.is-danger { color: #b42335; }
+.ciit-row-actions-menu button.is-danger:hover:not(:disabled),
+.ciit-row-actions-menu button.is-danger:focus-visible { color: #a4162a; background: rgba(255,230,234,.86); }
+.ciit-row-actions-menu button:disabled { opacity: .48; cursor: not-allowed; }
+html[data-theme="dark"] .ciit-row-actions-trigger {
+  border-color: rgba(148,176,210,.24);
+  color: #dce9f8;
+  background: rgba(19,37,59,.72);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.05);
+}
+html[data-theme="dark"] .ciit-row-actions-trigger:hover:not(:disabled),
+html[data-theme="dark"] .ciit-row-actions-trigger[aria-expanded="true"] {
+  border-color: rgba(96,165,250,.48);
+  color: #bfdbfe;
+  background: rgba(30,64,110,.72);
+}
+html[data-theme="dark"] .ciit-row-actions-menu {
+  border-color: rgba(148,176,210,.22);
+  background: rgba(15,29,47,.96);
+  box-shadow: 0 18px 46px rgba(0,0,0,.42), inset 0 1px 0 rgba(255,255,255,.04);
+}
+html[data-theme="dark"] .ciit-row-actions-menu button { color: #dce9f8; }
+html[data-theme="dark"] .ciit-row-actions-menu button:hover:not(:disabled),
+html[data-theme="dark"] .ciit-row-actions-menu button:focus-visible { color: #bfdbfe; background: rgba(42,76,119,.58); }
+html[data-theme="dark"] .ciit-row-actions-menu button.is-danger { color: #fda4af; }
+html[data-theme="dark"] .ciit-row-actions-menu button.is-danger:hover:not(:disabled) { background: rgba(159,18,57,.22); }
+
+/* Consistent glass table surfaces across feature modules. */
+.ciit-content .lead-table-card,
+.ciit-content .course-table-card,
+.ciit-content .employee-table-card,
+.ciit-content .enquiry-table-card,
+.ciit-content .batch-table-card,
+.ciit-content .fm-table-card,
+.ciit-content .ciit-data-card,
+.ciit-content .trainer-panel-card {
+  border: 1px solid rgba(185,204,229,.54);
+  border-radius: 16px;
+  background: linear-gradient(145deg, rgba(255,255,255,.82), rgba(241,247,255,.68));
+  box-shadow: 0 12px 34px rgba(40,72,112,.075), inset 0 1px 0 rgba(255,255,255,.86);
+  -webkit-backdrop-filter: blur(14px) saturate(135%);
+  backdrop-filter: blur(14px) saturate(135%);
+}
+.ciit-content .lead-table-scroll,
+.ciit-content .course-table-scroll,
+.ciit-content .employee-table-scroll,
+.ciit-content .enquiry-table-scroll,
+.ciit-content .batch-table-scroll,
+.ciit-content .fm-table-scroll {
+  max-height: min(66dvh, 680px);
+  overflow: auto;
+  border-radius: inherit;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(104,137,180,.42) transparent;
+}
+.ciit-content .lead-table,
+.ciit-content .course-table,
+.ciit-content .employee-table,
+.ciit-content .enquiry-table,
+.ciit-content .batch-table,
+.ciit-content .fm-table-card table {
+  border-collapse: separate;
+  border-spacing: 0;
+}
+.ciit-content .lead-table thead th,
+.ciit-content .course-table thead th,
+.ciit-content .employee-table thead th,
+.ciit-content .enquiry-table thead th,
+.ciit-content .batch-table thead th,
+.ciit-content .fm-table-card thead th {
+  position: sticky;
+  top: 0;
+  z-index: 4;
+  padding-top: 13px;
+  padding-bottom: 13px;
+  color: #526b89;
+  background: rgba(231,240,251,.94);
+  box-shadow: 0 1px 0 rgba(171,193,220,.55);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+}
+.ciit-content .lead-table tbody tr,
+.ciit-content .course-table tbody tr,
+.ciit-content .employee-table tbody tr,
+.ciit-content .enquiry-table tbody tr,
+.ciit-content .batch-table tbody tr,
+.ciit-content .fm-table-card tbody tr { transition: background .14s ease; }
+.ciit-content .lead-table tbody tr:hover,
+.ciit-content .course-table tbody tr:hover,
+.ciit-content .employee-table tbody tr:hover,
+.ciit-content .enquiry-table tbody tr:hover,
+.ciit-content .batch-table tbody tr:hover,
+.ciit-content .fm-table-card tbody tr:hover { background: rgba(216,233,255,.32); }
+.ciit-content .lead-table td:last-child,
+.ciit-content .course-table td:last-child,
+.ciit-content .employee-table td:last-child,
+.ciit-content .enquiry-table td:last-child,
+.ciit-content .batch-table td:last-child,
+.ciit-content .fm-table-card td:last-child { width: 68px; text-align: center; }
+html[data-theme="dark"] .ciit-content .lead-table-card,
+html[data-theme="dark"] .ciit-content .course-table-card,
+html[data-theme="dark"] .ciit-content .employee-table-card,
+html[data-theme="dark"] .ciit-content .enquiry-table-card,
+html[data-theme="dark"] .ciit-content .batch-table-card,
+html[data-theme="dark"] .ciit-content .fm-table-card,
+html[data-theme="dark"] .ciit-content .ciit-data-card,
+html[data-theme="dark"] .ciit-content .trainer-panel-card {
+  border-color: rgba(148,176,210,.18);
+  background: linear-gradient(145deg, rgba(19,36,57,.88), rgba(13,27,45,.82));
+  box-shadow: 0 14px 38px rgba(0,0,0,.2), inset 0 1px 0 rgba(255,255,255,.035);
+}
+html[data-theme="dark"] .ciit-content .lead-table thead th,
+html[data-theme="dark"] .ciit-content .course-table thead th,
+html[data-theme="dark"] .ciit-content .employee-table thead th,
+html[data-theme="dark"] .ciit-content .enquiry-table thead th,
+html[data-theme="dark"] .ciit-content .batch-table thead th,
+html[data-theme="dark"] .ciit-content .fm-table-card thead th {
+  color: #b7c9df;
+  background: rgba(25,45,68,.96);
+  box-shadow: 0 1px 0 rgba(148,176,210,.16);
+}
+html[data-theme="dark"] .ciit-content .lead-table tbody tr:hover,
+html[data-theme="dark"] .ciit-content .course-table tbody tr:hover,
+html[data-theme="dark"] .ciit-content .employee-table tbody tr:hover,
+html[data-theme="dark"] .ciit-content .enquiry-table tbody tr:hover,
+html[data-theme="dark"] .ciit-content .batch-table tbody tr:hover,
+html[data-theme="dark"] .ciit-content .fm-table-card tbody tr:hover { background: rgba(46,76,113,.28); }
+
+/* Portal dialogs must sit above sticky shell elements and retain their own theme tokens. */
+.lead-modal-backdrop, .course-modal-backdrop, .employee-modal-backdrop,
+.fm-modal-backdrop, .batch-modal-backdrop, .ciit-modal-backdrop {
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 3000 !important;
+  width: 100vw;
+  min-height: 100dvh;
+  box-sizing: border-box;
+  padding: clamp(10px, 2.2vw, 24px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  isolation: isolate;
+  background: rgba(5,17,34,.62);
+  -webkit-backdrop-filter: blur(10px) saturate(125%);
+  backdrop-filter: blur(10px) saturate(125%);
+}
+.lead-modal-backdrop, .course-modal-backdrop, .employee-modal-backdrop, .fm-modal-backdrop {
+  --ciit-surface: rgba(250,253,255,.97);
+  --ciit-text: #25364d;
+  --ciit-muted: #687b94;
+  --ciit-border: #dce6f2;
+  --ciit-primary: #1769d2;
+}
+.lead-modal, .course-modal, .employee-modal, .fm-modal, .batch-modal {
+  position: relative;
+  z-index: 3001;
+  max-height: calc(100dvh - 36px);
+  margin: auto;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border: 1px solid rgba(255,255,255,.72);
+  border-radius: 18px;
+  background: rgba(250,253,255,.97);
+  box-shadow: 0 26px 80px rgba(4,19,40,.32), inset 0 1px 0 rgba(255,255,255,.9);
+}
+html[data-theme="dark"] .lead-modal-backdrop,
+html[data-theme="dark"] .course-modal-backdrop,
+html[data-theme="dark"] .employee-modal-backdrop,
+html[data-theme="dark"] .fm-modal-backdrop,
+html[data-theme="dark"] .batch-modal-backdrop,
+html[data-theme="dark"] .ciit-modal-backdrop {
+  --ciit-surface: rgba(17,31,48,.98);
+  --ciit-text: #e6eefb;
+  --ciit-muted: #9db1cb;
+  --ciit-border: rgba(148,176,210,.2);
+}
+html[data-theme="dark"] .lead-modal,
+html[data-theme="dark"] .course-modal,
+html[data-theme="dark"] .employee-modal,
+html[data-theme="dark"] .fm-modal,
+html[data-theme="dark"] .batch-modal {
+  border-color: rgba(148,176,210,.2);
+  color: #e6eefb;
+  background: rgba(17,31,48,.98);
+  box-shadow: 0 26px 80px rgba(0,0,0,.48), inset 0 1px 0 rgba(255,255,255,.035);
+}
+@media (max-width: 640px) {
+  .lead-modal-backdrop, .course-modal-backdrop, .employee-modal-backdrop,
+  .fm-modal-backdrop, .batch-modal-backdrop, .ciit-modal-backdrop { align-items: flex-start; padding: 10px; }
+  .lead-modal, .course-modal, .employee-modal, .fm-modal, .batch-modal { max-height: calc(100dvh - 20px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ciit-row-actions-menu { animation: none; }
+}
+
+
+/* Global ERP glass tables: same surface, header and row behavior in every module. */
+.ciit-content .lead-table-card,
+.ciit-content .course-table-card,
+.ciit-content .employee-table-card,
+.ciit-content .enquiry-table-card,
+.ciit-content .batch-table-card,
+.ciit-content .fm-table-card,
+.ciit-content .ciit-data-card,
+.ciit-content .trainer-panel-card,
+.ciit-content .trainer-attendance-panel {
+  border: 1px solid rgba(178,200,228,.58);
+  border-radius: 16px;
+  background: linear-gradient(145deg, rgba(255,255,255,.84), rgba(235,244,255,.62));
+  box-shadow: 0 10px 28px rgba(35,67,108,.065), inset 0 1px 0 rgba(255,255,255,.9);
+  -webkit-backdrop-filter: blur(7px) saturate(132%);
+  backdrop-filter: blur(7px) saturate(132%);
+}
+.ciit-content :is(
+  .lead-table-scroll, .course-table-scroll, .employee-table-scroll,
+  .enquiry-table-scroll, .batch-table-scroll, .fm-table-scroll,
+  .table-responsive, .table-wrap
+) {
+  background: rgba(245,249,255,.28);
+  scrollbar-width: thin;
+  scrollbar-color: rgba(103,132,169,.38) transparent;
+}
+.ciit-content .table-responsive { border-color: rgba(178,200,228,.44); }
+.ciit-content :is(
+  .lead-table, .course-table, .employee-table, .enquiry-table,
+  .batch-table, .fm-table-card table, .ciit-professional-table
+) { border-collapse: separate; border-spacing: 0; }
+.ciit-content :is(
+  .lead-table, .course-table, .employee-table, .enquiry-table,
+  .batch-table, .fm-table-card table, .ciit-professional-table
+) thead th {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  color: #506986;
+  background: linear-gradient(180deg, rgba(235,243,253,.98), rgba(226,237,250,.94)) !important;
+  box-shadow: 0 1px 0 rgba(170,192,219,.58);
+}
+.ciit-content :is(
+  .lead-table, .course-table, .employee-table, .enquiry-table,
+  .batch-table, .fm-table-card table, .ciit-professional-table
+) tbody td { background: transparent; vertical-align: middle; }
+.ciit-content :is(
+  .lead-table, .course-table, .employee-table, .enquiry-table,
+  .batch-table, .fm-table-card table, .ciit-professional-table
+) tbody tr { transition: background-color .14s ease; }
+.ciit-content :is(
+  .lead-table, .course-table, .employee-table, .enquiry-table,
+  .batch-table, .fm-table-card table, .ciit-professional-table
+) tbody tr:hover { background: rgba(214,232,255,.38); }
+.ciit-content td:has(> .ciit-row-actions-trigger),
+.ciit-content td:has(> .ciit-row-single-action) {
+  width: 68px;
+  min-width: 58px;
+  text-align: center;
+  white-space: nowrap;
+}
+.ciit-row-single-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 30px;
+  padding: 0 9px;
+  border: 1px solid rgba(37,99,235,.22);
+  border-radius: 9px;
+  color: #245db0;
+  background: rgba(239,246,255,.84);
+  font-size: 10px;
+  font-weight: 750;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.ciit-row-single-action:hover:not(:disabled) {
+  border-color: rgba(37,99,235,.4);
+  background: rgba(222,237,255,.96);
+}
+.ciit-row-single-action.is-danger {
+  border-color: rgba(220,53,69,.22);
+  color: #b42335;
+  background: rgba(255,241,242,.9);
+}
+.ciit-row-single-action:disabled { opacity: .5; cursor: not-allowed; }
+
+html[data-theme="dark"] .ciit-content .lead-table-card,
+html[data-theme="dark"] .ciit-content .course-table-card,
+html[data-theme="dark"] .ciit-content .employee-table-card,
+html[data-theme="dark"] .ciit-content .enquiry-table-card,
+html[data-theme="dark"] .ciit-content .batch-table-card,
+html[data-theme="dark"] .ciit-content .fm-table-card,
+html[data-theme="dark"] .ciit-content .ciit-data-card,
+html[data-theme="dark"] .ciit-content .trainer-panel-card,
+html[data-theme="dark"] .ciit-content .trainer-attendance-panel {
+  border-color: rgba(148,176,210,.2);
+  background: linear-gradient(145deg, rgba(19,36,57,.9), rgba(12,27,45,.82));
+  box-shadow: 0 12px 30px rgba(0,0,0,.18), inset 0 1px 0 rgba(255,255,255,.04);
+}
+html[data-theme="dark"] .ciit-content :is(
+  .lead-table-scroll, .course-table-scroll, .employee-table-scroll,
+  .enquiry-table-scroll, .batch-table-scroll, .fm-table-scroll,
+  .table-responsive, .table-wrap
+) { background: rgba(9,22,38,.24); }
+html[data-theme="dark"] .ciit-content :is(
+  .lead-table, .course-table, .employee-table, .enquiry-table,
+  .batch-table, .fm-table-card table, .ciit-professional-table
+) thead th {
+  color: #bfd0e5;
+  background: linear-gradient(180deg, rgba(34,54,79,.98), rgba(24,43,66,.96)) !important;
+  box-shadow: 0 1px 0 rgba(148,176,210,.2);
+}
+html[data-theme="dark"] .ciit-content :is(
+  .lead-table, .course-table, .employee-table, .enquiry-table,
+  .batch-table, .fm-table-card table, .ciit-professional-table
+) tbody tr:hover { background: rgba(59,106,160,.2); }
+html[data-theme="dark"] .ciit-row-single-action {
+  border-color: rgba(96,165,250,.3);
+  color: #c6ddff;
+  background: rgba(37,99,235,.16);
+}
+html[data-theme="dark"] .ciit-row-single-action.is-danger {
+  border-color: rgba(244,114,182,.25);
+  color: #fecdd3;
+  background: rgba(159,18,57,.16);
+}
+
+/* Keep glass lightweight on smaller devices and lower-power GPUs. */
+@media (max-width: 760px) {
+  .ciit-content .lead-table-card,
+  .ciit-content .course-table-card,
+  .ciit-content .employee-table-card,
+  .ciit-content .enquiry-table-card,
+  .ciit-content .batch-table-card,
+  .ciit-content .fm-table-card,
+  .ciit-content .ciit-data-card,
+  .ciit-content .trainer-panel-card,
+  .ciit-content .trainer-attendance-panel {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+
+
+/* =========================================================
+   GLOBAL FROSTED CONTROLS: dropdowns, list panels and scrollbars
+   Applied centrally so every ERP module shares the same finish.
+   ========================================================= */
+:root {
+  --ciit-glass-light: rgba(248, 252, 255, .88);
+  --ciit-glass-border: rgba(158, 188, 224, .48);
+  --ciit-glass-shadow: 0 14px 38px rgba(23, 53, 91, .16), inset 0 1px 0 rgba(255,255,255,.78);
+  --ciit-scroll-thumb: rgba(93, 128, 171, .48);
+  --ciit-scroll-thumb-hover: rgba(55, 101, 160, .68);
+}
+html, body, *, *::before, *::after {
+  scrollbar-width: thin;
+  scrollbar-color: var(--ciit-scroll-thumb) transparent;
+}
+*::-webkit-scrollbar {
+  width: 9px;
+  height: 9px;
+}
+*::-webkit-scrollbar-track {
+  background: rgba(143, 171, 207, .08);
+  border-radius: 999px;
+}
+*::-webkit-scrollbar-thumb {
+  border: 2px solid transparent;
+  border-radius: 999px;
+  background: var(--ciit-scroll-thumb);
+  background-clip: padding-box;
+  transition: background-color .18s ease;
+}
+*::-webkit-scrollbar-thumb:hover {
+  background: var(--ciit-scroll-thumb-hover);
+  background-clip: padding-box;
+}
+*::-webkit-scrollbar-corner { background: transparent; }
+
+/* Native select controls receive a consistent glass surface.
+   Native OS option popups have browser/platform styling limitations. */
+select, .form-select {
+  color: var(--ciit-text, #25364d);
+  border: 1px solid rgba(151, 181, 218, .48) !important;
+  border-radius: 10px !important;
+  background-color: rgba(248, 252, 255, .78) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.72), 0 2px 8px rgba(31,67,112,.035);
+  transition: border-color .18s ease, box-shadow .18s ease, background-color .18s ease;
+}
+select:hover, .form-select:hover {
+  border-color: rgba(87, 142, 211, .66) !important;
+  background-color: rgba(241, 248, 255, .94) !important;
+}
+select:focus, .form-select:focus {
+  border-color: rgba(47, 126, 226, .76) !important;
+  outline: 0;
+  box-shadow: 0 0 0 3px rgba(47,126,226,.14), inset 0 1px 0 rgba(255,255,255,.7) !important;
+}
+select option, select optgroup {
+  color: #263b56;
+  background: #f5f9ff;
+}
+select option:checked { color: #fff; background: #246bd0; }
+
+/* Framework and app-rendered dropdown/list surfaces */
+.dropdown-menu, .listbox, [role="listbox"], [role="menu"],
+.select-dropdown, .autocomplete-panel, .typeahead-menu,
+.react-select__menu, .react-select__menu-list,
+.ng-dropdown-panel, .cdk-overlay-pane .mat-mdc-select-panel,
+.popover, .tooltip {
+  border: 1px solid var(--ciit-glass-border) !important;
+  border-radius: 13px !important;
+  background: linear-gradient(145deg, rgba(255,255,255,.88), rgba(232,243,255,.78)) !important;
+  box-shadow: var(--ciit-glass-shadow) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(155%);
+  backdrop-filter: blur(18px) saturate(155%);
+  overflow: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--ciit-scroll-thumb) transparent;
+}
+.dropdown-item, [role="option"], [role="menuitem"],
+.react-select__option, .ng-option, .mat-mdc-option {
+  border-radius: 8px;
+  transition: background-color .14s ease, color .14s ease;
+}
+.dropdown-item:hover, .dropdown-item:focus,
+[role="option"]:hover, [role="menuitem"]:hover,
+.react-select__option--is-focused, .ng-option:hover, .mat-mdc-option:hover {
+  color: #174f9a !important;
+  background: rgba(94, 155, 235, .16) !important;
+}
+.dropdown-item.active, .dropdown-item:active,
+[role="option"][aria-selected="true"], .react-select__option--is-selected {
+  color: #fff !important;
+  background: linear-gradient(120deg, #2369ce, #4389e8) !important;
+}
+html[data-theme="dark"] {
+  --ciit-glass-light: rgba(16, 31, 49, .9);
+  --ciit-glass-border: rgba(143, 174, 211, .22);
+  --ciit-glass-shadow: 0 16px 42px rgba(0,0,0,.34), inset 0 1px 0 rgba(255,255,255,.045);
+  --ciit-scroll-thumb: rgba(123, 157, 199, .42);
+  --ciit-scroll-thumb-hover: rgba(151, 186, 229, .62);
+}
+html[data-theme="dark"] select, html[data-theme="dark"] .form-select {
+  color: #e4eefb !important;
+  border-color: rgba(134,165,205,.28) !important;
+  background-color: rgba(17,32,50,.86) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.035);
+}
+html[data-theme="dark"] select:hover, html[data-theme="dark"] .form-select:hover {
+  background-color: rgba(25,44,67,.96) !important;
+}
+html[data-theme="dark"] select option, html[data-theme="dark"] select optgroup {
+  color: #e2edfb;
+  background: #14243a;
+}
+html[data-theme="dark"] .dropdown-menu,
+html[data-theme="dark"] .listbox,
+html[data-theme="dark"] [role="listbox"],
+html[data-theme="dark"] [role="menu"],
+html[data-theme="dark"] .select-dropdown,
+html[data-theme="dark"] .autocomplete-panel,
+html[data-theme="dark"] .typeahead-menu,
+html[data-theme="dark"] .react-select__menu,
+html[data-theme="dark"] .react-select__menu-list,
+html[data-theme="dark"] .ng-dropdown-panel,
+html[data-theme="dark"] .cdk-overlay-pane .mat-mdc-select-panel,
+html[data-theme="dark"] .popover,
+html[data-theme="dark"] .tooltip {
+  color: #e2edfb !important;
+  background: linear-gradient(145deg, rgba(22,39,60,.94), rgba(12,27,44,.9)) !important;
+}
+html[data-theme="dark"] .dropdown-item,
+html[data-theme="dark"] [role="option"],
+html[data-theme="dark"] [role="menuitem"],
+html[data-theme="dark"] .react-select__option,
+html[data-theme="dark"] .ng-option,
+html[data-theme="dark"] .mat-mdc-option { color: #d9e7f8; }
+html[data-theme="dark"] .dropdown-item:hover,
+html[data-theme="dark"] [role="option"]:hover,
+html[data-theme="dark"] [role="menuitem"]:hover,
+html[data-theme="dark"] .react-select__option--is-focused,
+html[data-theme="dark"] .ng-option:hover,
+html[data-theme="dark"] .mat-mdc-option:hover {
+  color: #fff !important;
+  background: rgba(76,139,220,.22) !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  select, .form-select, .dropdown-item, [role="option"], [role="menuitem"] {
+    transition: none !important;
+  }
+}
+
+
+/* Refined dropdown surfaces: more opaque for readable controls and menus. */
+.cmp-main-layout .profile-dropdown,
+.profile-dropdown,
+.dropdown-menu {
+  background: linear-gradient(145deg, rgba(250,253,255,.97), rgba(232,242,255,.95)) !important;
+  border: 1px solid rgba(148,181,220,.58) !important;
+  border-radius: 15px !important;
+  box-shadow: 0 18px 42px rgba(24,53,91,.22), inset 0 1px 0 rgba(255,255,255,.92) !important;
+  -webkit-backdrop-filter: blur(24px) saturate(165%) !important;
+  backdrop-filter: blur(24px) saturate(165%) !important;
+}
+.cmp-main-layout .profile-dropdown button,
+.profile-dropdown button,
+.dropdown-menu .dropdown-item {
+  color: #263b56 !important;
+  border-radius: 10px !important;
+}
+.cmp-main-layout .profile-dropdown button:hover,
+.profile-dropdown button:hover,
+.dropdown-menu .dropdown-item:hover,
+.dropdown-menu .dropdown-item:focus {
+  background: rgba(74,137,222,.15) !important;
+  color: #174f9a !important;
+}
+.cmp-main-layout .profile-dropdown .dropdown-logout,
+.profile-dropdown .dropdown-logout {
+  color: #c9364d !important;
+}
+html[data-theme="dark"] .cmp-main-layout .profile-dropdown,
+html[data-theme="dark"] .profile-dropdown,
+html[data-theme="dark"] .dropdown-menu {
+  background: linear-gradient(145deg, rgba(20,38,59,.97), rgba(11,26,43,.96)) !important;
+  border-color: rgba(133,166,207,.3) !important;
+  box-shadow: 0 20px 46px rgba(0,0,0,.38), inset 0 1px 0 rgba(255,255,255,.055) !important;
+}
+html[data-theme="dark"] .cmp-main-layout .profile-dropdown button,
+html[data-theme="dark"] .profile-dropdown button,
+html[data-theme="dark"] .dropdown-menu .dropdown-item {
+  color: #e2edfb !important;
+}
+html[data-theme="dark"] .cmp-main-layout .profile-dropdown button:hover,
+html[data-theme="dark"] .profile-dropdown button:hover,
+html[data-theme="dark"] .dropdown-menu .dropdown-item:hover {
+  background: rgba(76,139,220,.22) !important;
+  color: #fff !important;
+}
+
+/* Native OS select popups cannot render backdrop blur; give option rows
+   stronger contrast and consistent selection colors instead. */
+select option, select optgroup {
+  color: #263b56 !important;
+  background-color: #edf4fc !important;
+}
+select option:checked {
+  color: #fff !important;
+  background: #286bd0 !important;
+}
+html[data-theme="dark"] select option,
+html[data-theme="dark"] select optgroup {
+  color: #e2edfb !important;
+  background-color: #14243a !important;
+}
+
+/* Student registration only: compact list and responsive registration form. */
+.ciit-student-registration {
+  container-name: student-registration;
+  container-type: inline-size;
+  min-width: 0;
+}
+
+.ciit-content .ciit-student-registration .ciit-data-card {
+  border: 1px solid var(--ciit-border) !important;
+  border-radius: 10px !important;
+  background: #fff !important;
+  box-shadow: none !important;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+.ciit-student-registration .ciit-page-heading {
+  gap: 10px;
+}
+
+.ciit-student-registration .ciit-page-heading .btn {
+  font-size: 13px;
+  padding: 7px 11px;
+}
+
+.ciit-student-registration .ciit-data-card .card-header {
+  gap: 10px;
+  padding: 10px 12px;
+}
+
+.ciit-student-registration .ciit-table-search {
+  width: min(100%, 340px);
+}
+
+.ciit-student-registration .ciit-table-search .form-control {
+  min-height: 34px;
+  font-size: 13px;
+}
+
+.ciit-content .ciit-student-registration .ciit-professional-table thead th {
+  padding: 9px 10px;
+  background: #edf3f9 !important;
+  letter-spacing: 0;
+  text-transform: none;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.ciit-content .ciit-student-registration .ciit-professional-table tbody td {
+  padding: 8px 10px;
+}
+
+.ciit-student-registration .ciit-student-cell {
+  min-width: 140px;
+}
+
+.ciit-registration-form-page {
+  width: 100%;
+  min-width: 0;
+}
+
+.ciit-registration-form-page > .ciit-data-card > .card-body {
+  padding: 8px;
+  min-width: 0;
+}
+
+.ciit-registration-form-page .ciit-registration-columns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  align-items: start;
+}
+
+.ciit-registration-form-page .ciit-registration-right {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+}
+
+.ciit-registration-form-page .ciit-form-section {
+  container-name: registration-section;
+  container-type: inline-size;
+  min-width: 0;
+  margin: 0;
+  padding: 9px;
+  border: 1px solid var(--ciit-border);
+  border-radius: 8px;
+  background: #f8fafc;
+}
+
+.ciit-registration-form-page .ciit-form-section h3 {
+  margin: 0 0 6px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.ciit-registration-form-page .ciit-form-section .row {
+  --bs-gutter-x: 8px;
+  --bs-gutter-y: 5px;
+}
+
+.ciit-registration-form-page .ciit-form-section .row > * {
+  min-width: 0;
+}
+
+.ciit-registration-form-page .form-label {
+  display: block;
+  margin-bottom: 2px;
+  font-size: 12px;
+  line-height: 1.25;
+  font-weight: 500;
+}
+
+.ciit-registration-form-page .form-control,
+.ciit-registration-form-page .form-select {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  min-height: 30px;
+  padding: 4px 7px;
+  font-size: 13px;
+  line-height: 1.35;
+  border-radius: 6px;
+}
+
+.ciit-registration-form-page .form-select {
+  padding-right: 28px;
+}
+
+.ciit-registration-form-page textarea.form-control {
+  min-height: 42px;
+  resize: vertical;
+}
+
+.ciit-registration-form-page .ciit-fee-summary {
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: 6px;
+}
+
+.ciit-registration-form-page .ciit-fee-summary > span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.ciit-registration-form-page form > .alert {
+  overflow-wrap: anywhere;
+}
+
+.ciit-student-registration .ciit-registration-actions {
+  flex-wrap: wrap;
+}
+
+.ciit-student-registration .ciit-registration-actions .btn {
+  font-size: 13px;
+  padding: 6px 12px;
+}
+
+html[data-theme="dark"] .ciit-content .ciit-student-registration .ciit-data-card {
+  background: #142437 !important;
+  border-color: var(--ciit-border) !important;
+  box-shadow: none !important;
+}
+
+html[data-theme="dark"] .ciit-content .ciit-student-registration .ciit-professional-table thead th {
+  background: #233952 !important;
+}
+
+html[data-theme="dark"] .ciit-registration-form-page .ciit-form-section {
+  background: #102033;
+}
+
+@container student-registration (max-width: 700px) {
+  .ciit-registration-form-page .ciit-registration-columns {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@container registration-section (max-width: 520px) {
+  .ciit-registration-form-page .ciit-form-section .row > :is(.col-md-3, .col-md-4, .col-md-6) {
+    flex: 0 0 auto;
+    width: 50%;
+  }
+}
+
+/* Fit three short fields per row where the actual section has room. */
+@container registration-section (min-width: 400px) {
+  .ciit-registration-form-page :is(.ciit-registration-personal, .ciit-registration-course) .row > .col-md-4 {
+    flex: 0 0 auto;
+    width: 33.333333%;
+  }
+}
+
+@container registration-section (max-width: 300px) {
+  .ciit-registration-form-page .ciit-form-section .row > :is(.col-md-3, .col-md-4, .col-md-6) {
+    width: 100%;
+  }
+}
+
+@container student-registration (max-width: 520px) {
+  .ciit-registration-form-page > .ciit-page-heading {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .ciit-registration-form-page > .ciit-page-heading > .btn {
+    width: 100%;
+    white-space: normal;
+  }
+
+  .ciit-registration-form-page > .ciit-data-card > .card-body {
+    padding: 8px;
+  }
+
+  .ciit-registration-form-page .ciit-form-section {
+    padding: 10px;
+  }
+
+  .ciit-student-registration .ciit-table-search {
+    width: 100%;
+  }
+}
+
+@supports not (container-type: inline-size) {
+  @media (max-width: 1050px) {
+    .ciit-registration-form-page .ciit-registration-columns {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+}
+
+/* Registration tabs and compact enquiry helper; scoped to this page. */
+.ciit-student-registration .ciit-registration-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  border-bottom: 1px solid var(--ciit-border);
+  margin-bottom: 10px;
+}
+
+.ciit-student-registration .ciit-registration-tab {
+  padding: 8px 12px;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: transparent;
+  color: var(--ciit-muted);
+  font-size: 13px;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+}
+
+.ciit-student-registration .ciit-registration-tab:hover,
+.ciit-student-registration .ciit-registration-tab.is-active {
+  color: var(--ciit-primary);
+}
+
+.ciit-student-registration .ciit-registration-tab.is-active {
+  border-bottom-color: var(--ciit-primary);
+}
+
+.ciit-student-registration .ciit-registration-tab:focus-visible {
+  outline: 2px solid var(--ciit-primary);
+  outline-offset: -2px;
+}
+
+.ciit-registration-form-page .ciit-registration-enquiry-hint {
+  display: block;
+  margin-top: 3px;
+  font-size: 11px;
+  line-height: 1.3;
+}
+
+.ciit-registration-form-page .ciit-registration-personal .btn-sm {
+  padding: 4px 8px;
+  font-size: 12px;
+  line-height: 1.35;
+}
+
+/* Compact ERP controls. Explicit sizing keeps lazily loaded feature styles
+   from restoring oversized actions; colors, focus and disabled states stay intact. */
+:root {
+  --ciit-action-height: 28px;
+  --ciit-action-padding: 5px 8px;
+  --ciit-action-font: 11px;
+  --ciit-icon-action-size: 28px;
+}
+
+body :is(
+  .btn:not(.btn-close, .btn-link),
+  .batch-primary, .batch-secondary, .course-primary-btn, .course-secondary-btn,
+  .enquiry-primary-btn, .enquiry-secondary-btn, .lead-primary-btn, .lead-secondary-btn,
+  .employee-primary-btn, .employee-secondary-btn, .employee-clear-btn,
+  .fm-primary, .fm-toolbar button, .fm-toggle, .fm-delete,
+  .dt-primary, .dt-secondary, .dashboard-refresh, .dashboard-coverage-button,
+  .refresh-btn, .export-btn, .clear-btn, .lead-followup-btn,
+  .ciit-row-single-action, .employee-pagination button,
+  .sp-preview-link, .sp-profile-upload-button, .sp-student-invoice-button,
+  .sp-profile-edit-button, .sp-profile-cancel-button, .sp-batch-playlist-link,
+  .sp-batch-attendance-retry, .ciit-public-login-link, .ciit-logout
+) {
+  min-height: var(--ciit-action-height) !important;
+  padding: var(--ciit-action-padding) !important;
+  font-size: var(--ciit-action-font) !important;
+  line-height: 1.35;
+  border-radius: 6px !important;
+}
+
+body :is(
+  .batch-actions:not(.batch-direct-actions) button,
+  .course-actions button, .enquiry-actions button, .employee-actions button,
+  .dt-row-actions button, .lead-row-actions button
+) {
+  min-height: var(--ciit-action-height) !important;
+  padding: 4px 7px !important;
+  font-size: var(--ciit-action-font) !important;
+  line-height: 1.35;
+}
+
+body :is(
+  .batch-tabs button, .batch-schedule-tabs button, .enquiry-tabs button,
+  .lead-tabs button, .cd-tabs button, .sp-dock-tabs button
+) {
+  min-height: var(--ciit-action-height) !important;
+  padding: 5px 8px !important;
+  font-size: var(--ciit-action-font) !important;
+  line-height: 1.35;
+  border-radius: 6px;
+}
+
+body .ciit-row-actions-trigger,
+body .ciit-content .batch-actions.batch-direct-actions button {
+  width: var(--ciit-icon-action-size) !important;
+  height: var(--ciit-icon-action-size) !important;
+  min-height: var(--ciit-icon-action-size) !important;
+  padding: 0 !important;
+  border-radius: 6px;
+}
+
+body .ciit-content .batch-actions.batch-direct-actions button {
+  flex-basis: var(--ciit-icon-action-size);
+}
+
+body .ciit-row-actions-menu button {
+  min-height: var(--ciit-action-height);
+  padding: 5px 8px;
+  font-size: var(--ciit-action-font);
+}
+
+body .ciit-topbar .ciit-shell-icon-button {
+  flex-basis: 30px;
+  width: 30px;
+  height: 30px;
+  border-radius: 6px;
+  font-size: 15px;
+}
+
+body .ciit-topbar .theme-toggle {
+  min-height: 30px;
+  padding: 4px 7px;
+  gap: 5px;
+  font-size: 11px;
+  border-radius: 6px;
+}
+
+body .ciit-topbar .profile-menu-trigger {
+  min-height: 32px;
+  padding: 3px 6px;
+  gap: 5px;
+  border-radius: 6px;
+}
+
+body .cmp-main-layout .profile-dropdown button {
+  min-height: var(--ciit-action-height);
+  padding: 5px 8px;
+  font-size: var(--ciit-action-font);
+}
+
+body :is(.cmp-login .login-btn, .cmp-forgot-password .fp-btn,
+  .cmp-reset-password .rp-btn, .cmp-change-password .update-button) {
+  height: auto;
+  min-height: 36px;
+  padding: 7px 10px;
+  font-size: 12px;
+  border-radius: 6px;
+}
+
+body .cmp-profile .change-password-btn {
+  min-height: 30px;
+  padding: 5px 8px;
+  font-size: 11px;
+}
+
+body .ciit-student-public-shell .sp-student-detail-toggle {
+  padding: 9px 12px;
+  gap: 8px;
+}
+
+/* Hide repeated decorative labels, not page headings or functional information. */
+.ciit-content :is(.batch-eyebrow, .trainer-eyebrow, .dashboard-eyebrow,
+  .report-header .eyebrow),
+.ciit-content .ciit-section-eyebrow:has(+ :is(h1, h2, h3)),
+.ciit-modal-kicker:has(+ :is(h1, h2, h3)),
+.ciit-app-shell .ciit-topbar-heading > span {
+  display: none !important;
+}
+
+.ciit-content .batch-header h1 + p,
+.ciit-content .report-header h1 + p {
+  display: none;
+}
+
+/* Keep touch targets larger on touch-first devices. */
+@media (pointer: coarse) {
+  :root {
+    --ciit-action-height: 34px;
+    --ciit-icon-action-size: 34px;
+  }
+
+  body .ciit-topbar .ciit-shell-icon-button {
+    flex-basis: 36px;
+    width: 36px;
+    height: 36px;
+  }
+}
+
+
+/* Dark-mode interaction palette shared by feature buttons, including portals.
+   Keep semantic actions distinct and leave disabled controls unchanged. */
+html[data-theme="dark"] {
+  --ciit-action-hover-bg: #29435f;
+  --ciit-action-hover-text: #f1f6ff;
+  --ciit-action-hover-border: #6584aa;
+}
+
+html[data-theme="dark"] body :is(
+  .batch-secondary, .course-secondary-btn, .enquiry-secondary-btn,
+  .lead-secondary-btn, .employee-secondary-btn, .employee-clear-btn,
+  .dt-secondary, .refresh-btn, .clear-btn, .ciit-row-single-action,
+  .batch-actions button, .course-actions button, .enquiry-actions button,
+  .employee-actions button, .dt-row-actions button, .lead-row-actions button,
+  .employee-pagination button, .lead-export-menu button,
+  .batch-tabs button, .batch-schedule-tabs button, .enquiry-tabs button,
+  .lead-tabs button, .cd-tabs button, .cd-topic-toggle,
+  .cmp-login .password-toggle, .ciit-icon-button,
+  .btn-light, .btn-outline-light, .btn-outline-secondary, .btn-outline-dark,
+  .fm-toolbar button:not(.fm-primary), .fm-modal footer > button:first-child
+):not(:disabled):not([aria-disabled="true"]):is(:hover, :focus-visible) {
+  background: var(--ciit-action-hover-bg) !important;
+  color: var(--ciit-action-hover-text) !important;
+  border-color: var(--ciit-action-hover-border) !important;
+}
+
+html[data-theme="dark"] body :is(
+  .batch-danger-action, .batch-actions button.remove,
+  .ciit-row-single-action.is-danger, .ciit-row-actions-menu button.is-danger,
+  .fm-delete, .btn-danger, .btn-outline-danger
+):not(:disabled):not([aria-disabled="true"]):is(:hover, :focus-visible) {
+  background: #642b40 !important;
+  color: #ffe4e9 !important;
+  border-color: #b76b83 !important;
+}
+
+html[data-theme="dark"] body :is(
+  .batch-actions button.restore, .btn-outline-success
+):not(:disabled):not([aria-disabled="true"]):is(:hover, :focus-visible) {
+  background: #23533e !important;
+  color: #e0ffed !important;
+  border-color: #589d79 !important;
+}
+
+/* Dashboard links have a later light-mode hover declaration in their feature CSS. */
+html[data-theme="dark"] body .dashboard-quick-card:is(:hover, :focus-visible) {
+  background: #29435f !important;
+  color: #f1f6ff !important;
+  border-color: #6584aa !important;
+}
