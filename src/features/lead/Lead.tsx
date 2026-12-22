@@ -333,7 +333,7 @@ export default function Lead() {
   }
 
   return <section className="lead-page">
-    <header className="lead-page-header"><div><h1>Leads</h1><p>Manage and track your leads</p></div>
+    <header className="lead-page-header"><div><h1>Leads</h1></div>
       <div className="lead-header-actions">
         {canExport && <div className="lead-export-wrap">
           <button className="lead-secondary-btn" type="button" disabled={loading || Boolean(loadError) || exporting} aria-expanded={showExport} onClick={() => setShowExport((value) => !value)}>{exporting ? 'Exporting…' : 'Export filtered ▾'}</button>

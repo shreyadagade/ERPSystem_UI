@@ -515,14 +515,14 @@ export default function Dashboard() {
       <section className="dashboard-welcome">
         <div className="dashboard-welcome-copy">
           {!isTrainerWorkspace && !isDeveloperWorkspace && <span className="dashboard-eyebrow">CIIT ERP · WORKSPACE OVERVIEW</span>}
-          <h1>Good {new Date().getHours() < 12 ? 'morning' : new Date().getHours() < 17 ? 'afternoon' : 'evening'}, {displayName}.</h1>
-          <p>{isTrainerWorkspace || isDeveloperWorkspace ? roleLabel : `Your ${roleLabel} workspace at a glance`}{session.branch ? ` · ${session.branch}` : ''}{!isTrainerWorkspace && !isDeveloperWorkspace && '.'}</p>
-          {!isTrainerWorkspace && !isDeveloperWorkspace && (
+          <h1>Good {new Date().getHours() < 12 ? 'morning' : new Date().getHours() < 17 ? 'afternoon' : 'evening'}, {displayName}</h1>
+          <p>{isTrainerWorkspace || isDeveloperWorkspace ? roleLabel : `Your ${roleLabel} workspace at`}{session.branch ? `   ${session.branch}` : ''}{!isTrainerWorkspace && !isDeveloperWorkspace}</p>
+          {/* {!isTrainerWorkspace && !isDeveloperWorkspace && (
             <div className="dashboard-welcome-meta">
               <span><i className="bi bi-shield-check" aria-hidden="true" /> Role-based overview</span>
               <span><i className="bi bi-activity" aria-hidden="true" /> Connected module data</span>
             </div>
-          )}
+          )} */}
         </div>
         <div className="dashboard-welcome-actions">
           <span className="dashboard-updated">{updatedAt ? `Updated ${updatedAt.toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' })}` : 'Overview'}</span>
@@ -544,7 +544,7 @@ export default function Dashboard() {
       )}
 
       <div className="dashboard-section-heading">
-        <div><span>AT A GLANCE</span><h2>{isAdmin ? 'Organization overview' : `${roleLabel} overview`}</h2></div>
+        <div><h2>{isAdmin ? 'Organization overview' : `${roleLabel} overview`}</h2></div>
         <small>{loading ? 'Updating figures…' : 'Available records · no date filter'}</small>
       </div>
 
