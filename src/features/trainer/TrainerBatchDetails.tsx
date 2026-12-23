@@ -43,7 +43,7 @@ function TrainerBatch({ batchId }: { batchId: number }) {
   const canViewAttendance = permissionService.hasPermission(PERMISSIONS.TRAINER_ATTENDANCE_VIEW);
   const canSubmitAttendance = permissionService.hasPermission(PERMISSIONS.TRAINER_ATTENDANCE_SUBMIT);
   const [selectedSchedule, setSelectedSchedule] = useState<Row | null>(null);
-  const [attendanceDate, setAttendanceDate] = useState(localToday);
+ const [attendanceDate, setAttendanceDate] = useState('');
   const [studentSearch, setStudentSearch] = useState('');
   const [batchTab, setBatchTab] = useState<'schedule' | 'students'>('schedule');
   const [pending, setPending] = useState(initialPending);
@@ -98,6 +98,7 @@ function TrainerBatch({ batchId }: { batchId: number }) {
     const id = number(schedule, 'batchScheduleId');
     if (!id || !canSubmitAttendance) return;
     const version = ++attendanceVersion.current;
+    setAttendanceDate('');
     setAttendanceMode('mark');
     setSelectedSchedule(schedule); setAttendanceLoading(true); setAttendance([]); setError(''); setSuccess('');
     try {
@@ -131,13 +132,16 @@ function TrainerBatch({ batchId }: { batchId: number }) {
           () => ({ response: undefined }),
         ),
       ]);
-      const topic = text(schedule, 'topicName');
+      //const topic = text(schedule, 'topicName');
+      const topic = text(schedule,'contentName','content_name','topicName','topic_name');
       const expectedDate = calendarInput(text(schedule, 'expectedDate'));
       const lecture = {
         id: scheduleId, topic, expectedDate,
         unique: Boolean(topic && expectedDate) && schedules.filter(item =>
-          text(item, 'topicName').trim().toLowerCase() === topic.trim().toLowerCase() &&
-          calendarInput(text(item, 'expectedDate')) === expectedDate).length === 1,
+  text(item, 'contentName', 'content_name', 'topicName', 'topic_name')
+    .trim().toLowerCase() === topic.trim().toLowerCase() &&
+  calendarInput(text(item, 'expectedDate')) === expectedDate
+).length === 1,
       };
       if (version !== attendanceVersion.current) return;
       const unique = new Map<number, Row>();
@@ -190,6 +194,10 @@ function TrainerBatch({ batchId }: { batchId: number }) {
   }
 
   async function saveAttendance() {
+    if (!attendanceDate) {
+    setError('Please select attendance date.');
+    return;
+    }
     if (!selectedSchedule || !canSubmitAttendance || saving || attendanceLoading || attendanceMode !== 'mark') return;
     setSaving(true); setError(''); setSuccess('');
     try {
@@ -261,7 +269,17 @@ function TrainerBatch({ batchId }: { batchId: number }) {
                 <td>{calendarInput(text(schedule, 'expectedDate')).split('-').reverse().join('/') || '—'}</td>
                 <td>{text(schedule, 'status') || 'Pending'}</td>
                 <td><div className="d-flex flex-wrap gap-1">
-                  {canSubmitAttendance && <button className="btn btn-sm btn-outline-primary" disabled={saving} onClick={() => void openAttendance(schedule)}>Attendance</button>}
+                  {/* {canSubmitAttendance && <button className="btn btn-sm btn-outline-primary" disabled={saving} onClick={() => void openAttendance(schedule)}>Attendance</button>} */}
+                  {canSubmitAttendance &&
+  text(schedule, 'status').trim().toLowerCase() !== 'conducted' && (
+    <button
+      className="btn btn-sm btn-outline-primary"
+      disabled={saving}
+      onClick={() => void openAttendance(schedule)}
+    >
+      Attendance
+    </button>
+)}
                   {canViewAttendance && <button className="btn btn-sm btn-outline-primary" disabled={saving} onClick={() => { setSuccess(''); void viewAttendance(schedule); }}>View Attendance</button>}
                 </div></td>
               </tr>

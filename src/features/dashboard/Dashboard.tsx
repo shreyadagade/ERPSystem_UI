@@ -245,9 +245,9 @@ function buildOverview(loaded: DashboardData, role: DashboardRole | undefined) {
   } else if (role === 'trainer') {
     if (loaded.assignedBatches) {
       batches = loaded.assignedBatches.cards;
-      metrics.push({ label: 'Assigned Batches', value: loaded.assignedBatches.count, detail: 'Batches returned for your trainer account', icon: 'bi-easel2', tone: 'blue', route: '/main/trainer' });
+      metrics.push({ label: 'Assigned Batches', value: loaded.assignedBatches.count, detail: '', icon: 'bi-easel2', tone: 'blue', route: '/main/trainer' });
       if (loaded.assignedBatches.studentCount !== undefined) {
-        metrics.push({ label: 'Assigned Students', value: loaded.assignedBatches.studentCount, detail: 'Sum of student counts supplied by the batch API', icon: 'bi-people', tone: 'teal', route: '/main/trainer' });
+        metrics.push({ label: 'Assigned Students', value: loaded.assignedBatches.studentCount, detail: '', icon: 'bi-people', tone: 'teal', route: '/main/trainer' });
       }
     }
   } else if (role === 'group leader') {
@@ -545,7 +545,7 @@ export default function Dashboard() {
 
       <div className="dashboard-section-heading">
         <div><h2>{isAdmin ? 'Organization overview' : `${roleLabel} overview`}</h2></div>
-        <small>{loading ? 'Updating figures…' : 'Available records · no date filter'}</small>
+        {/* <small>{loading ? 'Updating figures…' : 'Available records · no date filter'}</small> */}
       </div>
 
       {isDeveloperWorkspace ? (
@@ -564,7 +564,7 @@ export default function Dashboard() {
                       <span className="dashboard-metric-icon"><i className={`bi ${metric.icon}`} aria-hidden="true" /></span>
                       <span className="dashboard-metric-label">{metric.label}</span>
                       <strong>{metric.value === undefined ? '—' : formatCount(metric.value)}</strong>
-                      <small>{metric.detail}</small>
+                      {metric.detail && <small>{metric.detail}</small>}
                     </>
                   );
                   return metric.route ? (

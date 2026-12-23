@@ -489,10 +489,12 @@ html[data-theme="dark"] .lead-form-grid textarea {
     border-color: rgba(130, 166, 211, 0.25);
     color: var(--ciit-text, #e2edfb);
 }
-.lead-clear-filters {
+button.lead-secondary-btn.lead-clear-filters {
     display: flex;
     align-items: center;
     justify-content: center;
     text-align: center;
     white-space: nowrap;
+    color: #495057;
+    font-weight: 400;
 }
