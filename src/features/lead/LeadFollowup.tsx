@@ -232,7 +232,7 @@ if (description.trim().length < 10) {
             <header className="lead-page-header">
                 <div>
                     <h1>Lead Follow-up</h1>
-                    <p>Manage lead communication and follow-up history</p>
+                    
                 </div>
                 <button className="lead-secondary-btn" type="button" onClick={() => navigate("/main/lead")}>
                     ← Back to Leads
@@ -287,7 +287,7 @@ if (description.trim().length < 10) {
                 >
                     <span>
                         <strong>{editingFollowupId ? "Edit Follow-up" : "＋ New Follow-up"}</strong>
-                        <small>Record or update communication with this lead</small>
+                       
                     </span>
                     <b>{expandedForm ? "−" : "+"}</b>
                 </button>
@@ -375,8 +375,7 @@ if (description.trim().length < 10) {
                     }}
                 >
                     <span>
-                        <strong>◷ Previous Lead Follow-ups</strong>
-                        <small>View complete follow-up communication history</small>
+                        <strong>◷ Previous Lead Follow-ups</strong>                      
                     </span>
                     <b>{expandedHistory ? "−" : "+"}</b>
                 </button>

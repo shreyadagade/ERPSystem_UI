@@ -214,25 +214,25 @@ function buildOverview(loaded: DashboardData, role: DashboardRole | undefined) {
 
   if (role === 'admin') {
     if (loaded.leads) {
-      metrics.push({ label: 'Total Leads', value: loaded.leads.count, detail: 'Active lead records', icon: 'bi-person-lines-fill', tone: 'blue', route: '/main/lead' });
+      metrics.push({ label: 'Total Leads', value: loaded.leads.count, detail: '', icon: 'bi-person-lines-fill', tone: 'blue', route: '/main/lead' });
       pipeline.push({ label: 'Leads', value: loaded.leads.count });
     }
     if (loaded.enquiries !== undefined) {
-      metrics.push({ label: 'Enquiries', value: loaded.enquiries, detail: 'Candidate enquiries', icon: 'bi-chat-square-text', tone: 'teal', route: '/main/enquiry' });
+      metrics.push({ label: 'Enquiries', value: loaded.enquiries, detail: '', icon: 'bi-chat-square-text', tone: 'teal', route: '/main/enquiry' });
       pipeline.push({ label: 'Enquiries', value: loaded.enquiries });
       if (loaded.leads) pipeline.push({ label: 'Converted leads', value: loaded.leads.converted });
     }
     if (loaded.students !== undefined) {
-      metrics.push({ label: 'Students', value: loaded.students, detail: 'Registered student profiles', icon: 'bi-mortarboard', tone: 'violet', route: '/main/student-registration' });
+      metrics.push({ label: 'Students', value: loaded.students, detail: '', icon: 'bi-mortarboard', tone: 'violet', route: '/main/student-registration' });
     }
     if (loaded.payments) {
-      metrics.push({ label: 'Total Collected', value: loaded.payments.total, detail: `${formatCount(loaded.payments.count)} payment records`, icon: 'bi-wallet2', tone: 'amber', route: '/main/student-payments', format: 'currency' });
+      metrics.push({ label: 'Total Collected', value: loaded.payments.total, detail: '', icon: 'bi-wallet2', tone: 'amber', route: '/main/student-payments', format: 'currency' });
     }
     if (loaded.courses !== undefined) {
-      metrics.push({ label: 'Courses', value: loaded.courses, detail: 'Available course records', icon: 'bi-journal-bookmark', tone: 'orange', route: '/main/course' });
+      metrics.push({ label: 'Courses', value: loaded.courses, detail: '', icon: 'bi-journal-bookmark', tone: 'orange', route: '/main/course' });
     }
     if (loaded.batches) {
-      metrics.push({ label: 'Batches', value: loaded.batches.count, detail: 'Training batches', icon: 'bi-calendar2-week', tone: 'slate', route: '/main/batch' });
+      metrics.push({ label: 'Batches', value: loaded.batches.count, detail: '', icon: 'bi-calendar2-week', tone: 'slate', route: '/main/batch' });
       batches = loaded.batches.cards;
     }
   } else if (role === 'accountant') {
@@ -260,15 +260,15 @@ function buildOverview(loaded: DashboardData, role: DashboardRole | undefined) {
   } else if (role === 'counsellor') {
     if (loaded.leads) {
       const { count, converted } = loaded.leads;
-      metrics.push({ label: 'Total Leads', value: count, detail: 'Active lead records', icon: 'bi-person-lines-fill', tone: 'blue', route: '/main/lead' });
-      metrics.push({ label: 'Lead Conversion', value: count ? Math.round(converted * 1000 / count) / 10 : 0, detail: `${converted} converted leads`, icon: 'bi-graph-up-arrow', tone: 'teal', route: '/main/lead' });
+      metrics.push({ label: 'Total Leads', value: count, detail: '', icon: 'bi-person-lines-fill', tone: 'blue', route: '/main/lead' });
+      metrics.push({ label: 'Lead Conversion', value: count ? Math.round(converted * 1000 / count) / 10 : 0, detail: '', icon: 'bi-graph-up-arrow', tone: 'teal', route: '/main/lead' });
       pipeline.push({ label: 'Leads', value: count }, { label: 'Converted leads', value: converted });
     }
     if (loaded.enquiries !== undefined) {
-      metrics.push({ label: 'Enquiries', value: loaded.enquiries, detail: 'Candidate enquiries', icon: 'bi-chat-square-text', tone: 'violet', route: '/main/enquiry' });
+      metrics.push({ label: 'Enquiries', value: loaded.enquiries, detail: '', icon: 'bi-chat-square-text', tone: 'violet', route: '/main/enquiry' });
       pipeline.push({ label: 'Enquiries', value: loaded.enquiries });
     }
-    if (loaded.leadFollowups !== undefined) metrics.push({ label: 'Follow-ups', value: loaded.leadFollowups, detail: 'Recorded lead follow-ups', icon: 'bi-calendar2-check', tone: 'amber', route: '/main/lead' });
+    if (loaded.leadFollowups !== undefined) metrics.push({ label: 'Follow-ups', value: loaded.leadFollowups, detail: '', icon: 'bi-calendar2-check', tone: 'amber', route: '/main/lead' });
   } else if (role === 'developer' && loaded.courses !== undefined) {
     metrics.push({ label: 'Courses', value: loaded.courses, detail: 'Available course records', icon: 'bi-journal-bookmark', tone: 'blue', route: '/main/course' });
   }
@@ -302,8 +302,8 @@ export default function Dashboard() {
 
   const cards: DashboardCard[] = [
     { title: 'Employees', description: 'Manage system users and access.', route: '/main/user', icon: 'bi-people-fill', permission: PERMISSIONS.USER_VIEW },
-    { title: 'Leads', description: 'Manage leads and follow-ups.', route: '/main/lead', icon: 'bi-person-lines-fill', permission: PERMISSIONS.LEAD_VIEW, sales: true },
-    { title: 'Enquiries', description: 'Manage candidate enquiries and follow-ups.', route: '/main/enquiry', icon: 'bi-chat-square-text-fill', permission: PERMISSIONS.ENQUIRY_VIEW, sales: true },
+    { title: 'Leads', description: '', route: '/main/lead', icon: 'bi-person-lines-fill', permission: PERMISSIONS.LEAD_VIEW, sales: true },
+    { title: 'Enquiries', description: '', route: '/main/enquiry', icon: 'bi-chat-square-text-fill', permission: PERMISSIONS.ENQUIRY_VIEW, sales: true },
     { title: 'Courses', description: 'Manage training courses and fees.', route: '/main/course', icon: 'bi-journal-bookmark-fill', permission: PERMISSIONS.COURSE_VIEW, sales: true },
     { title: 'Manage Batch', description: 'Manage batches, schedules, and attendance.', route: '/main/batch', icon: 'bi-calendar2-week-fill', permission: PERMISSIONS.GROUP_LEADER_BATCH_VIEW },
     { title: 'Trainer Batches', description: 'View assigned training batches.', route: '/main/trainer', icon: 'bi-easel2-fill', permission: PERMISSIONS.TRAINER_BATCH_VIEW },
@@ -656,7 +656,7 @@ export default function Dashboard() {
                     <div><dt>Leads</dt><dd>{data.leads ? formatCount(data.leads.count) : '—'}</dd></div>
                     <div><dt>Enquiries</dt><dd>{data.enquiries === undefined ? '—' : formatCount(data.enquiries)}</dd></div>
                   </dl>
-                  <p className="dashboard-panel-footnote">Based on loaded records, not forecasted values.</p>
+                  <p className="dashboard-panel-footnote"></p>
                 </article>
               )}
               {segmentedModes.length > 0 && (
@@ -686,7 +686,7 @@ export default function Dashboard() {
                       </div>
                     ))}
                   </dl>
-                  <p className="dashboard-panel-footnote">Payment totals by recorded mode; equivalent capitalization grouped.</p>
+                  <p className="dashboard-panel-footnote"></p>
                 </article>
               )}
             </>
@@ -703,7 +703,7 @@ export default function Dashboard() {
                       </div>
                     ))}
                   </div>
-                  <p className="dashboard-panel-footnote">Based on loaded records, not forecasted values.</p>
+                  <p className="dashboard-panel-footnote"></p>
                 </article>
               )}
               {snapshot.paymentModes.length > 0 && (

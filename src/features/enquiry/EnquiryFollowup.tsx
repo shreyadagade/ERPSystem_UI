@@ -1,6 +1,6 @@
 import { showSuccess } from '@/core/notifications/actionSuccess';
 import { calendarInput, localDateTimeInput, withSavedOption } from '@/core/validation/editValues';
-import { localToday } from '@/core/validation/dateOfBirth';
+import { userSession } from '@/core/auth/session';
 import { useAutoDismissMessage } from '@/core/notifications/useAutoDismissMessage';
 import { AutoDismissAlert } from '@/components/AutoDismissAlert';
 import { useEffect, useState, type FormEvent } from 'react';
@@ -47,8 +47,8 @@ function mergeFollowups(scoped: Record<string, unknown>[], additional: Record<st
 
 function newFollowupForm() {
   return {
-    candidateName: '', sourceId: null as number | null, followUpDate: localDateTime(),
-    followUpBy: '', description: '', status: 'Hot', nextFollowupDate: localToday(),
+    candidateName: '', sourceId: null as number | null, followUpDate: '',
+    followUpBy: userSession.employeeName || userSession.username || '', description: '', status: '', nextFollowupDate: '',
   };
 }
 
@@ -130,8 +130,27 @@ function EnquiryFollowupPage({ enquiryId }: { enquiryId: number }) {
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (!form.followUpDate || !form.nextFollowupDate || !form.followUpBy.trim()) { setError('Complete the follow-up dates and follow-up by field.'); return; }
-    if (!form.description.trim() || !form.status) { setError('Status and description are required.'); return; }
+      
+  if (!form.followUpDate || !form.nextFollowupDate) {
+    setError('Please select Followup Date and Next Followup Date.');
+    return;
+  }
+
+  if (!form.followUpBy.trim()) {
+    setError('Followup By is required.');
+    return;
+  }
+
+  if (!form.status) {
+    setError('Please select a status.');
+    return;
+  }
+
+  if (form.description.trim().length < 10) {
+    setError('Description must be at least 10 characters.');
+    return;
+  }
+
     const selectedSource = sources.find((source) => Number(source.sourceId) === selectedSourceId);
     if (!selectedSource) { setError('Select a valid lead source before saving the enquiry follow-up.'); return; }
     setSaving(true); setError('');
@@ -192,7 +211,7 @@ function EnquiryFollowupPage({ enquiryId }: { enquiryId: number }) {
   ];
   return <section className="enquiry-page enquiry-followup-page">
     <header className="enquiry-header">
-      <div><h1>Enquiry Followup</h1><p>Manage enquiry followup details</p></div>
+      <div><h1>Enquiry Followup</h1></div>
       <button className="enquiry-secondary-btn" type="button" onClick={() => navigate('/main/enquiry')}>← Back</button>
     </header>
     {!validEnquiryId && <AutoDismissAlert className="enquiry-alert" message="Invalid enquiry ID." />}
@@ -219,7 +238,7 @@ function EnquiryFollowupPage({ enquiryId }: { enquiryId: number }) {
         setNewFollowupExpanded((value) => !value);
       }}>
         <div className="enquiry-accordion-title"><span className="enquiry-accordion-icon">+</span><div>
-          <h3>{editingId ? 'Edit Followup' : 'New Followup'}</h3><p>{editingId ? 'Update followup details' : 'Add a new followup for this enquiry'}</p>
+          <h3>{editingId ? 'Edit Followup' : 'New Followup'}</h3><p>{editingId ? 'Update followup details' : ''}</p>
         </div></div><span className="enquiry-accordion-expand">{newFollowupExpanded ? '−' : '+'}</span>
       </button>
       {newFollowupExpanded && <div className="enquiry-accordion-content">
@@ -235,11 +254,37 @@ function EnquiryFollowupPage({ enquiryId }: { enquiryId: number }) {
               {editingId > 0 && selectedSourceId > 0 && !sources.some(source => Number(source.sourceId) === selectedSourceId) && <option value={selectedSourceId}>Saved source #{selectedSourceId} (unavailable)</option>}
               {sources.map((source) => <option key={source.sourceId} value={source.sourceId}>{source.sourceName}</option>)}
             </select></label>
-            <label>Followup By *<input required value={form.followUpBy} onChange={(e) => setForm({ ...form, followUpBy: e.target.value })} /></label>
+            <label>Followup By *<input required value={form.followUpBy} readOnly /></label>
             <label>Followup Date *<input type="date" required value={form.followUpDate.slice(0,10)} onChange={(e) => setForm({ ...form, followUpDate: e.target.value + 'T' + (form.followUpDate.slice(11,16) || '09:00') })} /></label>
-            <label>Status *<select required value={form.status} onChange={(e) => setForm({ ...form, status: e.target.value })}>{withSavedOption(['Hot','Warm','Cold'], form.status).map((status) => <option key={status}>{status}</option>)}</select></label>
-            <label>Next Followup Date *<input type="date" required value={form.nextFollowupDate} onChange={(e) => setForm({ ...form, nextFollowupDate: e.target.value })} /></label>
-            <label className="enquiry-followup-description">Description *<textarea required rows={5} placeholder="Enter followup description" value={form.description} onChange={(e) => setForm({ ...form, description: e.target.value })} /></label>
+            <label>
+  Status *
+  <select
+    required
+    value={form.status}
+    onChange={(e) =>
+      setForm({ ...form, status: e.target.value })
+    }
+  >
+    <option value="">Select Status</option>
+    {withSavedOption(['Hot', 'Warm', 'Cold'], form.status).map((status) => (
+      <option key={status} value={status}>
+        {status}
+      </option>
+    ))}
+  </select>
+</label>
+            <label>Next Followup Date *<input type="date" required value={form.nextFollowupDate} onChange={(e) => setForm({ ...form, nextFollowupDate: e.target.value })} /></label>         
+            <label className="enquiry-followup-description">
+  Description *
+  <textarea
+    rows={5}
+    placeholder="Enter followup description"
+    value={form.description}
+    onChange={(e) =>
+      setForm({ ...form, description: e.target.value })
+    }
+  />
+</label>
           </div>
           <footer className="enquiry-followup-form-actions">
             {editingId > 0 && <button className="enquiry-secondary-btn" type="button" disabled={saving} onClick={resetForm}>Cancel Edit</button>}
@@ -254,7 +299,7 @@ function EnquiryFollowupPage({ enquiryId }: { enquiryId: number }) {
         setPreviousFollowupsExpanded((value) => !value);
       }}>
         <div className="enquiry-accordion-title"><span className="enquiry-accordion-icon enquiry-history-icon">◷</span><div>
-          <h3>Previous Followups</h3><p>Followup history for this enquiry</p>
+          <h3>Previous Followups</h3>
         </div></div><span className="enquiry-accordion-expand">{previousFollowupsExpanded ? '−' : '+'}</span>
       </button>
       {previousFollowupsExpanded && <div className="enquiry-accordion-content">
