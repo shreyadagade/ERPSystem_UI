@@ -265,3 +265,143 @@ html[data-theme="dark"] .trainer-workspace .form-control::placeholder { color: #
   min-height: 27px;
   padding: 3px 9px;
 }
+
+.trainer-batch-divider {
+  width: 100%;
+  border-bottom: 1px solid #d6d6d6;
+  margin: 10px 0 14px;
+}
+
+/* Compact Student Attendance Modal */
+
+.trainer-student-attendance-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 1055;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 15px;
+    background: rgba(15, 23, 42, 0.48);
+}
+
+.trainer-student-attendance-modal {
+    width: 100%;
+    max-width: 920px;
+    max-height: 78vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    background: #fff;
+    border-radius: 10px;
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.18);
+}
+
+.trainer-student-attendance-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 13px 20px;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.trainer-student-attendance-header h3 {
+    margin: 0;
+    font-size: 17px;
+    font-weight: 600;
+    color: #26374a;
+}
+
+.trainer-student-attendance-header p {
+    margin: 3px 0 0;
+    color: #64748b;
+    font-size: 12px;
+}
+
+.trainer-student-attendance-body {
+    padding: 16px 20px;
+    overflow-y: auto;
+}
+
+.trainer-student-summary-card {
+    padding: 12px 14px;
+    background: #f8fafc;
+    border: 1px solid #e5eaf0;
+    border-radius: 7px;
+}
+
+.trainer-student-summary-card span {
+    display: block;
+    margin-bottom: 5px;
+    color: #64748b;
+    font-size: 12px;
+}
+
+.trainer-student-summary-card strong {
+    font-size: 20px;
+    font-weight: 700;
+    color: #26374a;
+}
+
+.trainer-student-attendance-body h4 {
+    font-size: 14px;
+    font-weight: 600;
+    color: #334155;
+}
+
+.trainer-student-attendance-body table {
+    min-width: 650px;
+    font-size: 12px;
+    margin-bottom: 0;
+}
+
+.trainer-student-attendance-body table th {
+    padding: 10px 12px;
+    white-space: nowrap;
+    color: #334155;
+    background: #edf3fa;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.trainer-student-attendance-body table td {
+    padding: 9px 12px;
+    vertical-align: middle;
+}
+
+.trainer-student-attendance-footer {
+    display: flex;
+    justify-content: flex-end;
+    padding: 10px 20px;
+    border-top: 1px solid #e5e7eb;
+    background: #fff;
+}
+
+.trainer-student-attendance-footer .btn {
+    padding: 6px 18px;
+    font-size: 13px;
+}
+
+@media (max-width: 576px) {
+    .trainer-student-attendance-backdrop {
+        padding: 8px;
+    }
+
+    .trainer-student-attendance-modal {
+        max-height: 88vh;
+    }
+
+    .trainer-student-attendance-header,
+    .trainer-student-attendance-body {
+        padding: 12px;
+    }
+
+    .trainer-student-summary-card {
+        padding: 10px;
+    }
+
+    .trainer-student-summary-card strong {
+        font-size: 18px;
+    }
+}
