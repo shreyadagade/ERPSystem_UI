@@ -56,7 +56,13 @@ export default function TrainerBatches() {
                     totalLectures: Number(read(row, "totalLectures", "total_lectures") ?? 0),
                     completedLectures: Number(read(row, "completedLectures", "completed_lectures") ?? 0),
                     remainingLectures: Number(read(row, "remainingLectures", "remaining_lectures") ?? 0),
-                    completedPercentage: Number(read(row, "completedPercentage", "completed_percentage") ?? 0),
+                    // completedPercentage: Number(read(row, "completedPercentage", "completed_percentage") ?? 0),
+                    completedPercentage: (() => {
+    const total = Number(read(row, "totalLectures", "total_lectures") ?? 0);
+    const completed = Number(read(row, "completedLectures", "completed_lectures") ?? 0);
+
+    return total > 0 ? Math.round((completed / total) * 100) : 0;
+})(),
                     batchStatus: String(read(row, "batchStatus", "batch_status") ?? ""),
                     isScheduleGenerated: Boolean(read(row, "isScheduleGenerated", "is_schedule_generated")),
                 }))
@@ -99,7 +105,7 @@ export default function TrainerBatches() {
                 <div>
                     <span className="trainer-eyebrow">TRAINING WORKSPACE</span>
                     <h2 className="h3 mb-1">My Assigned Batches</h2>
-                    <p className="text-muted mb-0">{isPrivilegedUser ? "All training batches across branches." : ""}</p>
+                    <p className="text-muted mb-0">{isPrivilegedUser ? "" : ""}</p>
                 </div>
                 <button className="btn btn-outline-primary" onClick={() => void load()} disabled={loading}>
                     <i className="bi bi-arrow-clockwise me-1" />

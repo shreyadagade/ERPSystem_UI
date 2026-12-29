@@ -140,7 +140,7 @@ function BatchDetails({ batch, attendanceAllowed }: { batch: Row; attendanceAllo
           <small>Schedule ID: {text(row, 'batch_schedule_id', 'batchScheduleId') || 'Not available'}</small>
         </div>)}
       </div> : <p className="tp-message" role="status">{statusText(sessions, 'No attendance sessions recorded for this batch.')}</p>}
-      <p className="tp-note">Read-only session history. No attendance changes are made here.</p>
+      <p className="tp-note"></p>
     </section>}
   </div>;
 }
@@ -149,7 +149,7 @@ function TrainerOverview({ trainer, batches, batchResult, attendanceAllowed }: {
   trainer: Trainer; batches: Row[]; batchResult: Result; attendanceAllowed: boolean;
 }) {
   const [selectedBatch, setSelectedBatch] = useState(0);
-  const batch = batches.find(row => batchId(row) === selectedBatch) ?? batches[0];
+ const batch = batches.find(row => batchId(row) === selectedBatch);
   const initials = trainer.name.split(/\s+/).slice(0, 2).map(part => part.charAt(0)).join('').toUpperCase();
   const fields = [
     ['Employee code', employeeCode(trainer.profile)],
@@ -167,12 +167,12 @@ function TrainerOverview({ trainer, batches, batchResult, attendanceAllowed }: {
   return <>
     <section className="tp-card tp-identity">
       <span className="tp-avatar" aria-hidden="true">{initials || 'T'}</span>
-      <div><span className="tp-note">TRAINER PROFILE</span><h2>{trainer.name}</h2>
+      <div><span className="tp-note"></span><h2>{trainer.name}</h2>
         <p>{employeeCode(trainer.profile) || 'Employee ID: ' + trainer.employeeId} · {text(trainer.profile, 'branchName', 'branch_name') || 'Branch not available'}</p></div>
     </section>
     <div className="tp-metrics">
       <section className="tp-card"><span>Assigned batches</span><strong>{batchResult.status === 'ready' ? batches.length : '—'}</strong></section>
-      <section className="tp-card"><span>Student assignments</span><strong>{totalAssignments ?? '—'}</strong><small>Across assigned batches; not unique students</small></section>
+      <section className="tp-card"><span>Student assignments</span><strong>{totalAssignments ?? '—'}</strong></section>
     </div>
     <div className="tp-detail-grid">
       <section className="tp-card"><h3>Personal information</h3>
@@ -188,15 +188,31 @@ function TrainerOverview({ trainer, batches, batchResult, attendanceAllowed }: {
         </div> : <p className="tp-message" role="status">{statusText(batchResult, 'No batches assigned to this trainer.')}</p>}
       </section>
     </div>
-    {batch && <>
-      <section className="tp-card tp-batch-picker">
-        <label htmlFor="tp-batch">View batch details</label>
-        <select id="tp-batch" value={batchId(batch)} onChange={event => setSelectedBatch(Number(event.target.value))}>
-          {batches.map(row => <option key={batchId(row)} value={batchId(row)}>{batchName(row)}</option>)}
-        </select>
-      </section>
-      <BatchDetails key={batchId(batch)} batch={batch} attendanceAllowed={attendanceAllowed} />
-    </>}
+    <section className="tp-card tp-batch-picker">
+  <label htmlFor="tp-batch">View batch details</label>
+
+  <select
+    id="tp-batch"
+    value={selectedBatch}
+    onChange={event => setSelectedBatch(Number(event.target.value))}
+  >
+    <option value={0}>Select Batch</option>
+
+    {batches.map(row => (
+      <option key={batchId(row)} value={batchId(row)}>
+        {batchName(row)}
+      </option>
+    ))}
+  </select>
+</section>
+
+{batch && (
+  <BatchDetails
+    key={batchId(batch)}
+    batch={batch}
+    attendanceAllowed={attendanceAllowed}
+  />
+)}
   </>;
 }
 
@@ -271,7 +287,7 @@ export default function TrainerPortal() {
   const errors = [directory.error, batchResult.error, users.error].filter(Boolean);
   const missingOwners = batchResult.status === 'ready' && batchResult.rows.some(row => !removed(row) && !employeeId(row));
   return <main className="trainer-workspace tp-workspace">
-    <div className="tp-toolbar"><div><h1 className="h4 mb-1">Trainer Portal</h1><p className="tp-note">Read-only trainer overview · Select a trainer in the top bar.</p></div>
+    <div className="tp-toolbar"><div><h1 className="h4 mb-1">Trainer Portal</h1></div>
       <button type="button" className="btn btn-outline-primary" disabled={loading} onClick={() => setRefresh(value => value + 1)}>
         <i className="bi bi-arrow-clockwise me-1" aria-hidden="true" />Refresh
       </button>
@@ -281,7 +297,7 @@ export default function TrainerPortal() {
     {!trainer ? <section className="tp-card tp-empty" role="status">
       <i className="bi bi-person-video3" aria-hidden="true" />
       <h2>{loading ? 'Loading trainers…' : trainers.length ? 'Select a trainer above' : 'No verified trainers available'}</h2>
-      <p>{loading ? 'Loading employee and batch information.' : 'Only confirmed trainer roles or employees with a batch assignment can be shown.'}</p>
+      <p>{loading ? 'Loading employee and batch information.' : ''}</p>
       {!loading && trainers.length > 0 && <button type="button" className="btn btn-outline-primary" onClick={() => document.getElementById('ciit-trainer-selector')?.focus()}>Go to trainer selector</button>}
     </section> : <TrainerOverview key={trainer.employeeId} trainer={trainer} batches={selectedBatches}
       batchResult={batchResult} attendanceAllowed={attendanceAllowed} />}

@@ -426,7 +426,7 @@ function closeStudentAttendance() {
                     ].join(" ")}
                 />
             )}
-            {!selectedSchedule && (
+            {(!selectedSchedule || attendanceMode === "view") && (
                 <div className="d-flex gap-2 mb-2" aria-label="Batch sections">
                     <button
                         type="button"
@@ -507,7 +507,7 @@ function closeStudentAttendance() {
                     )}
                 </div>
             )}
-            {!selectedSchedule && batchTab === "schedule" && (
+            {(!selectedSchedule || attendanceMode === "view") && batchTab === "schedule" && (
                 <div className="card trainer-panel-card" aria-busy={pending.schedules}>
                     <div className="card-header bg-white">
                         <h3 className="h6 mb-0">Batch Schedule</h3>
@@ -607,7 +607,14 @@ function closeStudentAttendance() {
                 </div>
             )}
             {selectedSchedule && (
-                <div className="card trainer-attendance-panel mt-3">
+    <div
+        className={
+            attendanceMode === "view"
+                ? "trainer-view-attendance-backdrop"
+                : ""
+        }
+    >
+        <div className="card trainer-attendance-panel mt-3">
                     <div className="card-header bg-white d-flex flex-wrap justify-content-between align-items-center gap-2">
                         <h3 className="h6 mb-0">
                             {attendanceMode === "view" ? "Saved Attendance" : "Attendance"} ·{" "}
@@ -777,8 +784,9 @@ function closeStudentAttendance() {
                             </>
                         )}
                     </div>
-                </div>
-            )}
+                            </div>
+        </div>
+    )}
 
                         {(studentAttendanceLoading ||
                 studentAttendanceDetails ||
@@ -856,7 +864,7 @@ function closeStudentAttendance() {
                                         </div>
                                     </div>
 
-                                    <h4 className="h6 mb-3">Lecture-wise Attendance</h4>
+                                    {/* <h4 className="h6 mb-3">Lecture-wise Attendance</h4> */}
 
                                     <div className="table-responsive">
                                         <table className="table table-hover align-middle">

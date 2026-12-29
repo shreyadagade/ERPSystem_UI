@@ -404,4 +404,25 @@ html[data-theme="dark"] .trainer-workspace .form-control::placeholder { color: #
     .trainer-student-summary-card strong {
         font-size: 18px;
     }
+    
+}
+
+/* Saved Attendance Modal */
+.trainer-view-attendance-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 1055;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(0, 0, 0, 0.5);
+}
+
+.trainer-view-attendance-backdrop > .trainer-attendance-panel {
+    width: 100%;
+    max-width: 1000px;
+    max-height: 85vh;
+    overflow-y: auto;
+    margin: 0 !important;
 }
