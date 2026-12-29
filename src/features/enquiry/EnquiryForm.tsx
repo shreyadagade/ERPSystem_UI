@@ -75,7 +75,7 @@ export default function EnquiryForm() {
 function EnquiryFormPage({ enquiryId }: { enquiryId: number }) {
   const navigate = useNavigate();
   const editMode = enquiryId > 0;
-  const [form, setForm] = useState<FormState>(() => ({ ...initialForm, enquiryDate: localToday() }));
+  const [form, setForm] = useState<FormState>(() => ({ ...initialForm }));
   const branchOptions = useEnquiryOptions(directoryApi.getBranches);
   const qualificationOptions = useEnquiryOptions(enquiryApi.getQualifications);
   const sourceOptions = useEnquiryOptions(getEnquiryLeadSources);
@@ -296,7 +296,7 @@ function EnquiryFormPage({ enquiryId }: { enquiryId: number }) {
   }
 
   return <section className="enquiry-page">
-    <header className="enquiry-header"><div><h1>{editMode ? 'Edit Enquiry' : 'Add Enquiry'}</h1><p>Capture candidate enquiry details</p></div>
+    <header className="enquiry-header"><div><h1>{editMode ? 'Edit Enquiry' : 'Add Enquiry'}</h1></div>
       <button className="enquiry-secondary-btn" type="button" onClick={() => navigate('/main/enquiry')}>Back to Enquiries</button>
     </header>
     {recordLoading && <p role="status">Loading enquiry...</p>}

@@ -1,3 +1,4 @@
+
 import { Link } from 'react-router-dom';
 import { useSession } from '@/core/auth/hooks';
 import './Profile.css';
@@ -11,26 +12,33 @@ export default function Profile() {
   return (
     <div className="ciit-host cmp-profile">
       <div className="profile-page">
+
         <div className="profile-header">
           <div>
             <h2>My Profile</h2>
-            <p>View your personal and account information</p>
+            
           </div>
         </div>
 
         <div className="profile-card">
-          <div className="profile-top">
-            <div className="profile-avatar">{employeeName.charAt(0).toUpperCase() || 'U'}</div>
-            <div className="profile-heading">
+
+          <div className="profile-identity">
+            <div className="profile-avatar">
+              {employeeName.charAt(0).toUpperCase() || 'U'}
+            </div>
+
+            <div className="profile-identity-info">
               <h3>{employeeName || 'User'}</h3>
               <span>{role || 'Employee'}</span>
-            </div>
-          </div>
-
-          <div className="profile-divider"></div>
+            </div>     
+          </div> 
 
           <div className="profile-section">
-            <h4>Personal Information</h4>
+            <div className="profile-section-title">
+              <span className="section-icon">▤</span>
+              <h4>Personal Information</h4>
+            </div>
+
             <div className="profile-grid">
               <Field label="Employee Name" value={employeeName} />
               <Field label="Employee Code" value={s.employeeCode} />
@@ -38,20 +46,17 @@ export default function Profile() {
               <Field label="Email Address" value={s.email} />
               <Field label="Mobile Number" value={s.mobile} />
               <Field label="Branch" value={s.branch} />
+              
             </div>
           </div>
 
-          <div className="profile-divider"></div>
-
-          <div className="profile-section">
-            <div className="section-header">
-              <div>
-                <h4>Access Information</h4>
-                <p>Your assigned application access</p>
-              </div>
+          <div className="profile-section access-section">
+            <div className="profile-section-title">
+              <span className="section-icon">♙</span>
+              <h4>Access Information</h4>
             </div>
 
-            <div className="profile-grid">
+            <div className="profile-grid access-grid">
               <Field label="Primary Role" value={role} />
 
               <div className="profile-field">
@@ -69,31 +74,30 @@ export default function Profile() {
             </div>
           </div>
 
-          <div className="profile-divider"></div>
-
-          <div className="security-section">
-            <div className="security-header">
+          <div className="profile-security">
+            <div className="security-left">
+              <div className="security-icon">🔐</div>
               <div>
-                <h4>Security &amp; Privacy</h4>
-                <p>Manage your account password and security settings</p>
+                <h4>Account Security</h4>
+               
               </div>
-              <div className="security-icon">🔒</div>
             </div>
 
-            <div className="security-row">
-              <div className="security-info">
-                <label>Password</label>
-                <div className="password-display">
-                  <span>••••••••••••</span>
-                </div>
-                <small>Your password is securely protected and cannot be displayed.</small>
-              </div>
+            <div className="security-right">
+              <span className="password-status">
+               
+               
+              </span>
 
-              <Link className="change-password-btn" to="/main/change-password">
-                Change Password
+              <Link
+                className="change-password-btn"
+                to="/main/change-password"
+              >
+                Change Password <span></span>
               </Link>
             </div>
           </div>
+
         </div>
       </div>
     </div>

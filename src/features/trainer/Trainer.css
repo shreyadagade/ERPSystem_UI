@@ -79,6 +79,7 @@
   color: var(--trainer-text);
   font-size: 15px;
   font-weight: 850;
+  text-align: center;
 }
 .trainer-batch-card .badge {
   flex: 0 0 auto;
@@ -90,7 +91,7 @@
   font-size: 9px;
   font-weight: 850;
 }
-.trainer-batch-card .btn { align-self: flex-start; margin-top: auto; }
+.trainer-batch-card .btn { align-self: center; margin-top: auto; }
 .trainer-summary-card .card-body { padding: 16px 18px; }
 .trainer-summary-card .small {
   color: var(--trainer-muted) !important;
@@ -277,24 +278,28 @@ html[data-theme="dark"] .trainer-workspace .form-control::placeholder { color: #
 .trainer-student-attendance-backdrop {
     position: fixed;
     inset: 0;
-    z-index: 1055;
+    z-index: 2100;
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 15px;
-    background: rgba(15, 23, 42, 0.48);
+    padding: 20px;
+    background: rgba(15, 23, 42, 0.58);
+    backdrop-filter: blur(3px);
+    -webkit-backdrop-filter: blur(3px);
 }
 
 .trainer-student-attendance-modal {
     width: 100%;
-    max-width: 920px;
-    max-height: 78vh;
+    max-width: 850px;
+    max-height: 82vh;
     display: flex;
     flex-direction: column;
     overflow: hidden;
+    margin: 0;
+    border: 1px solid #d8e3f0;
+    border-radius: 12px;
     background: #fff;
-    border-radius: 10px;
-    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.18);
+    box-shadow: 0 20px 50px rgba(15, 23, 42, 0.22);
 }
 
 .trainer-student-attendance-header {
@@ -368,6 +373,8 @@ html[data-theme="dark"] .trainer-workspace .form-control::placeholder { color: #
 .trainer-student-attendance-body table td {
     padding: 9px 12px;
     vertical-align: middle;
+    color: #1f2937;
+    font-weight: 500;
 }
 
 .trainer-student-attendance-footer {
@@ -411,18 +418,464 @@ html[data-theme="dark"] .trainer-workspace .form-control::placeholder { color: #
 .trainer-view-attendance-backdrop {
     position: fixed;
     inset: 0;
-    z-index: 1055;
+    z-index: 2000;
     display: flex;
     align-items: center;
     justify-content: center;
     padding: 20px;
-    background: rgba(0, 0, 0, 0.5);
+    background: rgba(15, 23, 42, 0.58);
+    backdrop-filter: blur(3px);
+    -webkit-backdrop-filter: blur(3px);
 }
 
 .trainer-view-attendance-backdrop > .trainer-attendance-panel {
     width: 100%;
     max-width: 1000px;
     max-height: 85vh;
-    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
     margin: 0 !important;
+    border: 1px solid rgba(190, 207, 229, 0.9) !important;
+    border-radius: 16px !important;
+    background: #fff !important;
+    box-shadow: 0 20px 60px rgba(15, 23, 42, 0.25) !important;
 }
+
+.trainer-view-attendance-backdrop > .trainer-attendance-panel .card-body {
+    overflow-y: auto;
+}
+
+@media (max-width: 576px) {
+    .trainer-view-attendance-backdrop {
+        padding: 10px;
+    }
+
+    .trainer-view-attendance-backdrop > .trainer-attendance-panel {
+        max-height: 90vh;
+    }
+}
+
+/* Timing Status Colors */
+.trainer-schedule-list .timing-status-success {
+    color: #198754 !important;
+    font-weight: 600;
+}
+
+.trainer-schedule-list .timing-status-danger {
+    color: #dc3545 !important;
+    font-weight: 600;
+}
+
+/* Compact Saved Attendance Modal */
+.trainer-view-attendance-backdrop > .trainer-attendance-panel {
+    max-width: 760px;
+    max-height: 78vh;
+    border-radius: 12px !important;
+}
+
+.trainer-view-attendance-backdrop > .trainer-attendance-panel .card-header {
+    padding: 12px 16px;
+}
+
+.trainer-view-attendance-backdrop > .trainer-attendance-panel .card-header h3 {
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.trainer-view-attendance-backdrop > .trainer-attendance-panel .card-body {
+    padding: 14px 16px;
+}
+
+.trainer-view-attendance-backdrop > .trainer-attendance-panel .table {
+    font-size: 13px;
+}
+
+.trainer-view-attendance-backdrop > .trainer-attendance-panel .table th,
+.trainer-view-attendance-backdrop > .trainer-attendance-panel .table td {
+    padding: 8px 12px;
+    vertical-align: middle;
+}
+
+.trainer-view-attendance-backdrop > .trainer-attendance-panel .table th {
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+.trainer-view-attendance-backdrop .card-header .row {
+    margin-top: 8px !important;
+}
+
+.trainer-view-attendance-backdrop .card-header .small {
+    font-size: 12px;
+}
+
+.trainer-view-attendance-backdrop .card-header .fw-semibold {
+    font-size: 13px;
+    color: #263b53;
+}
+
+.trainer-view-attendance-backdrop .trainer-attendance-header {
+    position: relative;
+    padding: 16px 48px 16px 18px;
+}
+
+.trainer-attendance-info {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    flex-wrap: wrap;
+}
+
+.trainer-attendance-content {
+    font-size: 13px;
+    font-weight: 400;
+    color: #263b53;
+    white-space: nowrap;
+    max-width: none;
+}
+
+.trainer-attendance-content b {
+    font-weight: 500;
+}
+
+.trainer-attendance-date {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    white-space: nowrap;
+    font-size: 12px;
+    color: #52647a;
+}
+
+.trainer-attendance-date span:last-child {
+    font-weight: 500;
+    color: #263b53;
+}
+
+.trainer-attendance-close,
+.trainer-student-close {
+    position: absolute;
+    top: 10px;
+    right: 12px;
+    width: 30px;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    background: #fff;
+    color: #475569;
+    cursor: pointer;
+}
+
+.trainer-attendance-close:hover,
+.trainer-student-close:hover {
+    background: #eaf1fb;
+    color: #1d4ed8;
+}
+
+/* Compact Student Attendance Popup */
+
+.trainer-student-attendance-modal {
+    max-width: 850px;
+    max-height: 82vh;
+    border: 1px solid #d8e3f0;
+    border-radius: 12px;
+}
+
+.trainer-student-attendance-header {
+    position: relative;
+    padding: 12px 50px 12px 18px;
+    background: #edf4fc;
+}
+
+.trainer-student-header-info {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    flex-wrap: wrap;
+}
+
+.trainer-student-name,
+.trainer-student-batch {
+    font-size: 14px;
+    font-weight: 400 !important;
+    color: #263b53 !important;
+}
+
+
+
+.trainer-student-attendance-body {
+    padding: 12px 16px;
+    overflow-y: auto;
+}
+
+.trainer-student-attendance-body .row.g-3 {
+    --bs-gutter-y: 10px;
+    margin-bottom: 14px !important;
+}
+
+.trainer-student-summary-card {
+    height: 100%;
+    padding: 10px 12px;
+    background: #f8fafc;
+    border: 1px solid #e1e8f0;
+    border-radius: 8px;
+}
+
+.trainer-student-summary-card span {
+    display: block;
+    margin-bottom: 3px;
+    color: #64748b;
+    font-size: 11px;
+}
+
+.trainer-student-summary-card strong {
+    font-size: 19px;
+    font-weight: 600;
+    color: #26374a;
+}
+
+.trainer-student-attendance-body table {
+    min-width: 650px;
+    font-size: 12px;
+}
+
+.trainer-student-attendance-body table th,
+.trainer-student-attendance-body table td {
+    padding: 8px 10px;
+}
+
+.trainer-attendance-summary-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 24px;
+    padding: 14px 16px;
+    margin-bottom: 16px;
+    background: #f7faff;
+    border: 1px solid #e2eaf5;
+    border-radius: 8px;
+    font-size: 14px;
+}
+
+.trainer-attendance-summary-bar span {
+    white-space: nowrap;
+}
+
+/* .trainer-view-attendance-backdrop > .trainer-attendance-panel .table tbody td:first-child {
+    color: #000000 !important;
+    font-weight: 500 !important;
+} */
+
+.trainer-view-attendance-backdrop > .trainer-attendance-panel .table thead th {
+    color: #000000 !important;
+    font-weight: 700 !important;
+    opacity: 1 !important;
+}
+
+.trainer-view-attendance-backdrop > .trainer-attendance-panel .table tbody td.text-success {
+    color: #198754 !important;
+    font-weight: 600 !important;
+}
+
+.trainer-view-attendance-backdrop > .trainer-attendance-panel .table tbody td.text-danger {
+    color: #dc3545 !important;
+    font-weight: 600 !important;
+}
+
+/* Saved Attendance Modal - Dark Mode */
+html[data-theme="dark"] .trainer-view-attendance-backdrop > .trainer-attendance-panel {
+    background: #111827 !important;
+    border-color: #334155 !important;
+    color: #f8fafc !important;
+}
+
+html[data-theme="dark"] .trainer-view-attendance-backdrop > .trainer-attendance-panel .card-header {
+    background: #1e293b !important;
+    border-color: #334155 !important;
+    color: #f8fafc !important;
+}
+
+html[data-theme="dark"] .trainer-view-attendance-backdrop > .trainer-attendance-panel .card-header,
+html[data-theme="dark"] .trainer-view-attendance-backdrop > .trainer-attendance-panel .card-header * {
+    color: #f8fafc !important;
+}
+
+html[data-theme="dark"] .trainer-view-attendance-backdrop > .trainer-attendance-panel .table tbody td {
+    background: #111827 !important;
+    color: #f8fafc !important;
+    border-color: #334155 !important;
+}
+
+html[data-theme="dark"] .trainer-view-attendance-backdrop > .trainer-attendance-panel .table thead th {
+    background: #243449 !important;
+    color: #ffffff !important;
+    border-color: #334155 !important;
+}
+
+html[data-theme="dark"] .trainer-view-attendance-backdrop > .trainer-attendance-panel .table tbody td.text-success {
+    color: #4ade80 !important;
+}
+
+html[data-theme="dark"] .trainer-view-attendance-backdrop > .trainer-attendance-panel .table tbody td.text-danger {
+    color: #f87171 !important;
+}
+
+html[data-theme="dark"] .trainer-view-attendance-backdrop .trainer-attendance-panel .card-header button.btn-outline-secondary {
+    background-color: #334155 !important;
+    border: 1px solid #94a3b8 !important;
+    color: #ffffff !important;
+    opacity: 1 !important;
+    filter: none !important;
+    width: 34px !important;
+    height: 34px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+}
+
+html[data-theme="dark"] .trainer-view-attendance-backdrop .trainer-attendance-panel .card-header button.btn-outline-secondary i.bi-x-lg {
+    color: #ffffff !important;
+    font-size: 18px !important;
+    opacity: 1 !important;
+    display: inline-block !important;
+}
+
+.trainer-attendance-summary-bar,
+.trainer-attendance-summary-bar strong,
+.trainer-attendance-summary-bar span {
+    font-weight: 400 !important;
+}
+
+.trainer-student-attendance-body table td span.text-success {
+    color: #198754 !important;
+    font-weight: 600 !important;
+}
+
+.trainer-student-attendance-body table td.text-danger {
+    color: #dc3545 !important;
+    font-weight: 500 !important;
+}
+
+/* Student Attendance Popup - Dark Mode Fix */
+
+html[data-theme="dark"] .trainer-student-attendance-modal {
+    background: #111827 !important;
+    border-color: #334155 !important;
+    color: #f8fafc !important;
+}
+
+html[data-theme="dark"] .trainer-student-attendance-header {
+    background: #1e293b !important;
+    border-color: #334155 !important;
+}
+
+html[data-theme="dark"] .trainer-student-name,
+html[data-theme="dark"] .trainer-student-batch {
+    color: #f8fafc !important;
+}
+
+html[data-theme="dark"] .trainer-attendance-summary-bar {
+    background: #1e293b !important;
+    border-color: #475569 !important;
+    color: #f8fafc !important;
+}
+
+html[data-theme="dark"] .trainer-attendance-summary-bar strong,
+html[data-theme="dark"] .trainer-attendance-summary-bar span {
+    color: #f8fafc !important;
+}
+
+html[data-theme="dark"] .trainer-student-attendance-body table thead th {
+    background: #26374d !important;
+    color: #ffffff !important;
+    border-color: #475569 !important;
+}
+
+html[data-theme="dark"] .trainer-student-attendance-body table tbody td {
+    background: #111827 !important;
+    color: #f8fafc !important;
+    border-color: #334155 !important;
+}
+
+html[data-theme="dark"] .trainer-student-attendance-body table tbody td span.text-success {
+    color: #4ade80 !important;
+}
+
+html[data-theme="dark"] .trainer-student-attendance-body table tbody td span.text-danger {
+    color: #f87171 !important;
+}
+
+html[data-theme="dark"] .trainer-student-attendance-modal button.trainer-attendance-close {
+    position: absolute !important;
+    top: 10px !important;
+    right: 12px !important;
+    width: 34px !important;
+    height: 34px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    background: #334155 !important;
+    border: 1px solid #94a3b8 !important;
+    border-radius: 6px !important;
+    color: #ffffff !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    filter: none !important;
+    box-shadow: none !important;
+}
+
+html[data-theme="dark"] .trainer-student-attendance-modal button.trainer-attendance-close i.bi-x-lg {
+    display: inline-block !important;
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+    font-size: 18px !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+}
+
+.trainer-batch-info-row {
+    display: grid;
+    grid-template-columns: 100px 12px max-content;
+    align-items: baseline;
+    font-size: 11px;
+}
+
+.trainer-batch-info-row span:first-child {
+    text-align: right;
+    padding-right: 8px;
+}
+
+.trainer-batch-info-row span:nth-child(2) {
+    text-align: center;
+}
+
+.trainer-batch-info-row span:nth-child(3) {
+    text-align: left;
+}
+
+.trainer-batch-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    width: 100%;
+    margin-top: auto;
+}
+
+.trainer-batch-card .trainer-batch-actions .btn {
+    min-height: 25px;
+    padding: 3px 7px;
+    font-size: 10px;
+    font-weight: 600;
+    line-height: 1.2;
+    border-radius: 5px;
+    margin-top: 0;
+    box-shadow: none;
+}
+
+

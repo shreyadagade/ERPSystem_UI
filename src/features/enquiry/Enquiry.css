@@ -364,7 +364,7 @@
 .enquiry-detail-item span {
     color: var(--ciit-muted, #687b94);
     font-size: 11px;
-    text-transform: uppercase;
+    text-transform: none;
     letter-spacing: 0.3px;
 }
 .enquiry-detail-item strong {
@@ -728,12 +728,16 @@ html[data-theme="dark"] .enquiry-form .enquiry-choice-panel h2 {
     min-height: 38px;
     padding: 0 12px;
     margin: 0;
-    color: var(--ciit-muted, #687b94);
+    color: #475569;
     font-size: 12px;
-    font-weight: 400;
-    line-height: 1;
+    font-weight: 600;
+    line-height: 1.4;
     white-space: nowrap;
     text-align: center;
+    opacity: 1;
+    filter: none;
+    text-shadow: none;
+    -webkit-font-smoothing: antialiased;
 }
 
 /* Reduce spacing between filter controls */
@@ -747,4 +751,12 @@ html[data-theme="dark"] .enquiry-form .enquiry-choice-panel h2 {
     min-width: 90px;
     padding-left: 8px;
     padding-right: 8px;
+}
+
+html[data-theme="dark"] .enquiry-filters > .enquiry-secondary-btn {
+    color: #e2e8f0;
+    opacity: 1;
+    filter: none;
+    text-shadow: none;
+    -webkit-font-smoothing: antialiased;
 }

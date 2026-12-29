@@ -1,247 +1,345 @@
+
 .cmp-profile .profile-page {
-    background:var(--bg-main);
-    color:var(--text-main);
-    min-height:calc(100vh - 72px);
-    padding:24px;
+    min-height: calc(100vh - 72px);
+    padding: 22px 26px;
+    background: var(--bg-main);
+    color: var(--text-main);
 }
 
 .cmp-profile .profile-header {
-    margin-bottom:24px;
+    margin-bottom: 16px;
 }
 
 .cmp-profile .profile-header h2 {
-    margin:0;
-    color:var(--text-main);
-    font-size:24px;
-    font-weight:700;
+    margin: 0;
+    font-size: 21px;
+    font-weight: 750;
+    color: var(--text-main);
 }
 
 .cmp-profile .profile-header p {
-    margin:6px 0 0;
-    color:var(--text-secondary);
-    font-size:14px;
+    margin: 4px 0 0;
+    color: var(--text-secondary);
+    font-size: 12px;
 }
 
 .cmp-profile .profile-card {
-    background:var(--bg-card);
-    border:1px solid var(--border);
-    border-radius:12px;
-    padding:28px;
-    box-shadow:0 4px 16px var(--shadow);
+    width: 100%;
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 22px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    box-shadow: 0 4px 18px var(--shadow);
 }
 
-.cmp-profile .profile-top {
-    display:flex;
-    align-items:center;
-    gap:18px;
+/* Employee Identity */
+
+.cmp-profile .profile-identity {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding-bottom: 17px;
+    border-bottom: 1px solid var(--border);
 }
 
 .cmp-profile .profile-avatar {
-    width:72px;
-    height:72px;
-    border-radius:50%;
-    background:var(--primary);
-    color:#fff;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    font-size:28px;
-    font-weight:700;
+    width: 48px;
+    height: 48px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 11px;
+    background: linear-gradient(135deg, #1769d2, #438de8);
+    color: #fff;
+    font-size: 21px;
+    font-weight: 750;
 }
 
-.cmp-profile .profile-heading h3 {
-    margin:0 0 6px;
-    color:var(--text-main);
-    font-size:21px;
-    font-weight:700;
+.cmp-profile .profile-identity-info {
+    min-width: 0;
 }
 
-.cmp-profile .profile-heading span {
-    color:var(--text-secondary);
-    font-size:14px;
+.cmp-profile .profile-identity-info h3 {
+    margin: 0 0 4px;
+    color: var(--text-main);
+    font-size: 16px;
+    font-weight: 750;
 }
 
-.cmp-profile .profile-divider {
-    height:1px;
-    background:var(--border);
-    margin:28px 0;
+.cmp-profile .profile-identity-info span {
+    color: var(--text-secondary);
+    font-size: 11px;
 }
 
-.cmp-profile .profile-section h4,
-.cmp-profile .security-section h4 {
-    margin:0;
-    color:var(--text-main);
-    font-size:17px;
-    font-weight:650;
+.cmp-profile .profile-employee-code {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin-left: auto;
+    padding: 8px 13px;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    background: var(--bg-input);
 }
+
+.cmp-profile .profile-employee-code span {
+    color: var(--text-secondary);
+    font-size: 11px;
+    font-weight: 750;
+    letter-spacing: .06em;
+}
+
+.cmp-profile .profile-employee-code strong {
+    color: var(--text-main);
+    font-size: 12px;
+}
+
+/* Sections */
 
 .cmp-profile .profile-section {
-    margin:0;
+    padding: 17px 0;
+    border-bottom: 1px solid var(--border);
 }
 
-.cmp-profile .section-header {
-    margin-bottom:20px;
+.cmp-profile .profile-section-title {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin-bottom: 13px;
 }
 
-.cmp-profile .section-header p,
-.cmp-profile .security-header p {
-    margin:6px 0 0;
-    color:var(--text-secondary);
-    font-size:13px;
+.cmp-profile .profile-section-title h4 {
+    margin: 0;
+    color: var(--text-main);
+    font-size: 13px;
+    font-weight: 750;
+}
+
+.cmp-profile .section-icon {
+    width: 27px;
+    height: 27px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 7px;
+    background: rgba(37, 99, 235, .09);
+    color: #2563eb;
+    font-size: 15px;
 }
 
 .cmp-profile .profile-grid {
-    display:grid;
-    grid-template-columns:repeat(2,minmax(0,1fr));
-    gap:20px;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 13px 16px;
 }
 
-.cmp-profile .profile-field label,
-.cmp-profile .security-info label {
-    display:block;
-    margin-bottom:7px;
-    color:var(--text-secondary);
-    font-size:13px;
-    font-weight:600;
+.cmp-profile .profile-field {
+    min-width: 0;
+}
+
+.cmp-profile .profile-field label {
+    display: block;
+    margin-bottom: 5px;
+    color: var(--text-secondary);
+    font-size: 11px;
+    font-weight: 650;
 }
 
 .cmp-profile .profile-value {
-    min-height:42px;
-    display:flex;
-    align-items:center;
-    padding:10px 13px;
-    background:var(--bg-input);
-    border:1px solid var(--border);
-    border-radius:7px;
-    color:var(--text-main);
-    font-size:14px;
-    word-break:break-word;
+    min-height: 36px;
+    display: flex;
+    align-items: center;
+    padding: 7px 10px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background: var(--bg-input);
+    color: var(--text-main);
+    font-size: 11px;
+    overflow-wrap: anywhere;
+}
+
+.cmp-profile .access-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
 .cmp-profile .role-list {
-    min-height:42px;
-    display:flex;
-    align-items:center;
-    flex-wrap:wrap;
-    gap:8px;
-    padding:7px 10px;
-    background:var(--bg-input);
-    border:1px solid var(--border);
-    border-radius:7px;
-}
-
-.cmp-profile .profile-value-text {
-    color:var(--text-secondary);
-    font-size:14px;
+    min-height: 36px;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+    padding: 5px 9px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background: var(--bg-input);
 }
 
 .cmp-profile .role-badge {
-    display:inline-flex;
-    align-items:center;
-    padding:6px 11px;
-    border-radius:20px;
-    background:var(--bg-hover);
-    color:var(--primary-dark);
-    border:1px solid var(--border);
-    font-size:12px;
-    font-weight:600;
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 9px;
+    border: 1px solid rgba(37, 99, 235, .18);
+    border-radius: 20px;
+    background: rgba(37, 99, 235, .09);
+    color: var(--primary-dark);
+    font-size: 11px;
+    font-weight: 650;
 }
 
-.cmp-profile .security-section {
-    padding:20px;
-    background:var(--bg-hover);
-    border:1px solid var(--border);
-    border-radius:10px;
+.cmp-profile .profile-value-text {
+    color: var(--text-secondary);
+    font-size: 11px;
 }
 
-.cmp-profile .security-header {
-    display:flex;
-    align-items:center;
-    justify-content:space-between;
-    margin-bottom:20px;
+/* Security */
+
+.cmp-profile .profile-security {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-top: 17px;
+    padding: 13px 15px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    background: var(--bg-hover);
+}
+
+.cmp-profile .security-left {
+    display: flex;
+    align-items: center;
+    gap: 11px;
 }
 
 .cmp-profile .security-icon {
-    width:42px;
-    height:42px;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    border-radius:50%;
-    background:var(--bg-card);
-    border:1px solid var(--border);
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--bg-card);
+    font-size: 17px;
 }
 
-.cmp-profile .security-row {
-    display:flex;
-    align-items:flex-end;
-    justify-content:space-between;
-    gap:20px;
+.cmp-profile .security-left h4 {
+    margin: 0 0 3px;
+    color: var(--text-main);
+    font-size: 12px;
+    font-weight: 750;
 }
 
-.cmp-profile .security-info {
-    flex:1;
+.cmp-profile .security-left p {
+    margin: 0;
+    color: var(--text-secondary);
+    font-size: 11px;
 }
 
-.cmp-profile .password-display {
-    min-height:42px;
-    display:flex;
-    align-items:center;
-    padding:10px 13px;
-    background:var(--bg-input);
-    border:1px solid var(--border);
-    border-radius:7px;
-    color:var(--text-main);
-    letter-spacing:3px;
+.cmp-profile .security-right {
+    display: flex;
+    align-items: center;
+    gap: 13px;
 }
 
-.cmp-profile .security-info small {
-    display:block;
-    margin-top:7px;
-    color:var(--text-muted);
-    font-size:11px;
+.cmp-profile .password-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--text-secondary);
+    font-size: 11px;
+    white-space: nowrap;
+}
+
+.cmp-profile .status-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #16a34a;
 }
 
 .cmp-profile .change-password-btn {
-    display:inline-flex;
-    align-items:center;
-    justify-content:center;
-    min-height:42px;
-    padding:0 18px;
-    border-radius:7px;
-    background:var(--primary);
-    color:#fff;
-    text-decoration:none;
-    font-size:13px;
-    font-weight:600;
-    white-space:nowrap;
-    transition:.2s ease;
+    min-height: 34px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 0 13px;
+    border: 1px solid var(--primary);
+    border-radius: 6px;
+    background: var(--primary);
+    color: #fff;
+    text-decoration: none;
+    font-size: 11px;
+    font-weight: 700;
+    white-space: nowrap;
+    transition: .2s ease;
 }
 
 .cmp-profile .change-password-btn:hover {
-    background:var(--primary-dark);
-    color:#fff;
+    background: var(--primary-dark);
+    color: #fff;
 }
 
-@media (max-width:768px) {
+.cmp-profile .change-password-btn span {
+    font-size: 15px;
+}
+
+/* Dark Mode */
+
+html[data-theme="dark"] .cmp-profile .section-icon {
+    background: rgba(59, 130, 246, .15);
+    color: #93c5fd;
+}
+
+html[data-theme="dark"] .cmp-profile .role-badge {
+    background: rgba(59, 130, 246, .15);
+    color: #bfdbfe;
+    border-color: rgba(96, 165, 250, .25);
+}
+
+/* Responsive */
+
+@media (max-width: 900px) {
+    .cmp-profile .profile-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
     .cmp-profile .profile-page {
-        padding:16px;
+        padding: 14px;
     }
 
     .cmp-profile .profile-card {
-        padding:20px;
+        padding: 15px;
     }
 
-    .cmp-profile .profile-grid {
-        grid-template-columns:1fr;
+    .cmp-profile .profile-grid,
+    .cmp-profile .access-grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
     }
 
-    .cmp-profile .security-row {
-        flex-direction:column;
-        align-items:stretch;
+    .cmp-profile .profile-identity {
+        flex-wrap: wrap;
     }
 
-    .cmp-profile .change-password-btn {
-        width:100%;
+    .cmp-profile .profile-employee-code {
+        margin-left: 0;
+    }
+
+    .cmp-profile .profile-security {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .cmp-profile .security-right {
+        width: 100%;
+        flex-wrap: wrap;
+        justify-content: space-between;
     }
 }
