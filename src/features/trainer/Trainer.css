@@ -878,4 +878,66 @@ html[data-theme="dark"] .trainer-student-attendance-modal button.trainer-attenda
     box-shadow: none;
 }
 
+.trainer-attendance-edit {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.trainer-attendance-edit label {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    margin: 0;
+    cursor: pointer;
+}
+
+.trainer-attendance-edit input[type="radio"] {
+    margin: 0;
+    cursor: pointer;
+}
+
+.trainer-view-attendance-backdrop
+.trainer-attendance-panel
+.table tbody td .text-success {
+    color: #198754 !important;
+    font-weight: 600 !important;
+}
+
+.trainer-attendance-edit {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 7px;
+}
+
+.trainer-attendance-radio-group {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.trainer-attendance-radio-group label {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    margin: 0;
+    font-size: 11px;
+    cursor: pointer;
+}
+
+.trainer-attendance-action-buttons {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.trainer-attendance-action-buttons .btn {
+    min-height: 23px !important;
+    padding: 2px 9px !important;
+    font-size: 10px !important;
+    line-height: 1.2;
+    border-radius: 5px !important;
+}
 

@@ -62,3 +62,15 @@ export interface ResetPasswordRequest {
   newPassword: string;
   confirmPassword: string;
 }
+
+export interface UpdateUserProfileRequest {
+  employeeName: string;
+  birthDate: string | null;
+  qualification: string | null;
+  gender: string | null;
+  aadharCardNumber: string | null;
+  panNumber: string | null;
+  localAddress: string | null;
+  joiningDate: string | null;
+  salary?: number | null;
+}

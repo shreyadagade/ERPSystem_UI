@@ -5,6 +5,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { Link, useParams } from "react-router-dom";
 import { trainerApi } from "@/api/studentApi";
+import { scheduleAttendanceApi } from "@/api/batchApi";
 import { TablePagination, useTablePage } from "@/components/TablePagination";
 import { emailAddressFrom, sendUniqueAutomaticEmails } from "@/core/notifications/automaticEmail";
 import { localToday } from "@/core/validation/dateOfBirth";
@@ -80,6 +81,9 @@ function TrainerBatch({ batchId }: { batchId: number }) {
     const [attendance, setAttendance] = useState<Row[]>([]);
     const [attendanceMode, setAttendanceMode] = useState<"mark" | "view">("mark");
     const [savedAttendance, setSavedAttendance] = useState<SavedStudentAttendance[]>([]);
+    const [editingAttendanceId, setEditingAttendanceId] = useState<number | null>(null);
+    const [editAttendanceStatus, setEditAttendanceStatus] = useState<"Present" | "Absent">("Present");
+    const [attendanceUpdateSaving, setAttendanceUpdateSaving] = useState(false);
     const [savedAttendanceError, setSavedAttendanceError] = useState("");
     const [studentAttendanceDetails, setStudentAttendanceDetails] =
         useState<Row | null>(null);
@@ -336,10 +340,55 @@ function TrainerBatch({ batchId }: { batchId: number }) {
         }
     }
 
-    function closeAttendance() {
-        attendanceVersion.current += 1;
-        setSelectedSchedule(null);
+    async function saveIndividualAttendance(
+        student: SavedStudentAttendance,
+        record: SavedAttendance
+    ) {
+        const attendanceId = Number(record.attendanceId ?? 0);
+        const scheduleAttendanceId = Number(record.scheduleAttendanceId ?? 0);
+        const registrationId = Number(
+            record.registrationId ?? student.registrationId
+        );
+
+        if (!attendanceId || !scheduleAttendanceId || !registrationId) {
+            setSavedAttendanceError(
+                "Attendance record IDs are missing. Cannot update attendance."
+            );
+            return;
+        }
+
+        if (!selectedSchedule || attendanceUpdateSaving) return;
+
+        setAttendanceUpdateSaving(true);
+        setSavedAttendanceError("");
+        setSuccess("");
+
+        try {
+            await scheduleAttendanceApi.update(attendanceId, {
+                schedule_attendance_id: scheduleAttendanceId,
+                registration_id: registrationId,
+                is_present: editAttendanceStatus === "Present" ? 1 : 0,
+            });
+
+            setEditingAttendanceId(null);
+            setSuccess("Student attendance updated successfully.");
+
+            await viewAttendance(selectedSchedule);
+        } catch (err) {
+            setSavedAttendanceError(
+                apiErrorMessage(err, "Unable to update student attendance.")
+            );
+        } finally {
+            setAttendanceUpdateSaving(false);
+        }
     }
+
+    function closeAttendance() {
+    attendanceVersion.current += 1;
+    setEditingAttendanceId(null);
+    setEditAttendanceStatus("Present");
+    setSelectedSchedule(null);
+}
 
     async function saveAttendance() {
         if (!attendanceDate) {
@@ -598,7 +647,6 @@ function TrainerBatch({ batchId }: { batchId: number }) {
                                                         ) : null;
                                                     })()}
 
-                                                    {/* {canSubmitAttendance && <button className="btn btn-sm btn-outline-primary" disabled={saving} onClick={() => void openAttendance(schedule)}>Attendance</button>} */}
                                                     {canSubmitAttendance &&
                                                         text(schedule, "status").trim().toLowerCase() !==
                                                         "conducted" && (
@@ -683,7 +731,7 @@ function TrainerBatch({ batchId }: { batchId: number }) {
                                 <button
                                     type="button"
                                     className="trainer-attendance-close"
-                                    disabled={saving}
+                                    disabled={saving || attendanceUpdateSaving}
                                     onClick={closeAttendance}
                                     aria-label="Close attendance"
                                     title="Close"
@@ -713,12 +761,13 @@ function TrainerBatch({ batchId }: { batchId: number }) {
                                                     <tr>
                                                         <th>Student</th>
                                                         <th>Attendance</th>
+                                                        <th>Action</th>
                                                     </tr>
                                                 </thead>
                                                 <tbody>
                                                     {attendanceLoading ? (
                                                         <tr>
-                                                            <td colSpan={2}>Loading saved attendance…</td>
+                                                            <td colSpan={3}>Loading saved attendance…</td>
                                                         </tr>
                                                     ) : savedAttendance.length ? (
                                                         savedAttendance.flatMap((student) =>
@@ -726,14 +775,85 @@ function TrainerBatch({ batchId }: { batchId: number }) {
                                                                 ? student.records.map((record, index) => (
                                                                     <tr key={student.registrationId + ":" + index}>
                                                                         <td>{student.studentName}</td>
-                                                                        <td
-                                                                            className={
-                                                                                record.status === "Present"
-                                                                                    ? "text-success"
-                                                                                    : "text-danger"
-                                                                            }
-                                                                        >
-                                                                            {record.status}
+                                                                        <td>
+                                                                            <span
+                                                                                className={
+                                                                                    record.status === "Present"
+                                                                                        ? "text-success"
+                                                                                        : "text-danger"
+                                                                                }
+                                                                            >
+                                                                                {record.status}
+                                                                            </span>
+                                                                        </td>
+
+                                                                        <td>
+                                                                            {canSubmitAttendance &&
+                                                                                record.attendanceId &&
+                                                                                record.scheduleAttendanceId && (
+                                                                                    <>
+                                                                                        {editingAttendanceId === record.attendanceId ? (
+                                                                                            <div className="trainer-attendance-edit">
+                                                                                                <div className="trainer-attendance-radio-group">
+                                                                                                    <label>
+                                                                                                        <input
+                                                                                                            type="radio"
+                                                                                                            name={`attendance-${record.attendanceId}`}
+                                                                                                            checked={editAttendanceStatus === "Present"}
+                                                                                                            onChange={() => setEditAttendanceStatus("Present")}
+                                                                                                            disabled={attendanceUpdateSaving}
+                                                                                                        />
+                                                                                                        Present
+                                                                                                    </label>
+
+                                                                                                    <label>
+                                                                                                        <input
+                                                                                                            type="radio"
+                                                                                                            name={`attendance-${record.attendanceId}`}
+                                                                                                            checked={editAttendanceStatus === "Absent"}
+                                                                                                            onChange={() => setEditAttendanceStatus("Absent")}
+                                                                                                            disabled={attendanceUpdateSaving}
+                                                                                                        />
+                                                                                                        Absent
+                                                                                                    </label>
+                                                                                                </div>
+
+                                                                                                <div className="trainer-attendance-action-buttons">
+                                                                                                    <button
+                                                                                                        type="button"
+                                                                                                        className="btn btn-sm btn-success"
+                                                                                                        disabled={attendanceUpdateSaving}
+                                                                                                        onClick={() => void saveIndividualAttendance(student, record)}
+                                                                                                    >
+                                                                                                        {attendanceUpdateSaving ? "Saving..." : "Save"}
+                                                                                                    </button>
+
+                                                                                                    <button
+                                                                                                        type="button"
+                                                                                                        className="btn btn-sm btn-secondary"
+                                                                                                        disabled={attendanceUpdateSaving}
+                                                                                                        onClick={() => setEditingAttendanceId(null)}
+                                                                                                    >
+                                                                                                        Cancel
+                                                                                                    </button>
+                                                                                                </div>
+                                                                                            </div>
+                                                                                        ) : (
+                                                                                            <button
+                                                                                                type="button"
+                                                                                                className="btn btn-sm btn-outline-primary"
+                                                                                                disabled={attendanceUpdateSaving || attendanceLoading}
+                                                                                                onClick={() => {
+                                                                                                    setEditingAttendanceId(record.attendanceId ?? null);
+                                                                                                    setEditAttendanceStatus(record.status);
+                                                                                                    setSavedAttendanceError("");
+                                                                                                }}
+                                                                                            >
+                                                                                                Edit
+                                                                                            </button>
+                                                                                        )}
+                                                                                    </>
+                                                                                )}
                                                                         </td>
                                                                     </tr>
                                                                 ))
@@ -750,7 +870,7 @@ function TrainerBatch({ batchId }: { batchId: number }) {
                                                         )
                                                     ) : (
                                                         <tr>
-                                                            <td colSpan={2}>No student attendance records available.</td>
+                                                            <td colSpan={3}>No student attendance records available.</td>
                                                         </tr>
                                                     )}
                                                 </tbody>
