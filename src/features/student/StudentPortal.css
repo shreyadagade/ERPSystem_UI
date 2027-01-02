@@ -2359,3 +2359,158 @@ html[data-theme="dark"] .sp-batch-card-progress-section {
 .ciit-student-public-shell .sp-batch-info-item small {
   font-size: 9px;
 }
+
+/* Compact expandable Change Password panel */
+.ciit-student-public-shell .sp-change-password-panel {
+  margin-top: 12px;
+}
+
+.ciit-student-public-shell .sp-change-password-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  padding: 11px 14px;
+  border: 1px solid var(--ciit-border, #dce6f2);
+  border-radius: 10px;
+  background: var(--ciit-surface, #fff);
+  color: var(--ciit-text, #25364d);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  text-align: left;
+  cursor: pointer;
+}
+
+.ciit-student-public-shell .sp-change-password-toggle span {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.ciit-student-public-shell .sp-change-password-toggle > i {
+  font-size: 13px;
+}
+
+.ciit-student-public-shell .sp-change-password-toggle:focus-visible {
+  outline: 2px solid #80b7ff;
+  outline-offset: 2px;
+}
+
+.ciit-student-public-shell .sp-change-password-form {
+  margin-top: 14px;
+}
+
+.ciit-student-public-shell .sp-change-password-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+@media (max-width: 700px) {
+  .ciit-student-public-shell .sp-change-password-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.sp-course-detail-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.sp-course-detail-table th {
+  width: 35%;
+  text-align: left;
+  font-weight: 600;
+}
+
+.sp-course-detail-table th,
+.sp-course-detail-table td {
+  padding: 14px 16px;
+  border: 1px solid #cbd3dc;
+}
+
+@media (max-width: 600px) {
+  .sp-course-detail-table th,
+  .sp-course-detail-table td {
+    padding: 10px;
+    font-size: 13px;
+  }
+}
+
+/* Course Name Heading */
+.ciit-student-public-shell #student-course .sp-course-detail h4 {
+  display: block;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.4;
+  color: #173d70;
+  margin: 0 0 18px;
+  letter-spacing: 0;
+}
+
+
+/* Course and Payment Details Layout */
+.ciit-student-public-shell .sp-course-payment-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+  width: 100%;
+}
+
+.ciit-student-public-shell .sp-course-detail,
+.ciit-student-public-shell .sp-course-payment-details {
+  min-width: 0;
+  width: 100%;
+}
+
+.ciit-student-public-shell .sp-course-payment-details h4 {
+  font-size: 18px;
+  font-weight: 700;
+  color: #173d70;
+  margin: 0 0 18px;
+}
+
+/* Course payment action buttons */
+.ciit-student-public-shell .sp-course-payment-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+  margin-bottom: 18px;
+}
+
+.ciit-student-public-shell .sp-course-view-payment-btn {
+  margin-top: 0;
+  padding: 5px 11px;
+  font-size: 12px;
+  line-height: 1.4;
+  font-weight: 600;
+  border: 1px solid #245da0;
+  border-radius: 5px;
+  background: #245da0;
+  color: #fff;
+  cursor: pointer;
+  width: auto;
+  min-width: 0;
+}
+
+.ciit-student-public-shell .sp-course-view-payment-btn:hover {
+  background: #173d70;
+}
+
+.ciit-student-public-shell .sp-course-view-payment-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+
+@media (max-width: 850px) {
+  .ciit-student-public-shell .sp-course-payment-layout {
+    grid-template-columns: 1fr;
+  }
+}
+

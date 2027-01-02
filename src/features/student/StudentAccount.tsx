@@ -232,12 +232,12 @@ export default function StudentAccount() {
   function toggleDetail(key: string) {
     setExpandedDetail((current) => (current === key ? null : key));
   }
- const { page, batchId } = useParams<{ page?: string; batchId?: string }>();
+  const { page, batchId } = useParams<{ page?: string; batchId?: string }>();
   const { hash } = useLocation();
   const legacyPage = sections.find((section) => "#" + section.id === hash)?.slug;
- const activeSection = batchId
-  ? "student-batch"
-  : sections.find((section) => section.slug === (page ?? legacyPage ?? "dashboard"))?.id;
+  const activeSection = batchId
+    ? "student-batch"
+    : sections.find((section) => section.slug === (page ?? legacyPage ?? "dashboard"))?.id;
   const showingCourses = activeSection === "student-course";
   const showingBatches = activeSection === "student-batch" || activeSection === "student-overview";
   const paymentDetails =
@@ -906,12 +906,10 @@ export default function StudentAccount() {
                               className="btn btn-outline-danger btn-sm ms-2"
                               onClick={() => void handleRemovePhoto()}
                             >
-                              Clear local photo
+                              Remove photo
                             </button>
                           )}
-                          <p className="sp-muted">
-                            JPG, PNG or WebP · Max 4 MB · Uploads to your student account
-                          </p>
+
                           {(photoUploading || photoMessage) && (
                             <p role="status" className="sp-muted">
                               {photoUploading ? "Uploading profile photo…" : photoMessage}
@@ -957,305 +955,297 @@ export default function StudentAccount() {
                     totalPaid={totalPaid}
                   />
                 )}
+
                 {activeSection === "student-course" && (
                   <div className="sp-section-page">
                     <section id="student-course" className="sp-panel sp-record-panel">
-                      <div className="sp-course-record-layout">
-                        <div className="sp-record-pane">
-                          <h2>Courses ({courseRows.length})</h2>
-                          {courseRows.length ? (
-                            <div className="sp-course-table-wrap">
-                              <table className="sp-record-table sp-course-list">
-                                <thead>
-                                  <tr>
-                                    <th scope="col">Course</th>
-                                    <th scope="col">Paid</th>
-                                    <th scope="col">Status</th>
-                                    <th scope="col">Actions</th>
-                                  </tr>
-                                </thead>
-                                <tbody>
-                                  {courseRows.map((row, index) => {
-                                    const key = courseDetailKey(row, index);
-                                    const paid = nestedRows(
-                                      row,
-                                      "payments",
-                                      "Payments"
-                                    ).reduce(
-                                      (sum, payment) =>
-                                        sum +
-                                        (Number(
-                                          readField(
-                                            payment,
-                                            "paymentAmount",
-                                            "payment_Amount"
-                                          )
-                                        ) || 0),
-                                      0
-                                    );
-                                    return (
-                                      <tr
-                                        key={key}
-                                        className={
-                                          expandedDetail === key
-                                            ? "is-selected"
-                                            : undefined
-                                        }
-                                      >
-                                        <td>
-                                          {display(
-                                            readField(
-                                              row,
-                                              "courseName",
-                                              "course_Name"
-                                            )
-                                          )}
-                                        </td>
-                                        <td>{currency(paid)}</td>
-                                        <td>
-                                          {display(
-                                            readField(
-                                              row,
-                                              "currentStatus",
-                                              "current_Status",
-                                              "status"
-                                            )
-                                          )}
-                                        </td>
-                                        <td>
-                                          <button
-                                            type="button"
-                                            className="sp-course-view"
-                                            aria-expanded={
-                                              expandedDetail === key
-                                            }
-                                            onClick={() =>
-                                              toggleDetail(key)
-                                            }
-                                          >
-                                            View Details
-                                          </button>
-                                        </td>
-                                      </tr>
-                                    );
-                                  })}
-                                </tbody>
-                              </table>
-                            </div>
-                          ) : (
-                            <p className="sp-muted">
-                              No course records available from your student registration
-                              details.
-                            </p>
-                          )}
-                        </div>
-                        <div className="sp-record-pane sp-detail-pane">
-                          {courseRows.some(
-                            (row, index) => courseDetailKey(row, index) === expandedDetail
-                          ) ? null : (
-                            <p className="sp-muted">
-                              Select View Details to see course information.
-                            </p>
-                          )}
-                          {courseRows.map((row, index) => {
-                            const payments = nestedRows(row, "payments", "Payments");
-                            const paid = payments.reduce(
-                              (sum, payment) =>
-                                sum +
-                                (Number(
-                                  readField(
-                                    payment,
-                                    "paymentAmount",
-                                    "payment_Amount"
-                                  )
-                                ) || 0),
-                              0
-                            );
-                            const key = courseDetailKey(row, index);
-                            const expanded = expandedDetail === key;
-                            const registrationId = Number(
-                              readField(row, "registrationId", "registration_Id")
-                            );
-                            const detailsPending =
-                              expanded &&
-                              paymentDetails === undefined &&
-                              coursePaymentIds(row).length > 0 &&
-                              Number.isInteger(registrationId) &&
-                              registrationId > 0 &&
-                              registrations.includes(row);
-                            if (!expanded) return null;
-                            return (
-                              <div className="sp-course-detail" key={key}>
-                                <h2>
-                                  Course Details —{" "}
+                      {courseRows.length > 0 ? (
+                        courseRows.map((row, rowIndex) => {
+                          const courseKey = courseDetailKey(row, rowIndex);
+                          const isPaymentOpen = expandedDetail === courseKey;
+
+                          const payments = nestedRows(row, "payments", "Payments");
+
+                          const paid = payments.reduce(
+                            (sum, payment) =>
+                              sum +
+                              (Number(
+                                readField(payment, "paymentAmount", "payment_Amount")
+                              ) || 0),
+                            0
+                          );
+
+                          const registrationId = Number(
+                            readField(row, "registrationId", "registration_Id")
+                          );
+
+                          const coursePaymentsDetails =
+                            coursePaymentDetails?.registration === studentRecord
+                              ? coursePaymentDetails.rowsByCourse[courseKey]
+                              : undefined;
+
+                          const detail = coursePaymentsDetails?.find(
+                            (payment) =>
+                              Number(
+                                readField(payment, "registrationId", "registration_Id")
+                              ) === registrationId
+                          );
+
+                          const finalFees =
+                            readField(detail ?? null, "finalFees", "final_Fees") ??
+                            readField(row, "finalFees", "final_Fees");
+
+                          const balance =
+                            readField(detail ?? null, "remainingBalance", "remaining_Balance") ??
+                            readField(row, "remainingBalance", "remaining_Balance");
+
+                          const totalFees =
+                            finalFees !== null
+                              ? Number(finalFees)
+                              : balance !== null
+                                ? paid + Number(balance)
+                                : null;
+
+                          const selectedPayment = coursePaymentsDetails
+                            ? [...coursePaymentsDetails].sort(comparePaymentsNewestFirst)[0]
+                            : null;
+
+                          const selectedPaymentId = Number(
+                            readField(selectedPayment, "paymentId", "payment_Id")
+                          );
+
+                          const canDownloadCourseReceipt =
+                            !!selectedPayment &&
+                            Number.isSafeInteger(selectedPaymentId) &&
+                            selectedPaymentId > 0 &&
+                            Number.isSafeInteger(registrationId) &&
+                            registrationId > 0;
+
+                          return (
+                            <div className="sp-course-payment-layout">
+                              <div className="sp-course-detail">
+                                <h4>
+                                  Course Name :{" "}
                                   {display(
                                     readField(row, "courseName", "course_Name")
                                   )}
-                                </h2>
+                                </h4>
+
                                 <table className="sp-record-table sp-course-detail-table">
                                   <tbody>
                                     <tr>
                                       <th scope="row">Registration code</th>
                                       <td>
                                         {display(
-                                          readField(
-                                            row,
-                                            "registrationCode",
-                                            "registration_Code"
-                                          )
+                                          readField(row, "registrationCode", "registration_Code")
                                         )}
                                       </td>
                                     </tr>
+
                                     <tr>
                                       <th scope="row">Registration date</th>
                                       <td>
                                         {formatStudentDate(
-                                          readField(
-                                            row,
-                                            "registrationDate",
-                                            "registration_Date"
-                                          )
+                                          readField(row, "registrationDate", "registration_Date")
                                         )}
                                       </td>
                                     </tr>
+
                                     <tr>
                                       <th scope="row">Course Fee</th>
                                       <td>
-                                        {(() => {
-                                          const registrationId = Number(
-                                            readField(
-                                              row,
-                                              "registrationId",
-                                              "registration_Id"
-                                            )
-                                          );
-                                          const detail = paymentDetails?.find(
-                                            (payment) =>
-                                              Number(
-                                                readField(
-                                                  payment,
-                                                  "registrationId",
-                                                  "registration_Id"
-                                                )
-                                              ) === registrationId
-                                          );
-                                          const finalFees =
-                                            readField(
-                                              detail ?? null,
-                                              "finalFees",
-                                              "final_Fees"
-                                            ) ??
-                                            readField(
-                                              row,
-                                              "finalFees",
-                                              "final_Fees"
-                                            );
-                                          const balance =
-                                            readField(
-                                              detail ?? null,
-                                              "remainingBalance",
-                                              "remaining_Balance"
-                                            ) ??
-                                            readField(
-                                              row,
-                                              "remainingBalance",
-                                              "remaining_Balance"
-                                            );
-                                          if (
-                                            finalFees !== null &&
-                                            Number.isFinite(
-                                              Number(finalFees)
-                                            )
-                                          )
-                                            return currency(
-                                              Number(finalFees)
-                                            );
-                                          if (
-                                            balance !== null &&
-                                            Number.isFinite(Number(balance))
-                                          ) {
-                                            const totalPaid = readField(
-                                              detail ?? null,
-                                              "totalPaid",
-                                              "total_Paid"
-                                            );
-                                            return currency(
-                                              (totalPaid !== null
-                                                ? Number(totalPaid)
-                                                : paid) +
-                                              Number(balance)
-                                            );
-                                          }
-                                          return detailsPending
-                                            ? "Loading…"
-                                            : "Not available";
-                                        })()}
+                                        {totalFees !== null && Number.isFinite(totalFees)
+                                          ? currency(totalFees)
+                                          : "Not available"}
                                       </td>
                                     </tr>
+
                                     <tr>
                                       <th scope="row">Discount</th>
                                       <td>
                                         {currency(
-                                          Number(
-                                            readField(row, "discount")
-                                          ) || 0
+                                          Number(readField(row, "discount")) || 0
                                         )}
                                       </td>
                                     </tr>
+
                                     <tr>
                                       <th scope="row">Amount Paid</th>
                                       <td>{currency(paid)}</td>
                                     </tr>
+
                                     <tr>
                                       <th scope="row">Remaining Balance</th>
                                       <td>
-                                        {(() => {
-                                          const registrationId = Number(
-                                            readField(
-                                              row,
-                                              "registrationId",
-                                              "registration_Id"
-                                            )
-                                          );
-                                          const detail = paymentDetails?.find(
-                                            (payment) =>
-                                              Number(
-                                                readField(
-                                                  payment,
-                                                  "registrationId",
-                                                  "registration_Id"
-                                                )
-                                              ) === registrationId
-                                          );
-                                          const balance =
-                                            readField(
-                                              detail ?? null,
-                                              "remainingBalance",
-                                              "remaining_Balance"
-                                            ) ??
-                                            readField(
-                                              row,
-                                              "remainingBalance",
-                                              "remaining_Balance"
-                                            );
-                                          return balance === null
-                                            ? detailsPending
-                                              ? "Loading…"
-                                              : "Not available"
-                                            : currency(Number(balance));
-                                        })()}
+                                        {balance !== null
+                                          ? currency(Number(balance))
+                                          : "Not available"}
                                       </td>
                                     </tr>
                                   </tbody>
                                 </table>
+
+                                <div className="sp-course-payment-actions">
+                                  <button
+                                    type="button"
+                                    className="sp-course-view-payment-btn"
+                                    aria-expanded={isPaymentOpen}
+                                    onClick={() =>
+                                      setExpandedDetail((current) =>
+                                        current === courseKey ? null : courseKey
+                                      )
+                                    }
+                                  >
+                                    View Payment
+                                  </button>
+
+                                  <button
+                                    type="button"
+                                    className="sp-course-view-payment-btn"
+                                    disabled={!canDownloadCourseReceipt || invoiceDownloadingId !== null}
+                                    onClick={() => {
+                                      if (!selectedPayment || !canDownloadCourseReceipt) {
+                                        setExpandedDetail(courseKey);
+                                        return;
+                                      }
+
+                                      void downloadPaymentInvoice(
+                                        selectedPaymentId,
+                                        registrationId,
+                                        selectedPayment,
+                                        row
+                                      );
+                                    }}
+                                  >
+                                    {invoiceDownloadingId === selectedPaymentId
+                                      ? "Generating..."
+                                      : "Receipt PDF"}
+                                  </button>
+                                </div>
+
+                                {invoiceError?.paymentId === selectedPaymentId && (
+                                  <p className="sp-course-receipt-error" role="alert">
+                                    {invoiceError.message}
+                                  </p>
+                                )}
                               </div>
-                            );
-                          })}
-                        </div>
-                      </div>
+
+                              {isPaymentOpen && (
+                                <div className="sp-course-payment-details">
+                                  <h4>Payment Details</h4>
+
+                                  {coursePaymentsDetails === undefined ? (
+                                    <p className="sp-muted">
+                                      Loading payment details...
+                                    </p>
+                                  ) : selectedPayment ? (
+                                    <table className="sp-record-table sp-payment-detail-table">
+                                      <tbody>
+                                        <tr>
+                                          <th scope="row">Payment ID</th>
+                                          <td>
+                                            {display(
+                                              readField(
+                                                selectedPayment,
+                                                "paymentId",
+                                                "payment_Id"
+                                              )
+                                            )}
+                                          </td>
+                                        </tr>
+
+                                        <tr>
+                                          <th scope="row">Registration code</th>
+                                          <td>
+                                            {display(
+                                              readField(row, "registrationCode", "registration_Code")
+                                            )}
+                                          </td>
+                                        </tr>
+
+                                        <tr>
+                                          <th scope="row">Payment date</th>
+                                          <td>
+                                            {formatStudentDate(
+                                              readField(
+                                                selectedPayment,
+                                                "paymentDate",
+                                                "payment_Date"
+                                              )
+                                            )}
+                                          </td>
+                                        </tr>
+
+                                        <tr>
+                                          <th scope="row">Payment mode</th>
+                                          <td>
+                                            {display(
+                                              readField(
+                                                selectedPayment,
+                                                "paymentMode",
+                                                "payment_Mode"
+                                              )
+                                            )}
+                                          </td>
+                                        </tr>
+
+                                        <tr>
+                                          <th scope="row">Description</th>
+                                          <td>
+                                            {display(
+                                              readField(
+                                                selectedPayment,
+                                                "paymentDescription",
+                                                "payment_Description"
+                                              )
+                                            )}
+                                          </td>
+                                        </tr>
+
+                                        <tr>
+                                          <th scope="row">Course</th>
+                                          <td>
+                                            {display(
+                                              readField(row, "courseName", "course_Name")
+                                            )}
+                                          </td>
+                                        </tr>
+
+                                        <tr>
+                                          <th scope="row">Amount</th>
+                                          <td>
+                                            {currency(
+                                              Number(
+                                                readField(
+                                                  selectedPayment,
+                                                  "paymentAmount",
+                                                  "payment_Amount"
+                                                )
+                                              ) || 0
+                                            )}
+                                          </td>
+                                        </tr>
+                                      </tbody>
+                                    </table>
+                                  ) : (
+                                    <p className="sp-muted">
+                                      No payment records available for this course.
+                                    </p>
+                                  )}
+                                </div>
+                              )}
+                            </div>
+                          );
+                        })
+                      ) : (
+                        <p className="sp-muted">
+                          No course records available.
+                        </p>
+                      )}
                     </section>
                   </div>
                 )}
+
                 {activeSection === "student-batch" && !batchId && (
                   <div className="sp-section-page">
                     <section id="student-batch" className="sp-panel">
@@ -1365,7 +1355,7 @@ export default function StudentAccount() {
                                 Number.isSafeInteger(batchId) &&
                                 batchId > 0;
 
-                              
+
                               const playlist = canViewAttendance ? readBatchPlaylist(details) : null;
 
                               return (
@@ -1576,13 +1566,7 @@ export default function StudentAccount() {
                                         "RegistrationId"
                                       ) ?? 0
                                     );
-                                    const canDownloadInvoice =
-                                      Number.isSafeInteger(paymentId) &&
-                                      paymentId > 0 &&
-                                      Number.isSafeInteger(
-                                        linkedRegistrationId
-                                      ) &&
-                                      linkedRegistrationId > 0;
+
                                     const key = `payment-${String(id ?? index)}`;
                                     const expanded = expandedDetail === key;
                                     return (
@@ -1643,29 +1627,7 @@ export default function StudentAccount() {
                                             >
                                               View Details
                                             </button>
-                                            {canDownloadInvoice && (
-                                              <button
-                                                type="button"
-                                                disabled={
-                                                  invoiceDownloadingId !==
-                                                  null
-                                                }
-                                                onClick={() =>
-                                                  void downloadPaymentInvoice(
-                                                    paymentId,
-                                                    linkedRegistrationId,
-                                                    row,
-                                                    registration ??
-                                                    null
-                                                  )
-                                                }
-                                              >
-                                                {invoiceDownloadingId ===
-                                                  paymentId
-                                                  ? "Generating…"
-                                                  : "Receipt PDF"}
-                                              </button>
-                                            )}
+
                                           </div>
                                           {invoiceError?.paymentId ===
                                             paymentId && (

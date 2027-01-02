@@ -941,3 +941,14 @@ html[data-theme="dark"] .trainer-student-attendance-modal button.trainer-attenda
     border-radius: 5px !important;
 }
 
+html[data-theme="dark"] .trainer-attendance-panel .trainer-attendance-header,
+html[data-theme="dark"] .trainer-attendance-panel .trainer-attendance-header *,
+html[data-theme="dark"] .trainer-attendance-panel .trainer-attendance-content,
+html[data-theme="dark"] .trainer-attendance-panel .trainer-attendance-date,
+html[data-theme="dark"] .trainer-attendance-panel .trainer-attendance-date span {
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+}
+

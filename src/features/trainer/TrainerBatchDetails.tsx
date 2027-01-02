@@ -695,7 +695,7 @@ function TrainerBatch({ batchId }: { batchId: number }) {
                 </div>
             )}
             {selectedSchedule &&
-                createPortal(
+                (
                     <div
                         className={
                             attendanceMode === "view"
@@ -865,6 +865,7 @@ function TrainerBatch({ batchId }: { batchId: number }) {
                                                                                 ? "Unavailable"
                                                                                 : "Not marked / no saved record"}
                                                                         </td>
+                                                                        <td></td>
                                                                     </tr>,
                                                                 ]
                                                         )
@@ -950,9 +951,10 @@ function TrainerBatch({ batchId }: { batchId: number }) {
                                 )}
                             </div>
                         </div>
-                    </div>,
-                    document.body
+                    </div>
+                    // document.body
                 )}
+                
 
             {(studentAttendanceLoading ||
                 studentAttendanceDetails ||
