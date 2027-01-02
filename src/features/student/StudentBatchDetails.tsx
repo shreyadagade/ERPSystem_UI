@@ -1,7 +1,7 @@
 
 import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
-import { batchApi, batchScheduleApi } from "@/api/batchApi";
+import { batchApi, batchScheduleApi, scheduleAttendanceApi } from "@/api/batchApi";
 import { apiErrorMessage } from "@/core/http/errors";
 import "./StudentBatchDetails.css";
 
@@ -50,13 +50,18 @@ function formatDate(value: unknown): string {
     return `${Number(match[2])}/${Number(match[3])}/${match[1]}`;
 }
 
-export default function StudentBatchDetails() {
+export default function StudentBatchDetails({
+    registrationIds,
+}: {
+    registrationIds: number[];
+}) {
     const { batchId: rawBatchId } = useParams<{ batchId: string }>();
     const batchId = Number(rawBatchId);
 
     const [activeTab, setActiveTab] = useState<Tab>("details");
     const [batch, setBatch] = useState<Row>({});
     const [schedules, setSchedules] = useState<Row[]>([]);
+    const [attendanceRows, setAttendanceRows] = useState<Row[]>([]);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState("");
 
@@ -74,10 +79,12 @@ export default function StudentBatchDetails() {
             setError("");
 
             try {
-                const [batchResponse, scheduleResponse] = await Promise.all([
-                    batchApi.getById(batchId),
-                    batchScheduleApi.getByBatch(batchId),
-                ]);
+                const [batchResponse, scheduleResponse, attendanceResponse] =
+                    await Promise.all([
+                        batchApi.getById(batchId),
+                        batchScheduleApi.getByBatch(batchId),
+                        scheduleAttendanceApi.getAll(),
+                    ]);
 
                 if (!active) return;
 
@@ -85,7 +92,7 @@ export default function StudentBatchDetails() {
                 const details = record(
                     field(root, "data", "result", "batch", "Batch")
                 );
-
+                setAttendanceRows(rowsFrom(attendanceResponse));
                 setBatch(Object.keys(details).length ? details : root);
                 setSchedules(rowsFrom(scheduleResponse));
             } catch (err) {
@@ -137,7 +144,56 @@ export default function StudentBatchDetails() {
         "student_count"
     );
 
+    console.log("Schedule Debug:", schedules.map((row) => ({
+        batchScheduleId: field(
+            row,
+            "batchScheduleId",
+            "batch_schedule_id",
+            "id"
+        ),
+        contentName: field(row, "contentName", "content_name")
+    })));
+
+    const getStudentAttendance = (schedule: Row) => {
+        const scheduleId = Number(
+            field(schedule, "batchScheduleId", "batch_schedule_id", "id")
+        );
+
+        console.log("Attendance Debug:", {
+            scheduleId,
+            registrationIds,
+            attendanceRecords: attendanceRows.map((row) => ({
+                scheduleId: field(
+                    row,
+                    "schedule_attendance_id",
+                    "scheduleAttendanceId"
+                ),
+                registrationId: field(
+                    row,
+                    "registration_id",
+                    "registrationId"
+                ),
+                isPresent: field(row, "is_present", "isPresent")
+            }))
+        });
+
+        return attendanceRows.find((attendance) => {
+            const attendanceScheduleId = Number(
+                field(attendance, "schedule_attendance_id", "scheduleAttendanceId")
+            );
+
+            const registrationId = Number(
+                field(attendance, "registration_id", "registrationId")
+            );
+
+            return (
+                attendanceScheduleId === scheduleId &&
+                registrationIds.includes(registrationId)
+            );
+        });
+    };
     return (
+
         <div className="sp-section-page sp-batch-detail-page">
             <div className="sp-batch-detail-heading">
                 <h5>{topic} ({batchName})</h5>
@@ -227,9 +283,11 @@ export default function StudentBatchDetails() {
                                     <tr>
                                         <th>#</th>
                                         <th>Content Name</th>
-                                        <th>Expected Date</th>  
+                                        <th>Expected Date</th>
                                         <th>Actual Date</th>
+
                                         <th>Status</th>
+                                        <th>Attendance</th>
                                     </tr>
                                 </thead>
 
@@ -246,7 +304,23 @@ export default function StudentBatchDetails() {
                                             "actualDate",
                                             "actual_date"
                                         );
+                                        const attendance = getStudentAttendance(schedule);
 
+                                        const isPresent = Number(
+                                            field(attendance ?? {}, "is_present", "isPresent")
+                                        );
+
+                                        const attendanceLabel = !attendance
+                                            ? "Not Marked"
+                                            : isPresent === 1
+                                                ? "Present"
+                                                : "Absent";
+
+                                        const attendanceClass = !attendance
+                                            ? "sp-attendance-not-marked"
+                                            : isPresent === 1
+                                                ? "sp-attendance-present"
+                                                : "sp-attendance-absent";
                                         return (
                                             <tr
                                                 key={String(
@@ -278,6 +352,11 @@ export default function StudentBatchDetails() {
                                                 {/* <td>{formatDay(actualDate)}</td> */}
 
                                                 <td>{text(schedule, "status")}</td>
+                                                <td>
+                                                    <span className={attendanceClass}>
+                                                        {attendanceLabel}
+                                                    </span>
+                                                </td>
                                             </tr>
                                         );
                                     })}

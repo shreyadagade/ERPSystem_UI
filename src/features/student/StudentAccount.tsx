@@ -245,6 +245,10 @@ export default function StudentAccount() {
       ? coursePaymentDetails.rowsByCourse[expandedDetail]
       : undefined;
 
+  useEffect(() => {
+    setExpandedDetail(null);
+  }, [activeSection]);
+
   // Start each routed page at the top, even when navigating from a scrolled view.
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -863,7 +867,9 @@ export default function StudentAccount() {
                   </div>
                 )}
                 {recordError && <AutoDismissAlert className="sp-alert" message={recordError} />}
-                {batchId && <StudentBatchDetails />}
+                {batchId && (
+                  <StudentBatchDetails registrationIds={[...ownedRegistrationIds]} />
+                )}
                 {activeSection === "student-profile" && (
                   <div className="sp-my-profile" id="student-profile">
                     <section
@@ -1119,7 +1125,7 @@ export default function StudentAccount() {
                                   >
                                     {invoiceDownloadingId === selectedPaymentId
                                       ? "Generating..."
-                                      : "Receipt PDF"}
+                                      : "Download Receipt"}
                                   </button>
                                 </div>
 
@@ -1135,96 +1141,71 @@ export default function StudentAccount() {
                                   <h4>Payment Details</h4>
 
                                   {coursePaymentsDetails === undefined ? (
-                                    <p className="sp-muted">
-                                      Loading payment details...
-                                    </p>
-                                  ) : selectedPayment ? (
+                                    <p className="sp-muted">Loading payment details...</p>
+                                  ) : coursePaymentsDetails.length > 0 ? (
                                     <table className="sp-record-table sp-payment-detail-table">
+                                      <thead>
+                                        <tr>
+                                          <th>Installment</th>
+                                          <th>Payment Date</th>
+                                          <th>Amount</th>
+                                          <th>Mode</th>
+                                          <th>Description</th>
+                                        </tr>
+                                      </thead>
                                       <tbody>
-                                        <tr>
-                                          <th scope="row">Payment ID</th>
-                                          <td>
-                                            {display(
-                                              readField(
-                                                selectedPayment,
-                                                "paymentId",
-                                                "payment_Id"
-                                              )
-                                            )}
-                                          </td>
-                                        </tr>
-
-                                        <tr>
-                                          <th scope="row">Registration code</th>
-                                          <td>
-                                            {display(
-                                              readField(row, "registrationCode", "registration_Code")
-                                            )}
-                                          </td>
-                                        </tr>
-
-                                        <tr>
-                                          <th scope="row">Payment date</th>
-                                          <td>
-                                            {formatStudentDate(
-                                              readField(
-                                                selectedPayment,
-                                                "paymentDate",
-                                                "payment_Date"
-                                              )
-                                            )}
-                                          </td>
-                                        </tr>
-
-                                        <tr>
-                                          <th scope="row">Payment mode</th>
-                                          <td>
-                                            {display(
-                                              readField(
-                                                selectedPayment,
-                                                "paymentMode",
-                                                "payment_Mode"
-                                              )
-                                            )}
-                                          </td>
-                                        </tr>
-
-                                        <tr>
-                                          <th scope="row">Description</th>
-                                          <td>
-                                            {display(
-                                              readField(
-                                                selectedPayment,
-                                                "paymentDescription",
-                                                "payment_Description"
-                                              )
-                                            )}
-                                          </td>
-                                        </tr>
-
-                                        <tr>
-                                          <th scope="row">Course</th>
-                                          <td>
-                                            {display(
-                                              readField(row, "courseName", "course_Name")
-                                            )}
-                                          </td>
-                                        </tr>
-
-                                        <tr>
-                                          <th scope="row">Amount</th>
-                                          <td>
-                                            {currency(
-                                              Number(
-                                                readField(
-                                                  selectedPayment,
-                                                  "paymentAmount",
-                                                  "payment_Amount"
-                                                )
-                                              ) || 0
-                                            )}
-                                          </td>
-                                        </tr>
+                                        {[...coursePaymentsDetails]
+                                          .sort(comparePaymentsNewestFirst)
+                                          .reverse()
+                                          .map((payment, index) => (
+                                            <tr
+                                              key={String(
+                                                readField(payment, "paymentId", "payment_Id") ?? index
+                                              )}
+                                            >
+                                              <td>
+                                                <strong>
+                                                  Installment{" "}
+                                                  {display(
+                                                    readField(
+                                                      payment,
+                                                      "installmentNumber",
+                                                      "installment_No",
+                                                      "installmentNo",
+                                                      "installment"
+                                                    ) ?? index + 1
+                                                  )}
+                                                </strong>
+                                              </td>
+                                              <td>
+                                                {formatStudentDate(
+                                                  readField(payment, "paymentDate", "payment_Date")
+                                                )}
+                                              </td>
+                                              <td>
+                                                {currency(
+                                                  Number(
+                                                    readField(payment, "paymentAmount", "payment_Amount")
+                                                  ) || 0
+                                                )}
+                                              </td>
+                                              <td>
+                                                {display(
+                                                  readField(payment, "paymentMode", "payment_Mode")
+                                                )}
+                                              </td>
+                                              <td>
+                                                {display(
+                                                  readField(
+                                                    payment,
+                                                    "paymentDescription",
+                                                    "payment_Description",
+                                                    "description"
+                                                  )
+                                                )}
+                                              </td>
+                                            </tr>
+                                          ))}
                                       </tbody>
                                     </table>
                                   ) : (
