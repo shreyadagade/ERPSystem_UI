@@ -94,11 +94,19 @@ export default function ChangePassword() {
     <div className="ciit-host cmp-change-password">
       <div className="change-password-page">
         <div className="change-password-card">
+          <button
+            type="button"
+            className="change-password-close"
+            onClick={() => navigate('/main/profile')}
+            aria-label="Close"
+          >
+            X
+          </button>
           <div className="card-header-section">
             <div className="password-icon">🔐</div>
             <div>
               <h4>Change Password</h4>
-              <p>Update your account password securely.</p>
+
             </div>
           </div>
 
@@ -181,7 +189,7 @@ export default function ChangePassword() {
             </button>
           </form>
 
-          <div className="security-note">🔒 Your password is never displayed or stored in plain text.</div>
+
         </div>
       </div>
     </div>

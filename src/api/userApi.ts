@@ -4,7 +4,7 @@ import { http } from '@/core/http/httpClient';
 import { API_ENDPOINTS } from '@/core/config/api-endpoints';
 import { userSession } from '@/core/auth/session';
 import { hasStudentRole, isStaffRole } from '@/core/auth/tokenIdentity';
-import type { User } from '@/types/user';
+import type {User, UserProfile, UpdateUserProfileRequest} from '@/types/user';
 
 const CACHE_KEY = 'erp-users-cache';
 let usersRequest: { generation: number; promise: Promise<User[]> } | null = null;
@@ -137,4 +137,17 @@ export async function resolveCurrentUser(loginName: string, initialUser?: User |
   }
 
   return findCurrentUser(await getAllUsers(), loginName);
+}
+
+export async function getUserProfile(): Promise<UserProfile> 
+{
+  const { data } = await http.get(`${API_ENDPOINTS.userProfile}/get-profile`);
+  return data.data as UserProfile;
+}
+
+export async function updateUserProfile(payload: UpdateUserProfileRequest): Promise<void> {
+  await http.put(
+    `${API_ENDPOINTS.userProfile}/update-profile`,
+    payload
+  );
 }

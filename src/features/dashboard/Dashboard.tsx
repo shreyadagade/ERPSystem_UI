@@ -252,11 +252,11 @@ function buildOverview(loaded: DashboardData, role: DashboardRole | undefined) {
     }
   } else if (role === 'group leader') {
     if (loaded.batches) {
-      metrics.push({ label: 'Batches', value: loaded.batches.count, detail: 'Managed training batches', icon: 'bi-calendar2-week', tone: 'blue', route: '/main/batch' });
+      metrics.push({ label: 'Batches', value: loaded.batches.count, detail: '', icon: 'bi-calendar2-week', tone: 'blue', route: '/main/batch' });
       batches = loaded.batches.cards;
     }
-    if (loaded.batchStudents !== undefined) metrics.push({ label: 'Assigned Students', value: loaded.batchStudents, detail: 'Batch assignment records', icon: 'bi-people', tone: 'teal', route: '/main/batch' });
-    if (loaded.schedules !== undefined) metrics.push({ label: 'Schedule Records', value: loaded.schedules, detail: 'Generated batch schedule entries', icon: 'bi-calendar-check', tone: 'violet', route: '/main/batch' });
+    if (loaded.batchStudents !== undefined) metrics.push({ label: 'Assigned Students', value: loaded.batchStudents, detail: '', icon: 'bi-people', tone: 'teal', route: '/main/batch' });
+    if (loaded.schedules !== undefined) metrics.push({ label: 'Schedule Records', value: loaded.schedules, detail: '', icon: 'bi-calendar-check', tone: 'violet', route: '/main/batch' });
   } else if (role === 'counsellor') {
     if (loaded.leads) {
       const { count, converted } = loaded.leads;
@@ -305,7 +305,7 @@ export default function Dashboard() {
     { title: 'Leads', description: '', route: '/main/lead', icon: 'bi-person-lines-fill', permission: PERMISSIONS.LEAD_VIEW, sales: true },
     { title: 'Enquiries', description: '', route: '/main/enquiry', icon: 'bi-chat-square-text-fill', permission: PERMISSIONS.ENQUIRY_VIEW, sales: true },
     { title: 'Courses', description: 'Manage training courses and fees.', route: '/main/course', icon: 'bi-journal-bookmark-fill', permission: PERMISSIONS.COURSE_VIEW, sales: true },
-    { title: 'Manage Batch', description: 'Manage batches, schedules, and attendance.', route: '/main/batch', icon: 'bi-calendar2-week-fill', permission: PERMISSIONS.GROUP_LEADER_BATCH_VIEW },
+    { title: 'Manage Batch', description: '', route: '/main/batch', icon: 'bi-calendar2-week-fill', permission: PERMISSIONS.GROUP_LEADER_BATCH_VIEW },
     { title: 'Trainer Batches', description: 'View assigned training batches.', route: '/main/trainer', icon: 'bi-easel2-fill', permission: PERMISSIONS.TRAINER_BATCH_VIEW },
     { title: 'Student Registration', description: 'View student profiles and course registrations.', route: '/main/student-registration', icon: 'bi-mortarboard-fill', accounting: true },
     { title: 'Student Payments', description: 'Review student payment history and collections.', route: '/main/student-payments', icon: 'bi-wallet2', accounting: true },
@@ -729,7 +729,7 @@ export default function Dashboard() {
         <div className="dashboard-operational-grid">
           {snapshot.batches.length > 0 && (
             <section className="dashboard-panel dashboard-batches-panel">
-              <div className="dashboard-panel-heading"><div><span>TRAINING WORKSPACE</span><h3>{isTrainer ? 'Your assigned batches' : 'Batch overview'}</h3></div><Link to={isTrainer ? '/main/trainer' : '/main/batch'}>View all <i className="bi bi-arrow-up-right" /></Link></div>
+              <div className="dashboard-panel-heading"><div><h3>{isTrainer ? 'Your assigned batches' : 'Batch overview'}</h3></div><Link to={isTrainer ? '/main/trainer' : '/main/batch'}>View all <i className="bi bi-arrow-up-right" /></Link></div>
               <div className="dashboard-batch-list">
                 {snapshot.batches.map((batch) => (
                   <Link to={batch.route === '/main/trainer' ? `/main/trainer/batches/${batch.id}` : batch.route} className="dashboard-batch-row" key={batch.id}>
@@ -763,8 +763,7 @@ export default function Dashboard() {
       {!roles.includes('superuser') && !hideTrainerQuickAccess && !hideDeveloperQuickAccess && (
         <section className="dashboard-quick-section">
           <div className="dashboard-section-heading">
-            <div><span>WORKSPACE</span><h2>Quick access</h2></div>
-            <small>{cards.length} permitted modules</small>
+            <div><h2>Quick access</h2></div>
           </div>
           <div className="dashboard-quick-grid">
             {cards.map((card) => (

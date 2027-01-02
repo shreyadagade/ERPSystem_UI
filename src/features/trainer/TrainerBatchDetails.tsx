@@ -2,8 +2,10 @@ import { apiErrorMessage } from "@/core/http/errors";
 import { useAutoDismissMessage } from "@/core/notifications/useAutoDismissMessage";
 import { AutoDismissAlert } from "@/components/AutoDismissAlert";
 import { useEffect, useMemo, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { Link, useParams } from "react-router-dom";
 import { trainerApi } from "@/api/studentApi";
+import { scheduleAttendanceApi } from "@/api/batchApi";
 import { TablePagination, useTablePage } from "@/components/TablePagination";
 import { emailAddressFrom, sendUniqueAutomaticEmails } from "@/core/notifications/automaticEmail";
 import { localToday } from "@/core/validation/dateOfBirth";
@@ -24,6 +26,38 @@ const val = (row: Row, ...keys: string[]) =>
     keys.map((key) => row[key]).find((value) => value !== undefined && value !== null && value !== "");
 const text = (row: Row, ...keys: string[]) => String(val(row, ...keys) ?? "");
 const number = (row: Row, ...keys: string[]) => Number(val(row, ...keys) ?? 0);
+function formatTimingStatus(expectedDate: string, actualDate: string) {
+    if (!expectedDate || !actualDate) {
+        return null;
+    }
+
+    const expected = new Date(`${expectedDate}T00:00:00`);
+    const actual = new Date(`${actualDate}T00:00:00`);
+
+    const difference = Math.round(
+        (actual.getTime() - expected.getTime()) / (1000 * 60 * 60 * 24)
+    );
+
+    if (difference === 0) {
+        return {
+            label: "On Time",
+            className: "timing-status-success"
+        };
+    }
+
+    if (difference > 0) {
+        return {
+            label: `${difference} days delayed`,
+            className: "timing-status-danger"
+        };
+    }
+
+    return {
+        label: `${Math.abs(difference)} days early`,
+        className: "timing-status-success"
+    };
+}
+
 function isPresentValue(value: unknown): boolean {
     return (
         value === true ||
@@ -47,13 +81,16 @@ function TrainerBatch({ batchId }: { batchId: number }) {
     const [attendance, setAttendance] = useState<Row[]>([]);
     const [attendanceMode, setAttendanceMode] = useState<"mark" | "view">("mark");
     const [savedAttendance, setSavedAttendance] = useState<SavedStudentAttendance[]>([]);
+    const [editingAttendanceId, setEditingAttendanceId] = useState<number | null>(null);
+    const [editAttendanceStatus, setEditAttendanceStatus] = useState<"Present" | "Absent">("Present");
+    const [attendanceUpdateSaving, setAttendanceUpdateSaving] = useState(false);
     const [savedAttendanceError, setSavedAttendanceError] = useState("");
     const [studentAttendanceDetails, setStudentAttendanceDetails] =
-    useState<Row | null>(null);
+        useState<Row | null>(null);
     const [studentAttendanceLoading, setStudentAttendanceLoading] =
-    useState(false);
+        useState(false);
     const [studentAttendanceError, setStudentAttendanceError] =
-    useState("");
+        useState("");
     usePermissionVersion();
     const canViewAttendance = permissionService.hasPermission(PERMISSIONS.TRAINER_ATTENDANCE_VIEW);
     const canSubmitAttendance = permissionService.hasPermission(PERMISSIONS.TRAINER_ATTENDANCE_SUBMIT);
@@ -141,40 +178,40 @@ function TrainerBatch({ batchId }: { batchId: number }) {
     }, [batchId]);
 
     async function openStudentAttendance(student: Row) {
-    const registrationId = number(student, "registrationId");
+        const registrationId = number(student, "registrationId");
 
-    if (!registrationId || !batchId) return;
+        if (!registrationId || !batchId) return;
 
-    setStudentAttendanceDetails(null);
-    setStudentAttendanceError("");
-    setStudentAttendanceLoading(true);
+        setStudentAttendanceDetails(null);
+        setStudentAttendanceError("");
+        setStudentAttendanceLoading(true);
 
-    try {
-        const response = await trainerApi.getStudentAttendanceDetails(
-            registrationId,
-            batchId
-        );
+        try {
+            const response = await trainerApi.getStudentAttendanceDetails(
+                registrationId,
+                batchId
+            );
 
-        const data =
-            response && typeof response === "object"
-                ? response as Row
-                : {};
+            const data =
+                response && typeof response === "object"
+                    ? response as Row
+                    : {};
 
-        setStudentAttendanceDetails(data);
-    } catch (err) {
-        console.error("Student attendance loading failed:", err);
-        setStudentAttendanceError(
-            apiErrorMessage(err, "Unable to load student attendance.")
-        );
-    } finally {
-        setStudentAttendanceLoading(false);
+            setStudentAttendanceDetails(data);
+        } catch (err) {
+            console.error("Student attendance loading failed:", err);
+            setStudentAttendanceError(
+                apiErrorMessage(err, "Unable to load student attendance.")
+            );
+        } finally {
+            setStudentAttendanceLoading(false);
+        }
     }
-}
 
-function closeStudentAttendance() {
-    setStudentAttendanceDetails(null);
-    setStudentAttendanceError("");
-}
+    function closeStudentAttendance() {
+        setStudentAttendanceDetails(null);
+        setStudentAttendanceError("");
+    }
 
     async function openAttendance(schedule: Row) {
         const id = number(schedule, "batchScheduleId");
@@ -303,10 +340,55 @@ function closeStudentAttendance() {
         }
     }
 
-    function closeAttendance() {
-        attendanceVersion.current += 1;
-        setSelectedSchedule(null);
+    async function saveIndividualAttendance(
+        student: SavedStudentAttendance,
+        record: SavedAttendance
+    ) {
+        const attendanceId = Number(record.attendanceId ?? 0);
+        const scheduleAttendanceId = Number(record.scheduleAttendanceId ?? 0);
+        const registrationId = Number(
+            record.registrationId ?? student.registrationId
+        );
+
+        if (!attendanceId || !scheduleAttendanceId || !registrationId) {
+            setSavedAttendanceError(
+                "Attendance record IDs are missing. Cannot update attendance."
+            );
+            return;
+        }
+
+        if (!selectedSchedule || attendanceUpdateSaving) return;
+
+        setAttendanceUpdateSaving(true);
+        setSavedAttendanceError("");
+        setSuccess("");
+
+        try {
+            await scheduleAttendanceApi.update(attendanceId, {
+                schedule_attendance_id: scheduleAttendanceId,
+                registration_id: registrationId,
+                is_present: editAttendanceStatus === "Present" ? 1 : 0,
+            });
+
+            setEditingAttendanceId(null);
+            setSuccess("Student attendance updated successfully.");
+
+            await viewAttendance(selectedSchedule);
+        } catch (err) {
+            setSavedAttendanceError(
+                apiErrorMessage(err, "Unable to update student attendance.")
+            );
+        } finally {
+            setAttendanceUpdateSaving(false);
+        }
     }
+
+    function closeAttendance() {
+    attendanceVersion.current += 1;
+    setEditingAttendanceId(null);
+    setEditAttendanceStatus("Present");
+    setSelectedSchedule(null);
+}
 
     async function saveAttendance() {
         if (!attendanceDate) {
@@ -367,10 +449,10 @@ function closeStudentAttendance() {
         const q = studentSearch.trim().toLowerCase();
         return q
             ? students.filter((student) =>
-                  `${text(student, "studentName")} ${text(student, "registrationId")} ${text(student, "email")} ${text(student, "mobileNumber")}`
-                      .toLowerCase()
-                      .includes(q)
-              )
+                `${text(student, "studentName")} ${text(student, "registrationId")} ${text(student, "email")} ${text(student, "mobileNumber")}`
+                    .toLowerCase()
+                    .includes(q)
+            )
             : students;
     }, [students, studentSearch]);
     const studentPage = useTablePage(filteredStudents, studentSearch);
@@ -426,7 +508,7 @@ function closeStudentAttendance() {
                     ].join(" ")}
                 />
             )}
-            {!selectedSchedule && (
+            {(!selectedSchedule || attendanceMode === "view") && (
                 <div className="d-flex gap-2 mb-2" aria-label="Batch sections">
                     <button
                         type="button"
@@ -462,31 +544,31 @@ function closeStudentAttendance() {
                         <table className="table table-hover mb-0">
                             <thead className="table-light">
                                 <tr>
-    <th>Sr No</th>
-    <th>Student</th>
-    <th>Mobile</th>
-    <th>Action</th>
-</tr>
+                                    <th>Sr No</th>
+                                    <th>Student</th>
+                                    <th>Mobile</th>
+                                    <th>Action</th>
+                                </tr>
                             </thead>
                             <tbody>
                                 {!pending.students &&
                                     !studentsFailed &&
                                     studentPage.pageRows.map((student, index) => (
                                         <tr key={number(student, "registrationId") || index}>
-    <td>{index + 1}</td>
-    <td>{text(student, "studentName")}</td>
-                                        <td>{text(student, "mobileNumber", "mobile_number") || "—"}</td>
-                                        <td>
-                                        <button
-    type="button"
-    className="btn btn-sm btn-outline-primary"
-    disabled={studentAttendanceLoading}
-    onClick={() => void openStudentAttendance(student)}
->
-    {studentAttendanceLoading ? "Loading..." : "View Attendance"}
-</button>
-                                        </td>
-                                      </tr>
+                                            <td>{index + 1}</td>
+                                            <td>{text(student, "studentName")}</td>
+                                            <td>{text(student, "mobileNumber", "mobile_number") || "—"}</td>
+                                            <td>
+                                                <button
+                                                    type="button"
+                                                    className="btn btn-sm btn-outline-primary"
+                                                    disabled={studentAttendanceLoading}
+                                                    onClick={() => void openStudentAttendance(student)}
+                                                >
+                                                    {studentAttendanceLoading ? "Loading..." : "View Attendance"}
+                                                </button>
+                                            </td>
+                                        </tr>
                                     ))}
                                 {(pending.students || studentsFailed || !filteredStudents.length) && (
                                     <tr>
@@ -494,8 +576,8 @@ function closeStudentAttendance() {
                                             {pending.students
                                                 ? "Loading students…"
                                                 : studentsFailed
-                                                  ? "Student roster unavailable."
-                                                  : "No students found."}
+                                                    ? "Student roster unavailable."
+                                                    : "No students found."}
                                         </td>
                                     </tr>
                                 )}
@@ -507,7 +589,7 @@ function closeStudentAttendance() {
                     )}
                 </div>
             )}
-            {!selectedSchedule && batchTab === "schedule" && (
+            {(!selectedSchedule || attendanceMode === "view") && batchTab === "schedule" && (
                 <div className="card trainer-panel-card" aria-busy={pending.schedules}>
                     <div className="card-header bg-white">
                         <h3 className="h6 mb-0">Batch Schedule</h3>
@@ -521,21 +603,21 @@ function closeStudentAttendance() {
                         <table className="table table-hover mb-0">
                             <thead>
                                 <tr>
-    <th>Sr No</th>
-    <th>Content</th>
-    <th>Expected Date</th>
-    <th>Actual Date</th>
-    <th>Status</th>
-    <th>Actions</th>
-</tr>
+                                    <th>Sr No</th>
+                                    <th>Content</th>
+                                    <th>Expected Date</th>
+                                    <th>Actual Date</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
                             </thead>
                             <tbody>
                                 {!pending.schedules &&
                                     !schedulesFailed &&
                                     schedulePage.pageRows.map((schedule, index) => (
                                         <tr key={number(schedule, "batchScheduleId") || index}>
-    <td>{index + 1}</td>
-    <td>{text(schedule, "contentName")}</td>
+                                            <td>{index + 1}</td>
+                                            <td>{text(schedule, "contentName")}</td>
                                             <td>
                                                 {calendarInput(text(schedule, "expectedDate"))
                                                     .split("-")
@@ -544,24 +626,30 @@ function closeStudentAttendance() {
                                             </td>
 
                                             <td>
-    {calendarInput(text(schedule, "actualDate"))
-        .split("-")
-        .reverse()
-        .join("/") || "—"}
-</td>
+                                                {calendarInput(text(schedule, "actualDate"))
+                                                    .split("-")
+                                                    .reverse()
+                                                    .join("/") || "—"}
+                                            </td>
                                             <td>{text(schedule, "status") || "Pending"}</td>
                                             <td>
                                                 <div className="d-flex flex-wrap gap-1">
-                                                  {text(schedule, "timingStatus") && (
-            <span className="text-danger small me-2">
-                {text(schedule, "timingStatus")}
-            </span>
-        )}
+                                                    {(() => {
+                                                        const timing = formatTimingStatus(
+                                                            calendarInput(text(schedule, "expectedDate")),
+                                                            calendarInput(text(schedule, "actualDate"))
+                                                        );
 
-                                                    {/* {canSubmitAttendance && <button className="btn btn-sm btn-outline-primary" disabled={saving} onClick={() => void openAttendance(schedule)}>Attendance</button>} */}
+                                                        return timing ? (
+                                                            <span className={`${timing.className} small me-2`}>
+                                                                {timing.label}
+                                                            </span>
+                                                        ) : null;
+                                                    })()}
+
                                                     {canSubmitAttendance &&
                                                         text(schedule, "status").trim().toLowerCase() !==
-                                                            "conducted" && (
+                                                        "conducted" && (
                                                             <button
                                                                 className="btn btn-sm btn-outline-primary"
                                                                 disabled={saving}
@@ -582,7 +670,7 @@ function closeStudentAttendance() {
                                                             View Attendance
                                                         </button>
                                                     )}
-                                                    
+
                                                 </div>
                                             </td>
                                         </tr>
@@ -593,8 +681,8 @@ function closeStudentAttendance() {
                                             {pending.schedules
                                                 ? "Loading schedules…"
                                                 : schedulesFailed
-                                                  ? "Schedules unavailable."
-                                                  : "No schedules found."}
+                                                    ? "Schedules unavailable."
+                                                    : "No schedules found."}
                                         </td>
                                     </tr>
                                 )}
@@ -606,340 +694,422 @@ function closeStudentAttendance() {
                     )}
                 </div>
             )}
-            {selectedSchedule && (
-                <div className="card trainer-attendance-panel mt-3">
-                    <div className="card-header bg-white d-flex flex-wrap justify-content-between align-items-center gap-2">
-                        <h3 className="h6 mb-0">
-                            {attendanceMode === "view" ? "Saved Attendance" : "Attendance"} ·{" "}
-                            {text(selectedSchedule, "topicName")}
-                        </h3>
-                        <button
-                            className="btn btn-sm btn-outline-secondary"
-                            disabled={saving}
-                            onClick={closeAttendance}
-                        >
-                            Back to Schedule
-                        </button>
-                    </div>
-                    <div className="card-body">
-                        {attendanceMode === "view" ? (
-                            <>
-                                {savedAttendanceError && (
-                                    <div className="alert alert-warning" role="alert">
-                                        {savedAttendanceError}
+            {selectedSchedule &&
+                (
+                    <div
+                        className={
+                            attendanceMode === "view"
+                                ? "trainer-view-attendance-backdrop"
+                                : ""
+                        }
+                    >
+                        <div className="card trainer-attendance-panel mt-3">
+                            <div className="card-header bg-white trainer-attendance-header">
+                                <div className="trainer-attendance-info">
+                                    <div className="trainer-attendance-content">
+                                        <b>
+                                            {text(selectedSchedule, "contentName", "content_name", "topicName", "topic_name")}
+                                        </b>
                                     </div>
-                                )}
-                                {!attendanceLoading && savedAttendance.some((student) => student.error) && (
-                                    <div className="alert alert-warning" role="alert">
-                                        {[
-                                            ...new Set(savedAttendance.map((student) => student.error).filter(Boolean)),
-                                        ].join(" ")}
+
+                                    <div className="trainer-attendance-date">
+                                        <span>Expected Date:</span>
+                                        <span>
+                                            {calendarInput(text(selectedSchedule, "expectedDate"))
+                                                .split("-").reverse().join("/") || "—"}
+                                        </span>
                                     </div>
-                                )}
-                                <div className="d-flex justify-content-end mb-2">
-                                    <button
-                                        className="btn btn-sm btn-outline-primary"
-                                        disabled={attendanceLoading || saving}
-                                        onClick={() => void viewAttendance(selectedSchedule)}
-                                    >
-                                        Refresh Attendance
-                                    </button>
-                                </div>
-                                <div className="table-responsive">
-                                    <table className="table align-middle mb-0" aria-label="Saved student attendance">
-                                        <thead>
-                                            <tr>
-                                                <th>Student</th>
-                                                <th>Registration</th>
-                                                <th>Attendance Date</th>
-                                                <th>Status</th>
-                                            </tr>
-                                        </thead>
-                                        <tbody>
-                                            {attendanceLoading ? (
-                                                <tr>
-                                                    <td colSpan={4}>Loading saved attendance…</td>
-                                                </tr>
-                                            ) : savedAttendance.length ? (
-                                                savedAttendance.flatMap((student) =>
-                                                    student.records.length
-                                                        ? student.records.map((record, index) => (
-                                                              <tr key={student.registrationId + ":" + index}>
-                                                                  <td>{student.studentName}</td>
-                                                                  <td>{student.registrationId}</td>
-                                                                  <td>
-                                                                      {record.date
-                                                                          ? record.date.split("-").reverse().join("/")
-                                                                          : "—"}
-                                                                  </td>
-                                                                  <td
-                                                                      className={
-                                                                          record.status === "Present"
-                                                                              ? "text-success"
-                                                                              : "text-danger"
-                                                                      }
-                                                                  >
-                                                                      {record.status}
-                                                                  </td>
-                                                              </tr>
-                                                          ))
-                                                        : [
-                                                              <tr key={student.registrationId}>
-                                                                  <td>{student.studentName}</td>
-                                                                  <td>{student.registrationId}</td>
-                                                                  <td>—</td>
-                                                                  <td>
-                                                                      {student.error
-                                                                          ? "Unavailable"
-                                                                          : "Not marked / no saved record"}
-                                                                  </td>
-                                                              </tr>,
-                                                          ]
-                                                )
-                                            ) : (
-                                                <tr>
-                                                    <td colSpan={4}>No student attendance records available.</td>
-                                                </tr>
-                                            )}
-                                        </tbody>
-                                    </table>
-                                </div>
-                            </>
-                        ) : (
-                            <>
-                                <div className="row g-2 mb-3">
-                                    <div className="col-sm-4">
-                                        <label className="form-label" htmlFor="attendanceDate">
-                                            Attendance date
-                                        </label>
-                                        <input
-                                            id="attendanceDate"
-                                            className="form-control"
-                                            type="date"
-                                            value={attendanceDate}
-                                            onChange={(event) => setAttendanceDate(event.target.value)}
-                                        />
+
+                                    <div className="trainer-attendance-date">
+                                        <span>Actual Date:</span>
+                                        <span>
+                                            {calendarInput(text(selectedSchedule, "actualDate"))
+                                                .split("-").reverse().join("/") || "—"}
+                                        </span>
                                     </div>
                                 </div>
-                                {attendanceLoading ? (
-                                    <div className="text-muted">Loading attendance roster...</div>
-                                ) : (
+                                <button
+                                    type="button"
+                                    className="trainer-attendance-close"
+                                    disabled={saving || attendanceUpdateSaving}
+                                    onClick={closeAttendance}
+                                    aria-label="Close attendance"
+                                    title="Close"
+                                >
+                                    <i className="bi bi-x-lg" />
+                                </button>
+                            </div>
+                            <div className="card-body">
+                                {attendanceMode === "view" ? (
                                     <>
+                                        {savedAttendanceError && (
+                                            <div className="alert alert-warning" role="alert">
+                                                {savedAttendanceError}
+                                            </div>
+                                        )}
+                                        {!attendanceLoading && savedAttendance.some((student) => student.error) && (
+                                            <div className="alert alert-warning" role="alert">
+                                                {[
+                                                    ...new Set(savedAttendance.map((student) => student.error).filter(Boolean)),
+                                                ].join(" ")}
+                                            </div>
+                                        )}
+
                                         <div className="table-responsive">
-                                            <table className="table align-middle">
+                                            <table className="table align-middle mb-0" aria-label="Saved student attendance">
                                                 <thead>
                                                     <tr>
                                                         <th>Student</th>
-                                                        <th>Registration</th>
-                                                        <th>Present</th>
+                                                        <th>Attendance</th>
+                                                        <th>Action</th>
                                                     </tr>
                                                 </thead>
                                                 <tbody>
-                                                    {attendance.map((student, index) => (
-                                                        <tr key={number(student, "registrationId") || index}>
-                                                            <td>{text(student, "studentName")}</td>
-                                                            <td>{number(student, "registrationId")}</td>
-                                                            <td>
-                                                                <input
-                                                                    type="checkbox"
-                                                                    className="form-check-input"
-                                                                    checked={Boolean(student.isPresent)}
-                                                                    onChange={(event) =>
-                                                                        setAttendance((rows) =>
-                                                                            rows.map((row, i) =>
-                                                                                i === index
-                                                                                    ? {
-                                                                                          ...row,
-                                                                                          isPresent:
-                                                                                              event.target.checked,
-                                                                                      }
-                                                                                    : row
-                                                                            )
-                                                                        )
-                                                                    }
-                                                                    aria-label={`Mark ${text(student, "studentName")} present`}
-                                                                />
-                                                            </td>
+                                                    {attendanceLoading ? (
+                                                        <tr>
+                                                            <td colSpan={3}>Loading saved attendance…</td>
                                                         </tr>
-                                                    ))}
+                                                    ) : savedAttendance.length ? (
+                                                        savedAttendance.flatMap((student) =>
+                                                            student.records.length
+                                                                ? student.records.map((record, index) => (
+                                                                    <tr key={student.registrationId + ":" + index}>
+                                                                        <td>{student.studentName}</td>
+                                                                        <td>
+                                                                            <span
+                                                                                className={
+                                                                                    record.status === "Present"
+                                                                                        ? "text-success"
+                                                                                        : "text-danger"
+                                                                                }
+                                                                            >
+                                                                                {record.status}
+                                                                            </span>
+                                                                        </td>
+
+                                                                        <td>
+                                                                            {canSubmitAttendance &&
+                                                                                record.attendanceId &&
+                                                                                record.scheduleAttendanceId && (
+                                                                                    <>
+                                                                                        {editingAttendanceId === record.attendanceId ? (
+                                                                                            <div className="trainer-attendance-edit">
+                                                                                                <div className="trainer-attendance-radio-group">
+                                                                                                    <label>
+                                                                                                        <input
+                                                                                                            type="radio"
+                                                                                                            name={`attendance-${record.attendanceId}`}
+                                                                                                            checked={editAttendanceStatus === "Present"}
+                                                                                                            onChange={() => setEditAttendanceStatus("Present")}
+                                                                                                            disabled={attendanceUpdateSaving}
+                                                                                                        />
+                                                                                                        Present
+                                                                                                    </label>
+
+                                                                                                    <label>
+                                                                                                        <input
+                                                                                                            type="radio"
+                                                                                                            name={`attendance-${record.attendanceId}`}
+                                                                                                            checked={editAttendanceStatus === "Absent"}
+                                                                                                            onChange={() => setEditAttendanceStatus("Absent")}
+                                                                                                            disabled={attendanceUpdateSaving}
+                                                                                                        />
+                                                                                                        Absent
+                                                                                                    </label>
+                                                                                                </div>
+
+                                                                                                <div className="trainer-attendance-action-buttons">
+                                                                                                    <button
+                                                                                                        type="button"
+                                                                                                        className="btn btn-sm btn-success"
+                                                                                                        disabled={attendanceUpdateSaving}
+                                                                                                        onClick={() => void saveIndividualAttendance(student, record)}
+                                                                                                    >
+                                                                                                        {attendanceUpdateSaving ? "Saving..." : "Save"}
+                                                                                                    </button>
+
+                                                                                                    <button
+                                                                                                        type="button"
+                                                                                                        className="btn btn-sm btn-secondary"
+                                                                                                        disabled={attendanceUpdateSaving}
+                                                                                                        onClick={() => setEditingAttendanceId(null)}
+                                                                                                    >
+                                                                                                        Cancel
+                                                                                                    </button>
+                                                                                                </div>
+                                                                                            </div>
+                                                                                        ) : (
+                                                                                            <button
+                                                                                                type="button"
+                                                                                                className="btn btn-sm btn-outline-primary"
+                                                                                                disabled={attendanceUpdateSaving || attendanceLoading}
+                                                                                                onClick={() => {
+                                                                                                    setEditingAttendanceId(record.attendanceId ?? null);
+                                                                                                    setEditAttendanceStatus(record.status);
+                                                                                                    setSavedAttendanceError("");
+                                                                                                }}
+                                                                                            >
+                                                                                                Edit
+                                                                                            </button>
+                                                                                        )}
+                                                                                    </>
+                                                                                )}
+                                                                        </td>
+                                                                    </tr>
+                                                                ))
+                                                                : [
+                                                                    <tr key={student.registrationId}>
+                                                                        <td>{student.studentName}</td>
+                                                                        <td>
+                                                                            {student.error
+                                                                                ? "Unavailable"
+                                                                                : "Not marked / no saved record"}
+                                                                        </td>
+                                                                        <td></td>
+                                                                    </tr>,
+                                                                ]
+                                                        )
+                                                    ) : (
+                                                        <tr>
+                                                            <td colSpan={3}>No student attendance records available.</td>
+                                                        </tr>
+                                                    )}
                                                 </tbody>
                                             </table>
                                         </div>
-                                        <button
-                                            className="btn btn-primary"
-                                            disabled={saving || !attendance.length}
-                                            onClick={() => void saveAttendance()}
-                                        >
-                                            {saving ? "Saving..." : "Submit Attendance"}
-                                        </button>
+                                    </>
+                                ) : (
+                                    <>
+                                        <div className="row g-2 mb-3">
+                                            <div className="col-sm-4">
+                                                <label className="form-label" htmlFor="attendanceDate">
+                                                    Attendance date
+                                                </label>
+                                                <input
+                                                    id="attendanceDate"
+                                                    className="form-control"
+                                                    type="date"
+                                                    value={attendanceDate}
+                                                    onChange={(event) => setAttendanceDate(event.target.value)}
+                                                />
+                                            </div>
+                                        </div>
+                                        {attendanceLoading ? (
+                                            <div className="text-muted">Loading attendance roster...</div>
+                                        ) : (
+                                            <>
+                                                <div className="table-responsive">
+                                                    <table className="table align-middle">
+                                                        <thead>
+                                                            <tr>
+                                                                <th>Student</th>
+                                                                <th>Registration</th>
+                                                                <th>Present</th>
+                                                            </tr>
+                                                        </thead>
+                                                        <tbody>
+                                                            {attendance.map((student, index) => (
+                                                                <tr key={number(student, "registrationId") || index}>
+                                                                    <td>{text(student, "studentName")}</td>
+                                                                    <td>{number(student, "registrationId")}</td>
+                                                                    <td>
+                                                                        <input
+                                                                            type="checkbox"
+                                                                            className="form-check-input"
+                                                                            checked={Boolean(student.isPresent)}
+                                                                            onChange={(event) =>
+                                                                                setAttendance((rows) =>
+                                                                                    rows.map((row, i) =>
+                                                                                        i === index
+                                                                                            ? {
+                                                                                                ...row,
+                                                                                                isPresent:
+                                                                                                    event.target.checked,
+                                                                                            }
+                                                                                            : row
+                                                                                    )
+                                                                                )
+                                                                            }
+                                                                            aria-label={`Mark ${text(student, "studentName")} present`}
+                                                                        />
+                                                                    </td>
+                                                                </tr>
+                                                            ))}
+                                                        </tbody>
+                                                    </table>
+                                                </div>
+                                                <button
+                                                    className="btn btn-primary"
+                                                    disabled={saving || !attendance.length}
+                                                    onClick={() => void saveAttendance()}
+                                                >
+                                                    {saving ? "Saving..." : "Submit Attendance"}
+                                                </button>
+                                            </>
+                                        )}
                                     </>
                                 )}
-                            </>
-                        )}
+                            </div>
+                        </div>
                     </div>
-                </div>
-            )}
+                    // document.body
+                )}
+                
 
-                        {(studentAttendanceLoading ||
+            {(studentAttendanceLoading ||
                 studentAttendanceDetails ||
-                studentAttendanceError) && (
-                <div className="trainer-student-attendance-backdrop">
-                    <div
-                        className="trainer-student-attendance-modal"
-                        role="dialog"
-                        aria-modal="true"
-                        aria-labelledby="studentAttendanceTitle"
-                    >
-                        <div className="trainer-student-attendance-header">
-                            <div>
-                                
-                                <p>
-                                    {text(studentAttendanceDetails || {}, "studentName")}
-                                    {text(studentAttendanceDetails || {}, "batchName") &&
-                                        ` · ${text(studentAttendanceDetails || {}, "batchName")}`}
-                                </p>
+                studentAttendanceError) &&
+                createPortal(
+                    <div className="trainer-student-attendance-backdrop">
+                        <div
+                            className="trainer-student-attendance-modal"
+                            role="dialog"
+                            aria-modal="true"
+                            aria-labelledby="studentAttendanceTitle"
+                        >
+                            <div className="trainer-student-attendance-header">
+                                <div className="trainer-student-header-info">
+                                    <div className="trainer-student-name">
+                                        Student Name: {text(studentAttendanceDetails || {}, "studentName")}
+                                    </div>
+
+                                    <div className="trainer-student-batch">
+                                        Batch Name: {text(studentAttendanceDetails || {}, "batchName")}
+                                    </div>
+                                </div>
+
+                                <button
+                                    type="button"
+                                    className="trainer-student-close"
+                                    onClick={closeStudentAttendance}
+                                    aria-label="Close student attendance"
+                                    title="Close"
+                                >
+                                    <i className="bi bi-x-lg" />
+                                </button>
                             </div>
 
-                            
-                        </div>
+                            <div className="trainer-student-attendance-body">
+                                {studentAttendanceLoading && (
+                                    <p className="text-center text-muted">
+                                        Loading student attendance...
+                                    </p>
+                                )}
 
-                        <div className="trainer-student-attendance-body">
-                            {studentAttendanceLoading && (
-                                <p className="text-center text-muted">
-                                    Loading student attendance...
-                                </p>
-                            )}
+                                {studentAttendanceError && (
+                                    <div className="alert alert-danger">
+                                        {studentAttendanceError}
+                                    </div>
+                                )}
 
-                            {studentAttendanceError && (
-                                <div className="alert alert-danger">
-                                    {studentAttendanceError}
-                                </div>
-                            )}
+                                {studentAttendanceDetails && (
+                                    <>
+                                        <div className="trainer-attendance-summary-bar">
+                                            <span>
+                                                <strong>Attendance:</strong>{" "}
+                                                {number(studentAttendanceDetails, "attendancePercentage")}%
+                                            </span>
 
-                            {studentAttendanceDetails && (
-                                <>
-                                    <div className="row g-3 mb-4">
-                                        <div className="col-md-3">
-                                            <div className="trainer-student-summary-card">
-                                                <span>Attendance</span>
-                                                <strong>
-                                                    {number(studentAttendanceDetails, "attendancePercentage")}%
-                                                </strong>
-                                            </div>
-                                        </div>
+                                            <span>
+                                                <strong>Total Lectures:</strong>{" "}
+                                                {number(studentAttendanceDetails, "totalLectures")}
+                                            </span>
 
-                                        <div className="col-md-3">
-                                            <div className="trainer-student-summary-card">
-                                                <span>Total Lectures</span>
-                                                <strong>
-                                                    {number(studentAttendanceDetails, "totalLectures")}
-                                                </strong>
-                                            </div>
-                                        </div>
-
-                                        <div className="col-md-3">
-                                            <div className="trainer-student-summary-card">
-                                                <span>Present Days</span>
-                                                <strong className="text-success">
+                                            <span>
+                                                <strong>Present Days:</strong>{" "}
+                                                <span className="text-success fw-semibold">
                                                     {number(studentAttendanceDetails, "presentDays")}
-                                                </strong>
-                                            </div>
-                                        </div>
+                                                </span>
+                                            </span>
 
-                                        <div className="col-md-3">
-                                            <div className="trainer-student-summary-card">
-                                                <span>Absent Days</span>
-                                                <strong className="text-danger">
+                                            <span>
+                                                <strong>Absent Days:</strong>{" "}
+                                                <span className="text-danger fw-semibold">
                                                     {number(studentAttendanceDetails, "absentDays")}
-                                                </strong>
-                                            </div>
+                                                </span>
+                                            </span>
                                         </div>
-                                    </div>
 
-                                    <h4 className="h6 mb-3">Lecture-wise Attendance</h4>
+                                        {/* <h4 className="h6 mb-3">Lecture-wise Attendance</h4> */}
 
-                                    <div className="table-responsive">
-                                        <table className="table table-hover align-middle">
-                                            <thead className="table-light">
-                                                <tr>
-                                                    <th>Sr No</th>
-                                                    <th>Content Name</th>
-                                                    <th>Expected Date</th>
-                                                    <th>Actual Date</th>
-                                                    <th>Attendance</th>
-                                                </tr>
-                                            </thead>
+                                        <div className="table-responsive">
+                                            <table className="table table-hover align-middle">
+                                                <thead className="table-light">
+                                                    <tr>
+                                                        <th>Sr No</th>
+                                                        <th>Content Name</th>
+                                                        <th>Expected Date</th>
+                                                        <th>Actual Date</th>
+                                                        <th>Attendance</th>
+                                                    </tr>
+                                                </thead>
 
-                                            <tbody>
-                                                {(
-                                                    Array.isArray(studentAttendanceDetails.lectures)
-                                                        ? studentAttendanceDetails.lectures as Row[]
-                                                        : []
-                                                ).map((lecture, index) => {
+                                                <tbody>
+                                                    {/* {(
+                                                        Array.isArray(studentAttendanceDetails.lectures)
+                                                            ? studentAttendanceDetails.lectures as Row[]
+                                                            : []
+                                                    ).map((lecture, index) => { */}
 
-                                                {/* {(
-    Array.isArray(studentAttendanceDetails.lectures)
-        ? studentAttendanceDetails.lectures as Row[]
-        : []
-)
-    .filter((lecture) => lecture.isAttendanceMarked === true)
-    .map((lecture, index) => { */}
-                                                    const status = text(
-                                                        lecture,
-                                                        "attendanceStatus"
-                                                    ) || "Not Marked";
+                                                    {(
+                                                        Array.isArray(studentAttendanceDetails.lectures)
+                                                            ? studentAttendanceDetails.lectures as Row[]
+                                                            : []
+                                                    )
+                                                        .filter((lecture) => {
+                                                            const status = text(lecture, "attendanceStatus").trim().toLowerCase();
+                                                            return status === "present" || status === "absent";
+                                                        })
+                                                        .map((lecture, index) => {
+                                                            const status = text(
+                                                                lecture,
+                                                                "attendanceStatus"
+                                                            ) || "Not Marked";
 
-                                                    return (
-                                                        <tr key={text(lecture, "attendanceId") || index}>
-                                                            <td>{index + 1}</td>
-                                                            <td>{text(lecture, "contentName") || "—"}</td>
-                                                            <td>
-                                                                {calendarInput(text(lecture, "expectedDate"))
-                                                                    .split("-")
-                                                                    .reverse()
-                                                                    .join("/") || "—"}
-                                                            </td>
-                                                            <td>
-                                                                {calendarInput(text(lecture, "actualDate"))
-                                                                    .split("-")
-                                                                    .reverse()
-                                                                    .join("/") || "—"}
-                                                            </td>
-                                                            <td>
-                                                                <span
-                                                                    className={
-                                                                        status === "Present"
-                                                                            ? "text-success fw-semibold"
-                                                                            : status === "Absent"
-                                                                              ? "text-danger fw-semibold"
-                                                                              : "text-muted fw-semibold"
-                                                                    }
-                                                                >
-                                                                    {status}
-                                                                </span>
-                                                            </td>
-                                                        </tr>
-                                                    );
-                                                })}
-                                            </tbody>
-                                        </table>
-                                    </div>
-                                </>
-                            )}
+                                                            return (
+                                                                <tr key={text(lecture, "attendanceId") || index}>
+                                                                    <td>{index + 1}</td>
+                                                                    <td>{text(lecture, "contentName") || "—"}</td>
+                                                                    <td>
+                                                                        {calendarInput(text(lecture, "expectedDate"))
+                                                                            .split("-")
+                                                                            .reverse()
+                                                                            .join("/") || "—"}
+                                                                    </td>
+                                                                    <td>
+                                                                        {calendarInput(text(lecture, "actualDate"))
+                                                                            .split("-")
+                                                                            .reverse()
+                                                                            .join("/") || "—"}
+                                                                    </td>
+                                                                    <td>
+                                                                        <span
+                                                                            className={
+                                                                                status === "Present"
+                                                                                    ? "text-success fw-semibold"
+                                                                                    : status === "Absent"
+                                                                                        ? "text-danger fw-semibold"
+                                                                                        : "text-muted fw-semibold"
+                                                                            }
+                                                                        >
+                                                                            {status}
+                                                                        </span>
+                                                                    </td>
+                                                                </tr>
+                                                            );
+                                                        })}
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                    </>
+                                )}
+                            </div>
+
+
                         </div>
-
-                        <div className="trainer-student-attendance-footer">
-                            <button
-                                type="button"
-                                className="btn btn-secondary"
-                                onClick={closeStudentAttendance}
-                            >
-                                Close
-                            </button>
-                        </div>
-                    </div>
-                </div>
-            )}
+                    </div>,
+                    document.body
+                )}
         </section>
     );
 }

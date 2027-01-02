@@ -56,7 +56,13 @@ export default function TrainerBatches() {
                     totalLectures: Number(read(row, "totalLectures", "total_lectures") ?? 0),
                     completedLectures: Number(read(row, "completedLectures", "completed_lectures") ?? 0),
                     remainingLectures: Number(read(row, "remainingLectures", "remaining_lectures") ?? 0),
-                    completedPercentage: Number(read(row, "completedPercentage", "completed_percentage") ?? 0),
+                    // completedPercentage: Number(read(row, "completedPercentage", "completed_percentage") ?? 0),
+                    completedPercentage: (() => {
+                        const total = Number(read(row, "totalLectures", "total_lectures") ?? 0);
+                        const completed = Number(read(row, "completedLectures", "completed_lectures") ?? 0);
+
+                        return total > 0 ? Math.round((completed / total) * 100) : 0;
+                    })(),
                     batchStatus: String(read(row, "batchStatus", "batch_status") ?? ""),
                     isScheduleGenerated: Boolean(read(row, "isScheduleGenerated", "is_schedule_generated")),
                 }))
@@ -98,8 +104,8 @@ export default function TrainerBatches() {
             <div className="trainer-page-heading d-flex flex-wrap align-items-center justify-content-between gap-3 mb-3">
                 <div>
                     <span className="trainer-eyebrow">TRAINING WORKSPACE</span>
-                    <h2 className="h3 mb-1">My Assigned Batches</h2>
-                    <p className="text-muted mb-0">{isPrivilegedUser ? "All training batches across branches." : ""}</p>
+                    <h6 className="h3 mb-1">Batches</h6>
+                    <p className="text-muted mb-0">{isPrivilegedUser ? "" : ""}</p>
                 </div>
                 <button className="btn btn-outline-primary" onClick={() => void load()} disabled={loading}>
                     <i className="bi bi-arrow-clockwise me-1" />
@@ -118,71 +124,88 @@ export default function TrainerBatches() {
                         <div className="col-md-6 col-xl-4" key={batch.batchId}>
                             <article className="card trainer-batch-card h-100">
                                 <div className="card-body">
-                                    <div>
-    <h3 className="h5 mb-0">{batch.batchName}</h3>
-</div>
+                                    <div className="text-center">
+                                        <b>{batch.batchName}</b>
+                                    </div>
 
-<div className="trainer-batch-divider"></div>
-                                    <div className="small mb-2">
-  <div className="mb-2">
-    <span>Topic Name :</span>
-    <span className="ms-3">{batch.courseName || '—'}</span>
-  </div>
+                                    <div className="trainer-batch-divider"></div>
+                                    <div className="small mb-2 trainer-batch-info">
+                                        <div className="trainer-batch-info-row mb-2">
+                                            <span>Topic</span>
+                                            <span>:</span>
+                                            <span>{batch.courseName || '—'}</span>
+                                        </div>
 
-  <div className="mb-2">
-    <span>Trainer Name :</span>
-    <span className="ms-3">{batch.trainerName || '—'}</span>
-  </div>
+                                        <div className="trainer-batch-info-row mb-2">
+                                            <span>Trainer</span>
+                                            <span>:</span>
+                                            <span>{batch.trainerName || '—'}</span>
+                                        </div>
 
-  <div className="mb-2">
-  <span>Start Date :</span>
-  <span className="ms-3">{formatDate(batch.startDate)}</span>
-</div>
+                                        <div className="trainer-batch-info-row mb-2">
+                                            <span>Start Date</span>
+                                            <span>:</span>
+                                            <span>{formatDate(batch.startDate)}</span>
+                                        </div>
 
-  <div className="mb-2">
-    <span>Batch Time :</span>
-    <span className="ms-3">{batch.batchTime || '—'}</span>
-  </div>
+                                        <div className="trainer-batch-info-row mb-2">
+                                            <span>Batch Time</span>
+                                            <span>:</span>
+                                            <span>{batch.batchTime || '—'}</span>
+                                        </div>
 
-  <div className="mb-2">
-    <span>Students :</span>
-    <span className="ms-3">{batch.studentCount ?? 0}</span>
-  </div>
+                                        <div className="trainer-batch-info-row mb-2">
+                                            <span>Students</span>
+                                            <span>:</span>
+                                            <span>{batch.studentCount ?? 0}</span>
+                                        </div>
 
-  <div className="mb-2">
-    <span>Lectures :</span>
-    <span className="ms-3">{batch.totalLectures ?? 0}</span>
-  </div>
+                                        <div className="trainer-batch-info-row mb-2">
+                                            <span>Lectures</span>
+                                            <span>:</span>
+                                            <span>{batch.totalLectures ?? 0}</span>
+                                        </div>
 
-  <div className="mb-2">
-  <span>Completed :</span>
-  <span className="ms-3">{batch.completedLectures ?? 0}</span>
-</div>
+                                        <div className="trainer-batch-info-row mb-2">
+                                            <span>Completed</span>
+                                            <span>:</span>
+                                            <span>{batch.completedLectures ?? 0}</span>
+                                        </div>
 
-  <div className="mb-2">
-    <span>Remaining :</span>
-    <span className="ms-3">{batch.remainingLectures ?? 0}</span>
-  </div>
-</div>
+                                        <div className="trainer-batch-info-row mb-2">
+                                            <span>Remaining</span>
+                                            <span>:</span>
+                                            <span>{batch.remainingLectures ?? 0}</span>
+                                        </div>
+                                    </div>
 
-<div className="progress mb-3">
-  <div
-    className="progress-bar"
-    role="progressbar"
-    style={{
-      width: `${Math.min(100, Math.max(0, batch.completedPercentage ?? 0))}%`,
-    }}
-  >
-    {batch.completedPercentage ?? 0}%
-  </div>
-</div>
+                                    <div className="progress mb-3">
+                                        <div
+                                            className="progress-bar"
+                                            role="progressbar"
+                                            style={{
+                                                width: `${Math.min(100, Math.max(0, batch.completedPercentage ?? 0))}%`,
+                                            }}
+                                        >
+                                            {batch.completedPercentage ?? 0}%
+                                        </div>
+                                    </div>
 
-<Link
-  className="btn btn-primary btn-sm"
-  to={`/main/trainer/batches/${batch.batchId}`}
->
-  Batch Details
-</Link>
+                                    <div className="trainer-batch-actions">
+                                        <Link
+                                            className="btn btn-primary btn-sm"
+                                            to={`/main/trainer/batches/${batch.batchId}`}
+                                        >
+                                            Batch Details
+                                        </Link>
+
+                                        <button
+                                            type="button"
+                                            className="btn btn-success btn-sm"
+                                        >
+                                            Generate Exam
+                                        </button>   
+                                    </div>
                                 </div>
                             </article>
                         </div>
@@ -193,8 +216,8 @@ export default function TrainerBatches() {
                     {error
                         ? "Batch list is unavailable."
                         : isPrivilegedUser
-                          ? "No batches are currently available."
-                          : "No batches are currently assigned to this trainer."}
+                            ? "No batches are currently available."
+                            : "No batches are currently assigned to this trainer."}
                 </div>
             )}
         </section>

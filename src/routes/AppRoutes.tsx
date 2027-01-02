@@ -51,6 +51,7 @@ const TrainerPortal = lazy(loadTrainerPortal);
 const TrainerBatchDetails = lazy(() => import('@/features/trainer/TrainerBatchDetails'));
 const BatchManagement = lazy(loadBatchManagement);
 const GroupLeaderStudents = lazy(loadGroupLeaderStudents);
+const StudentBatchDetails = lazy(() => import('@/features/student/StudentBatchDetails'));
 
 interface Guard { permission?: Permission; permissions?: Permission[]; roles?: string[]; }
 const moduleLoading = (
@@ -68,6 +69,7 @@ export default function AppRoutes() {
   return <Suspense fallback={moduleLoading}><Routes>
     <Route path="/login" element={<Login />} />
     <Route path="/student-portal/:page?" element={guarded(<StudentAccount />, { roles: ['Student'] })} />
+    <Route path="/student-portal/batches/:batchId" element={guarded(<StudentAccount />, { roles: ['Student'] })}/>
     <Route path="/forgot-password" element={<ForgotPassword />} />
     <Route path="/reset-password" element={<ResetPassword />} />
     <Route path="/student-forgot-password" element={<StudentForgotPassword />} />

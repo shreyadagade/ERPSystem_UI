@@ -109,7 +109,7 @@ export default function Lead() {
   const [exportError, setExportError] = useAutoDismissMessage();
   const [form, setForm] = useState({
     candidateName: '', emailAddress: '', mobileNumber: '', trainingType: '',
-    description: '', status: '', leadDate: localDateValue(), sourceId: 0, sourceName: '',
+    description: '', status: '', leadDate: '', sourceId: 0, sourceName: '',
   });
 
   const canCreate = permissionService.hasPermission(PERMISSIONS.LEAD_CREATE);
@@ -217,7 +217,7 @@ export default function Lead() {
     setFormError('');
     setForm({
       candidateName: '', emailAddress: '', mobileNumber: '', trainingType: '',
-      description: '', status: '', leadDate: localDateValue(), sourceId: 0, sourceName: '',
+      description: '', status: '', leadDate: '', sourceId: 0, sourceName: '',
     });
     setShowForm(true);
   }

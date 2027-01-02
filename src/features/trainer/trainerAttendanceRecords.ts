@@ -3,7 +3,13 @@ import { attendanceCalendarDate, calendarInput } from '@/core/validation/editVal
 import { deletedRecordDate } from '@/core/validation/deletedRecord';
 
 type Row = Record<string, unknown>;
-export type SavedAttendance = { date: string; status: 'Present' | 'Absent' };
+export type SavedAttendance = {
+  date: string;
+  status: 'Present' | 'Absent';
+  attendanceId?: number;
+  scheduleAttendanceId?: number;
+  registrationId?: number;
+};
 type Lecture = { id: number; topic: string; expectedDate: string; unique: boolean };
 
 const normalize = (key: string) => key.toLowerCase().replace(/[^a-z0-9]/g, '');
@@ -11,6 +17,7 @@ const childKeys = new Set(['data', 'result', 'attendance', 'attendancerecords', 
   'attendancelist', 'lectures', 'sessions', 'records', 'items', 'list', 'values', 'students',
   'studentattendance', 'studentattendances', 'scheduleattendance', 'batchschedules', 'schedules']);
 const attendanceIdKeys = ['attendanceId', 'studentAttendanceId'];
+const scheduleAttendanceIdKeys = ['scheduleAttendanceId', 'batchScheduleAttendanceId'];
 const statusKeys = ['isPresent', 'present', 'attendanceStatus', 'status'];
 
 function read(row: Row, ...keys: string[]): unknown {
@@ -56,7 +63,7 @@ export function readSavedAttendance(response: unknown, registrationId: number, b
     const batch = read(row, 'batchId');
     const registration = owner === undefined ? inheritedOwner : Number(owner);
     if ((registration && registration !== registrationId) ||
-        (batch !== undefined && Number(batch) !== batchId)) return;
+      (batch !== undefined && Number(batch) !== batchId)) return;
     const explicitSchedule = read(row, 'batchScheduleId', 'scheduleId', 'lectureScheduleId');
     let schedule = explicitSchedule === undefined ? inheritedSchedule : Number(explicitSchedule);
     if (explicitSchedule !== undefined && (!Number.isSafeInteger(schedule) || schedule <= 0)) return;
@@ -69,7 +76,7 @@ export function readSavedAttendance(response: unknown, registrationId: number, b
     const topic = String(read(row, 'contentName', 'topicName', 'lectureName', 'topic', 'content', 'title') ?? '').trim().toLowerCase();
     const expectedDate = calendarInput(read(row, 'expectedDate', 'scheduledDate', 'lectureDate'));
     if (!schedule && lecture.unique && topic && expectedDate &&
-        topic === lecture.topic.trim().toLowerCase() && expectedDate === lecture.expectedDate) schedule = lecture.id;
+      topic === lecture.topic.trim().toLowerCase() && expectedDate === lecture.expectedDate) schedule = lecture.id;
 
     const date = attendanceCalendarDate(read(row, 'attendanceDate', 'sessionDate', 'actualDate', 'date')) || inheritedDate;
     const saved = explicitlySaved(row) || inheritedSaved;
@@ -89,7 +96,16 @@ export function readSavedAttendance(response: unknown, registrationId: number, b
     if (scheduleScoped && !saved) return;
     const previous = found.get(date);
     if (previous && previous.status !== status) throw new Error('Conflicting attendance records.');
-    found.set(date, { date, status });
+    const attendanceId = Number(read(row, ...attendanceIdKeys) ?? 0);
+    const scheduleAttendanceId = Number(read(row, ...scheduleAttendanceIdKeys) ?? 0);
+
+    found.set(date, {
+      date,
+      status,
+      attendanceId: attendanceId > 0 ? attendanceId : undefined,
+      scheduleAttendanceId: scheduleAttendanceId > 0 ? scheduleAttendanceId : undefined,
+      registrationId: registration > 0 ? registration : undefined,
+    });
   }
 
   visit(response, 0, scheduleScoped ? lecture.id : 0);
